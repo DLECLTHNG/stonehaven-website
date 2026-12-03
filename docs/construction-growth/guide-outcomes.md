@@ -1,6 +1,6 @@
 # Which construction guide brings in qualified projects?
 
-The owned-land guide links to its editable construction budget. The lot-release guide links from the sale worksheet to a project review. The interest-reserve guide accepts an inquiry alongside the delay example and carries its label to the calculator and detailed review. Each path adds one public source label to the existing construction intake. The Netlify relay preserves that label in the Commercial lead’s CRM intake data. English and Spanish use the same labels. Untagged visits appear as unattributed. If JavaScript or privacy settings suppress attribution, the report can still count the construction inquiry when the relay identifies its form.
+The owned-land guide links to its editable construction budget. The lot-release guide links from the sale worksheet to a project review. The interest-reserve guide accepts an inquiry alongside the delay example and carries its label to the calculator and detailed review. The 100% LTC guide accepts a cash review after its funding-gap example and uses the builder-cash label on the calculator and detailed review. Each path adds one public source label to the existing construction intake. The Netlify relay preserves that label in the Commercial lead’s CRM intake data. English and Spanish use the same labels. Untagged visits appear as unattributed. If JavaScript or privacy settings suppress attribution, the report can still count the construction inquiry when the relay identifies its form.
 
 ## Record a decision
 
