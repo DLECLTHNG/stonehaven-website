@@ -3,6 +3,8 @@ from html import escape
 import re
 
 RESERVE_GUIDE = '/blog/construction-loan-interest-reserve-vs-contingency'
+BUILDER_CASH_GUIDE = '/blog/100-ltc-construction-loans-builder-cash-needed'
+ARTICLE_GUIDES = {RESERVE_GUIDE: 'interest-reserve', BUILDER_CASH_GUIDE: 'builder-cash'}
 
 PRIORITY = {
  '/commercial/hud-financing': ('Commercial','HUD financing review','Revisión de financiamiento HUD'),
@@ -32,15 +34,23 @@ def quick_form(product,purpose,es,path,full):
  if path.removeprefix('/es').startswith('/commercial/hud-'):
   note=t('Stonehaven acts as your mortgage broker. This is an initial inquiry; financing is subject to underwriting, documentation and program availability.','Stonehaven actúa como su intermediario hipotecario. Esta es una consulta inicial; el financiamiento está sujeto a evaluación, documentación y disponibilidad.')
  calculator = path.endswith('/construction-loan-calculator')
- reserve = path.removeprefix('/es') == RESERVE_GUIDE
- if reserve:
-  source = 'quick-' + ('es-' if es else '') + 'construction-interest-reserve'
- builder = calculator or reserve or path.endswith('/commercial/construction-loans')
+ guide = ARTICLE_GUIDES.get(path.removeprefix('/es'))
+ if guide:
+  source = 'quick-' + ('es-' if es else '') + 'construction-' + guide
+ builder = calculator or guide is not None or path.endswith('/commercial/construction-loans')
  heading = t('Review my construction project','Revisar mi proyecto de construcción') if builder else t('Discuss your financing','Hablemos de su financiamiento')
  intro = (t('Send your name and email. If you have a site, budget or closing date, you can add those details below.',
             'Envíe su nombre y correo. Si ya tiene un terreno, un presupuesto o una fecha de cierre, puede añadir esos detalles abajo.') if builder else
           escape(purpose) + '. ' + t('Start with your name and email. Deal details are optional; we will review your inquiry and explain the next step.','Empiece con su nombre y correo. Los detalles son opcionales; revisaremos su consulta y explicaremos el siguiente paso.'))
- if reserve:
+ about_label = t('What would you like to finance?','¿Qué desea financiar?')
+ if guide == 'builder-cash':
+  heading = t('How much cash will your build need?', '¿Cuánto efectivo necesitará para su obra?')
+  intro = t('We can review what your land equity may cover, what you may need at closing and which bills come due before the first construction draw.',
+            'Podemos revisar qué parte podría cubrir con el capital de su terreno, cuánto efectivo podría necesitar al cierre y qué gastos vencerán antes del primer desembolso.')
+  details = t('Add your land and budget details (optional)', 'Añadir datos del terreno y del presupuesto (opcional)')
+  about_label = t('Where are you building? Include your estimated build cost and whether you own the lot or plan to buy it.',
+                  '¿Dónde va a construir? Indique el costo estimado de la obra y si ya tiene el terreno o piensa comprarlo.')
+ if guide == 'interest-reserve':
   heading = t('Review the reserve for my build','Revisar la reserva de mi obra')
   intro = t('Share your name and email. We can review how a later sale or refinance would change your cash needs.',
             'Comparta su nombre y correo. Podemos revisar cuánto efectivo necesitaría si se retrasa la venta o el refinanciamiento.')
@@ -53,7 +63,7 @@ def quick_form(product,purpose,es,path,full):
   <div id="estimate-preview" hidden><label for="estimate-summary">{t('Figures included with this inquiry','Cifras que se enviarán con esta consulta')}</label>
   <textarea id="estimate-summary" name="estimate_summary" rows="3" readonly disabled></textarea>
   <a href="#construction-planner">{t('Edit calculator inputs','Editar los datos de la calculadora')}</a></div></div>'''
- booking = '' if reserve else f' · <a href="{prefix}/book?product={product}">{t("Book a conversation","Reserve una conversación")}</a>'
+ booking = '' if guide else f' · <a href="{prefix}/book?product={product}">{t("Book a conversation","Reserve una conversación")}</a>'
  markup = f'''<section class="lead inquiry-quick" id="quick-inquiry"><div class="wrap"><div class="lead-card">
  {eyebrow}<h2>{heading}</h2>
  <p class="sub">{intro}</p>
@@ -64,7 +74,7 @@ def quick_form(product,purpose,es,path,full):
  <div class="lf-field"><label for="quick-email">{t('Email','Correo electrónico')}</label><input id="quick-email" name="email" type="email" autocomplete="email" required maxlength="254"/></div>
  <div class="lf-field"><label for="quick-contact">{t('How should we reply?','¿Cómo prefiere la respuesta?')}</label><select id="quick-contact" name="contact_preference"><option value="Email">{t('Email','Correo electrónico')}</option><option value="Text">{t('Text message','Mensaje de texto')}</option></select></div>
  <div class="lf-field"{" data-text-contact" if builder else ""}><label for="quick-phone">{t('Mobile number (needed for text)','Celular (necesario para texto)')}</label><input id="quick-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="quick-phone-help"/><small id="quick-phone-help">{t('Optional if you prefer email.','Opcional si prefiere correo.')}</small></div>
- {estimate}<details class="quick-details"><summary>{details}</summary><div class="lf-field"><label for="quick-about">{t('What would you like to finance?','¿Qué desea financiar?')}</label><textarea id="quick-about" name="about" rows="3" maxlength="1000" aria-describedby="quick-privacy"></textarea><small id="quick-privacy">{t('A location, financing goal or timing is enough. No SSNs, account numbers or private documents.','Basta con ubicación, objetivo o plazo. No incluya SSN, números de cuenta ni documentos privados.')}</small></div></details>
+ {estimate}<details class="quick-details"><summary>{details}</summary><div class="lf-field"><label for="quick-about">{about_label}</label><textarea id="quick-about" name="about" rows="3" maxlength="1000" aria-describedby="quick-privacy"></textarea><small id="quick-privacy">{t('A location, financing goal or timing is enough. No SSNs, account numbers or private documents.','Basta con ubicación, objetivo o plazo. No incluya SSN, números de cuenta ni documentos privados.')}</small></div></details>
  <div class="lead-actions"><span class="note">{consent} <a href="{prefix}/privacy">{t('Privacy policy','Privacidad')}</a>.</span><button class="lead-submit" type="submit">{t('Request my project review','Solicitar la revisión de mi proyecto') if builder else t('Send my inquiry','Enviar mi consulta')}</button></div>
  </form><div class="lead-success" role="status" aria-live="polite"><div class="ok">{t('Thank you. Your inquiry was submitted.','Gracias. Su consulta fue enviada.')}</div><p>{t('Our team will review it and respond by your preferred method. This is not an approval or a rate quote.','Nuestro equipo la revisará y responderá por el medio elegido. No es una aprobación ni una cotización.')}</p></div>
  <p class="quick-alternatives"><a href="{full}">{t('Ready with the numbers? Use the detailed review','¿Tiene las cifras? Use la revisión detallada')}</a>{booking}</p>
@@ -93,13 +103,17 @@ def transform(text,path):
  es=path.startswith('/es/');local=path[3:] if es else path
  text=clean(text)
  if 'noindex' in text or '<main>' not in text:return text
- if local == RESERVE_GUIDE:
+ if local in ARTICLE_GUIDES:
   prefix='/es' if es else ''
-  purpose='Reserva de intereses para construcción' if es else 'Construction interest reserve review'
+  if local == BUILDER_CASH_GUIDE:
+   purpose='Revisión del efectivo para obra nueva' if es else 'Ground-up construction cash review'
+   marker='<div id="builder-cash-review-placement"></div>'
+  else:
+   purpose='Reserva de intereses para construcción' if es else 'Construction interest reserve review'
+   marker='<div id="reserve-review-placement"></div>'
   form=quick_form('Commercial',purpose,es,path,prefix+'/commercial/construction-loans#inquire')
-  marker='<div id="reserve-review-placement"></div>'
   if text.count(marker) != 1:
-   raise ValueError('Expected one reserve inquiry location: '+path)
+   raise ValueError('Expected one article inquiry location: '+path)
   return text.replace(marker,form).replace('</head>',STYLE+'</head>')
  persona=local.startswith('/dscr/')
  home=local=='/'

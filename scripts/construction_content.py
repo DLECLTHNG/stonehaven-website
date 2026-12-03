@@ -3,7 +3,7 @@ import json
 import re
 from html import escape
 from pathlib import Path
-from inquiry_journeys import RESERVE_GUIDE
+from inquiry_journeys import ARTICLE_GUIDES, BUILDER_CASH_GUIDE, RESERVE_GUIDE
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / 'docs/construction-growth/posts.json').read_text())
@@ -65,13 +65,20 @@ def transform(text, path):
             destination = '#quick-inquiry'
         elif local.endswith('/construction-loan-property-already-owned-mortgage-payoff'):
             label = 'Revisar mi terreno y el saldo por liquidar' if es else 'Review my land equity and payoff'
-        elif local.endswith('/100-ltc-construction-loans-builder-cash-needed'):
+        elif local == BUILDER_CASH_GUIDE:
+            destination = '#quick-inquiry'
+            prompt = '¿Ya tiene un presupuesto de obra?' if es else 'Do you have a build budget?'
+            copy = ('Podemos revisar los costos del terreno y de la obra para estimar cuánto efectivo necesitaría aportar.' if es else
+                    'Share your land and construction costs for a review of what you may need to contribute.')
             label = 'Revisar el efectivo que requiere mi obra' if es else 'Review the cash needed for my build'
         early = '<!-- CONSTRUCTION-CONTENT:START --><aside class="construction-inline-inquiry"><p><strong>' + prompt + '</strong> ' + copy + '</p><a class="btn-primary" data-sh-inquiry-cta="construction-article" href="' + destination + '">' + label + '</a></aside><!-- CONSTRUCTION-CONTENT:END -->'
         def early_cta(m):
             return re.sub(r'<h2\b', lambda _: early + '<h2', m[0], count=1)
         text = re.sub(r'<article\b[^>]*class="blog-article"[^>]*>.*?</article>', early_cta, text, flags=re.S)
         text = text.replace('</head>', '<link rel="stylesheet" href="/construction-guides.css?v=2"/></head>')
+        if local == BUILDER_CASH_GUIDE:
+            text = text.replace('Share your project for follow-up by text.', 'Choose an email or text reply.').replace(
+                'Comparta su proyecto para recibir seguimiento por mensaje de texto.', 'Elija una respuesta por correo o mensaje de texto.')
         cta = 'Revisar mi proyecto de construcción' if es else 'Discuss my construction project'
         title = 'Hablemos de su próxima obra' if es else 'Let’s look at your next build'
         desc = ('Stonehaven actúa como su intermediario hipotecario. Comparta ubicación, presupuesto, terreno, monto solicitado y plazo. Empiece con una consulta breve, sin documentos privados.' if es else
@@ -79,7 +86,7 @@ def transform(text, path):
         def replace_cta(m):
             block = re.sub(r'<h2>.*?</h2>', '<h2>' + title + '</h2>', m[0], count=1, flags=re.S)
             block = re.sub(r'<p class="sub">.*?</p>', '<p class="sub">' + desc + '</p>', block, count=1, flags=re.S)
-            if local == RESERVE_GUIDE:
+            if local in ARTICLE_GUIDES:
                 block = block.replace('<a class="btn-primary" href="', '<a class="btn-primary" data-sh-inquiry-cta="article-footer" href="')
             return re.sub(r'(<a class="btn-primary"(?: data-sh-inquiry-cta="article-footer")? href=")[^"]+(">).*?(</a>)',
                           lambda a: a[1] + destination + a[2] + cta + a[3],
