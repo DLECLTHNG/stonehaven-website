@@ -29,6 +29,11 @@
     ];
     summary.value = figures.map(function (item) { return item.join(': '); }).join(' · ');
   }
+  function trackEdit(event) {
+    if (event && event.isTrusted && !used && typeof window.shTrack === 'function') {
+      used = true; window.shTrack('calc_used', {page:'construction-loan-calculator'});
+    }
+  }
   function calc(event) {
     var p = {mode: node('mode').value};
     fields.forEach(function (key) {
@@ -54,9 +59,29 @@
     });
     // Only a generic, consent-aware engagement event. No entered amounts,
     // contact data, query strings, storage or automatic lead transmission.
-    if (event && event.isTrusted && !used && typeof window.shTrack === 'function') {
-      used = true; window.shTrack('calc_used', {page:'construction-loan-calculator'});
+    trackEdit(event);
+  }
+  var drawPanel = document.getElementById('draw-interest');
+  if (drawPanel) {
+    var phaseRows = Array.from(drawPanel.querySelectorAll('[data-draw-phase]'));
+    function updateInterest(event) {
+      var phases = phaseRows.map(function (row) {
+        return {balance: row.querySelector('[data-balance]').valueAsNumber, months: row.querySelector('[data-months]').valueAsNumber};
+      });
+      var result = window.SH_CONSTRUCTION.drawInterest(node('draw-rate').valueAsNumber, phases, node('draw-delay').valueAsNumber);
+      phaseRows.forEach(function (row, i) {
+        row.querySelector('strong').textContent = result ? money.format(result.monthly[i]) : '–';
+      });
+      node('draw-error').hidden = !!result;
+      node('draw-totals').hidden = !result;
+      if (!result) return;
+      ['scheduled', 'delay', 'total'].forEach(function (key) { show('draw-out-' + key, money.format(result[key])); });
+      trackEdit(event);
     }
+    updateInterest();
+    drawPanel.querySelector('fieldset').disabled = false;
+    node('draw-editor').hidden = false;
+    drawPanel.addEventListener('input', updateInterest);
   }
   panel.querySelectorAll('input,select').forEach(function (input) { input.addEventListener('input', calc); input.addEventListener('change', calc); });
   if (include) include.addEventListener('change', function () { calc(); });

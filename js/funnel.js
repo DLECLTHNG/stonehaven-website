@@ -287,11 +287,12 @@
     var path = safePublicPath(window.location.pathname).replace(/^\/es(?=\/)/, "");
     if (path === "/blog/100-ltc-construction-loans-builder-cash-needed") return "builder-cash";
     if (path === "/blog/construction-loan-interest-reserve-vs-contingency") return "interest-reserve";
+    if (path === "/blog/construction-loan-interest-reserve-draw-schedule") return "draw-interest";
     if (path !== "/commercial/construction-loans" && path !== "/construction-loan-calculator") return "";
     var query = new URLSearchParams(window.location.search);
     if (path === "/construction-loan-calculator" && query.get("example") === "owned-land") return "owned-land";
     var guide = query.get("guide");
-    return ["owned-land", "lot-release", "interest-reserve", "builder-cash"].includes(guide) ? guide : "";
+    return ["owned-land", "lot-release", "interest-reserve", "builder-cash", "draw-interest"].includes(guide) ? guide : "";
   }
   function guideForForm(form) {
     var id = form.getAttribute("data-sh-form") || "";
@@ -660,7 +661,7 @@
       if (a) analyticsOnly("phone_click", { page_path: window.location.pathname, language: document.documentElement.lang || "en" });
       var cta = event.target.closest && event.target.closest('a[data-sh-inquiry-cta]');
       var placement = cta && cta.getAttribute && cta.getAttribute('data-sh-inquiry-cta');
-      if (!privateContext() && ['construction-result', 'construction-article', 'management-build', 'management-purchase', 'broker-introduction', 'sba-building',
+      if (!privateContext() && ['construction-result', 'construction-article', 'draw-interest-review', 'management-build', 'management-purchase', 'broker-introduction', 'sba-building',
         'home-hero', 'home-proof', 'builder-hero', 'builder-proof', 'builder-example', 'builder-detailed',
         'article-footer', 'calculator-footer', 'product-inquiry'].indexOf(placement) !== -1) {
         analyticsOnly('inquiry_cta_click', { placement: placement, page_path: safePublicPath(window.location.pathname), language: document.documentElement.lang || 'en' });

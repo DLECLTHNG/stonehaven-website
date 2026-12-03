@@ -117,7 +117,7 @@ for path,(file,text) in pages.items():
  text=hud_content(text,path)
  text=construction_content(text,path)
  text=add_editor(text,path)
- guide={**ARTICLE_GUIDES,'/blog/subdivision-loan-lot-release-prices':'lot-release','/blog/construction-loan-property-already-owned-mortgage-payoff':'owned-land'}.get(local)
+ guide={**ARTICLE_GUIDES,'/blog/construction-loan-interest-reserve-draw-schedule':'draw-interest','/blog/subdivision-loan-lot-release-prices':'lot-release','/blog/construction-loan-property-already-owned-mortgage-payoff':'owned-land'}.get(local)
  if guide:
   def guide_link(m):
    key='example' if guide=='owned-land' and m[1].endswith('/construction-loan-calculator') else 'guide'

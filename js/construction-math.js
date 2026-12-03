@@ -28,7 +28,22 @@
     var loan = Math.min(base.loan, p.value * (1 - valueDrop) * p.ltv / 100);
     return {loan: loan, gap: Math.max(0, base.need + extra - loan) + p.excluded};
   }
-  var api = {size: size, stress: stress};
+  function drawInterest(rate, phases, delayMonths) {
+    if (!Number.isFinite(rate) || rate < 0 || rate > 100 || !Number.isSafeInteger(delayMonths) ||
+        delayMonths < 0 || !Array.isArray(phases) || !phases.length) return null;
+    var monthly = [], scheduled = 0;
+    for (var phase of phases) {
+      if (!phase || !Number.isFinite(phase.balance) || phase.balance < 0 ||
+          !Number.isSafeInteger(phase.months) || phase.months < 1) return null;
+      var interest = phase.balance * (rate / 100 / 12);
+      monthly.push(interest);
+      scheduled += interest * phase.months;
+    }
+    var delay = monthly[monthly.length - 1] * delayMonths;
+    if (!Number.isFinite(scheduled + delay)) return null;
+    return {monthly: monthly, scheduled: scheduled, delay: delay, total: scheduled + delay};
+  }
+  var api = {size: size, stress: stress, drawInterest: drawInterest};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SH_CONSTRUCTION = api;
 })(typeof window !== 'undefined' ? window : globalThis);
