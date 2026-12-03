@@ -4,10 +4,10 @@
 -- explicit team decision at report time applies even if made after intake.
 BEGIN READ ONLY;
 WITH guides(guide, ordering) AS (
-  VALUES ('owned-land', 1), ('lot-release', 2), ('interest-reserve', 3), ('builder-cash', 4), ('unattributed', 5)
+  VALUES ('owned-land', 1), ('lot-release', 2), ('interest-reserve', 3), ('builder-cash', 4), ('draw-interest', 5), ('unattributed', 6)
 ), intake AS (
   SELECT l.id,
-    CASE WHEN l.intake_extra->>'construction_guide' IN ('owned-land','lot-release','interest-reserve','builder-cash')
+    CASE WHEN l.intake_extra->>'construction_guide' IN ('owned-land','lot-release','interest-reserve','builder-cash','draw-interest')
          THEN l.intake_extra->>'construction_guide' ELSE 'unattributed' END AS guide
   FROM "Lead" l
   WHERE l."sourceChannel" = 'website' AND l.product = 'Commercial'

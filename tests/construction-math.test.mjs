@@ -21,3 +21,18 @@ test('invalid and incomplete assumptions do not produce reassuring estimates', (
   for(const patch of [{land:NaN},{value:0},{hard:-1},{ltc:101},{ltv:0},{ltv:0.05},{mode:'other'},{finance:Infinity},{soft:''},{hard:Number.MAX_VALUE,soft:Number.MAX_VALUE}])assert.equal(C.size({...base,...patch}),null);
   assert.equal(C.stress(base,0,1),null); assert.equal(C.stress(base,-1,0),null);
 });
+test('draw interest uses outstanding balances for each phase and prices a delay separately', () => {
+  const phases = [400000,900000,1400000,1800000].map(balance => ({balance, months:3}));
+  const result = C.drawInterest(8, phases, 2);
+  assert.deepEqual(result.monthly.map(Math.round), [2667,6000,9333,12000]);
+  assert.equal(result.scheduled, 90000);
+  assert.equal(result.delay, 24000);
+  assert.equal(result.total, 114000);
+  assert.equal(C.drawInterest(12, [{balance:50000, months:2}, {balance:0, months:1}], 3).total, 1000);
+  assert.equal(C.drawInterest(0, phases, 0).total, 0);
+  for (const [rate, schedule, delay] of [[NaN,phases,2], [101,phases,2], [8,[],0],
+    [8,[{balance:-1,months:3}],0], [8,[{balance:1,months:0}],0], [8,[{balance:1,months:1.5}],0],
+    [8,phases,-1], [8,phases,0.5], [100,[{balance:Number.MAX_VALUE,months:60}],0]]) {
+    assert.equal(C.drawInterest(rate, schedule, delay), null);
+  }
+});

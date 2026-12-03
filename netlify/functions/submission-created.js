@@ -39,7 +39,7 @@ exports.handler = async (event) => {
   }
   // Only the dedicated construction forms can claim a public guide source.
   const constructionForm = /^(?:quick-(?:es-)?(?:commercial-construction-loans|construction-loan-calculator|construction-interest-reserve|construction-builder-cash)|commercial-construction-loans)$/.test(data.page || '');
-  if (!constructionForm || !['owned-land', 'lot-release', 'interest-reserve', 'builder-cash'].includes(extra.construction_guide)) delete extra.construction_guide;
+  if (!constructionForm || !['owned-land', 'lot-release', 'interest-reserve', 'builder-cash', 'draw-interest'].includes(extra.construction_guide)) delete extra.construction_guide;
   if (constructionForm) extra.source_form_id = data.page;
   if (data.page === 'contact') {
     if (['Financing', 'Professional introduction'].includes(data.inquiry_purpose)) {

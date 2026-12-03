@@ -129,6 +129,8 @@ test('saved construction sources reach the Commercial CRM relay only on eligible
     ['quick-construction-interest-reserve','interest-reserve','interest-reserve'],
     ['quick-es-construction-interest-reserve','interest-reserve','interest-reserve'],
     ['quick-construction-loan-calculator','interest-reserve','interest-reserve'],
+    ['quick-construction-loan-calculator','draw-interest','draw-interest'],
+    ['quick-es-construction-loan-calculator','draw-interest','draw-interest'],
     ['quick-construction-builder-cash','builder-cash','builder-cash'],
     ['quick-es-construction-builder-cash','builder-cash','builder-cash'],
     ['quick-commercial-construction-loans','unrecognized',undefined],

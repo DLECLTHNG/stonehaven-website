@@ -1,8 +1,8 @@
 {
   "en": {
-    "title": "Construction Loan Calculator: LTC, Land Equity & Cash | Stonehaven",
+    "title": "Construction Loan Calculator: Land Equity, Cash & Draw Interest",
     "heading": "Construction loan calculator",
-    "desc": "Estimate a ground-up construction loan using cost and completed value. Compare land ownership, existing debt and the funding gap before requesting terms.",
+    "desc": "Estimate a ground-up construction loan, land equity and cash to build. Calculate monthly interest on draws and see how a delayed sale changes the reserve.",
     "intro": "Work out what your budget asks of the financing. This planning calculator separates the project cost basis from money still needed, then applies your own cost and value limits.",
     "scope": "For business-purpose builds, spec homes and teardown projects. All starting figures are hypothetical assumptions, not Stonehaven program terms. Stonehaven is your mortgage broker.",
     "groups": [
@@ -38,7 +38,7 @@
       ],
       "finance": [
         "Financing and carry allowance ($)",
-        "Include estimated interest, fees, insurance and taxes once. Interest is not calculated automatically."
+        "Include interest, fees, insurance and taxes once. You can estimate interest in the separate draw worksheet below."
       ],
       "excluded": [
         "Additional costs outside eligible budget ($)",
@@ -106,12 +106,41 @@
     "guide": "Compare construction term sheets",
     "sources_title": "Methodology and sources",
     "sources": "The formulas and worked examples are Stonehaven planning calculations. The OCC’s commercial real estate handbook explains LTC, LTV and construction budget review; it is banking guidance, not a list of Stonehaven loan terms.",
-    "reviewed": "Methodology reviewed October 28, 2026"
+    "reviewed": "Methodology reviewed December 3, 2026",
+    "draw": {
+      "jump": "Estimate monthly interest on construction draws",
+      "heading": "How much interest will I pay during construction?",
+      "intro": "Monthly interest depends on how much you have drawn. Start with the four phases of a hypothetical spec home, then change the balances, rate and months to match your draw schedule.",
+      "guide": "See the math behind the builder example",
+      "assumptions": "Draw schedule assumptions",
+      "rate": "Assumed annual interest rate (%)",
+      "delay": "Extra months before payoff",
+      "phases": [
+        "Site work and foundation",
+        "Framing and rough-ins",
+        "Finishes",
+        "Completion to sale"
+      ],
+      "balance": "Average outstanding balance ($)",
+      "months": "Months in phase",
+      "monthly": "Interest per month",
+      "totals": {
+        "scheduled": "Interest through planned payoff",
+        "delay": "Added interest if payoff is delayed",
+        "total": "Total interest including delay"
+      },
+      "error": "Enter a balance of zero or more for each phase, at least one whole month per phase, zero or more whole months of delay and a rate from 0% to 100%.",
+      "method": "Each phase uses its average outstanding balance × annual rate ÷ 12. The delay uses the final phase’s balance. Actual draw dates, rate changes, fees, day counts and interest added to principal can change the amount due.",
+      "privacy": "These figures stay on this page. The loan-sizing estimate and inquiry are separate.",
+      "fallback": "At the sample 8% rate, four three-month phases with balances of $400,000, $900,000, $1.4 million and $1.8 million cost $90,000 in interest. Two extra months at $1.8 million add $24,000, bringing the total to $114,000. Enable JavaScript to edit the example.",
+      "ask": "Have a site, a build budget and a target sale date? We can review the timing of your draws and how much cash you may need to carry the project.",
+      "cta": "Review my construction financing"
+    }
   },
   "es": {
-    "title": "Calculadora de construcción: LTC, terreno y capital | Stonehaven",
+    "title": "Calculadora de préstamos de construcción: terreno e intereses",
     "heading": "Calculadora de préstamos de construcción",
-    "desc": "Estime financiamiento de obra nueva con costo y valor terminado. Compare terreno propio, deuda existente y capital faltante antes de solicitar términos.",
+    "desc": "Estime el préstamo de obra nueva, el capital del terreno y el efectivo necesario. Calcule los intereses mensuales por desembolso y el costo de una venta tardía.",
     "intro": "Vea qué financiamiento necesita su presupuesto. Esta calculadora separa la base de costo del proyecto del dinero pendiente y aplica los límites sobre costo y valor que usted elija.",
     "scope": "Para obras con fines de inversión, viviendas para venta y proyectos de demolición y reconstrucción. Las cifras iniciales son supuestos hipotéticos, no términos de Stonehaven. Stonehaven actúa como su intermediario hipotecario.",
     "groups": [
@@ -147,7 +176,7 @@
       ],
       "finance": [
         "Reserva para financiamiento y mantenimiento ($)",
-        "Incluya intereses, cargos, seguros e impuestos estimados una sola vez. No calculamos intereses automáticamente."
+        "Incluya intereses, comisiones, seguros e impuestos una sola vez. Puede estimar los intereses en el cálculo por etapas de esta página."
       ],
       "excluded": [
         "Costos adicionales fuera del presupuesto admisible ($)",
@@ -215,6 +244,35 @@
     "guide": "Comparar propuestas de construcción",
     "sources_title": "Metodología y fuentes",
     "sources": "Las fórmulas y ejemplos son cálculos de planificación de Stonehaven. El manual de bienes raíces comerciales de la OCC explica LTC, LTV y revisión de presupuestos; es orientación bancaria, no términos de préstamos de Stonehaven.",
-    "reviewed": "Metodología revisada el 28 de octubre de 2026"
+    "reviewed": "Metodología revisada el 3 de diciembre de 2026",
+    "draw": {
+      "jump": "Calcular los intereses mensuales de la obra",
+      "heading": "¿Cuánto pagaré de intereses durante la obra?",
+      "intro": "Los intereses de cada mes dependen de cuánto haya utilizado del préstamo. El ejemplo parte de una vivienda construida para la venta. Ajuste los saldos, la tasa y los meses de cada etapa a su calendario de desembolsos.",
+      "guide": "Vea cómo se calcula el ejemplo paso a paso",
+      "assumptions": "Supuestos del calendario de desembolsos",
+      "rate": "Tasa de interés anual supuesta (%)",
+      "delay": "Meses adicionales hasta liquidar la deuda",
+      "phases": [
+        "Preparación del terreno y cimientos",
+        "Estructura e instalaciones",
+        "Acabados",
+        "Desde la terminación hasta la venta"
+      ],
+      "balance": "Saldo pendiente promedio ($)",
+      "months": "Meses en la etapa",
+      "monthly": "Intereses por mes",
+      "totals": {
+        "scheduled": "Intereses hasta la fecha de liquidación prevista",
+        "delay": "Intereses adicionales por la demora",
+        "total": "Intereses totales con la demora"
+      },
+      "error": "Indique un saldo de cero o más por etapa, al menos un mes entero por etapa, cero o más meses enteros de retraso y una tasa entre 0% y 100%.",
+      "method": "Para cada etapa se multiplica el saldo pendiente promedio por la tasa anual y se divide entre 12. Para los meses de demora se usa el saldo de la última etapa. Las fechas de desembolso, los cambios de tasa, las comisiones, el cómputo de días y los intereses capitalizados pueden cambiar el importe real.",
+      "privacy": "Estas cifras se quedan en esta página. La estimación del monto del préstamo y la consulta se manejan por separado.",
+      "fallback": "Con la tasa hipotética del 8%, cuatro etapas de tres meses con saldos de $400,000, $900,000, $1.4 millones y $1.8 millones generan $90,000 de intereses. Dos meses más con un saldo de $1.8 millones añaden $24,000, para un total de $114,000. Active JavaScript para editar el ejemplo.",
+      "ask": "¿Ya tiene terreno, presupuesto y fecha prevista de venta? Podemos revisar cuándo necesitará cada desembolso y cuánto efectivo podría hacerle falta hasta cerrar la venta.",
+      "cta": "Consultar sobre el financiamiento de mi obra"
+    }
   }
 }
