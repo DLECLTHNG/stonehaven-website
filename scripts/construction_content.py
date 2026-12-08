@@ -19,7 +19,7 @@ EXISTING_ARTICLES = {
 }
 ENTRY_PAGES = {
     '/commercial', '/resources/commercial', '/blog', '/commercial/construction-loans',
-    '/commercial/land-development-loans',
+    '/commercial/land-development-loans', '/commercial/spec-home-construction-loans',
     '/commercial/construction-financing-for-architects',
     '/commercial/development-financing-for-architects',
 }
@@ -43,6 +43,10 @@ def transform(text, path):
     links = [(prefix + '/commercial/construction-loans', 'Financiamiento de obra nueva' if es else 'Ground-up construction financing')]
     links.append((prefix + '/construction-loan-calculator', 'Calculadora: terreno, LTC y capital faltante' if es else 'Construction calculator: land equity, LTC and funding gap'))
     links += [(prefix + '/blog/' + p['slug'], p['esTitle'] if es else p['title']) for p in POSTS if local != '/blog/' + p['slug']]
+    if local in ['/commercial/construction-loans', '/blog/financing-multiple-spec-homes-builder-exposure', '/blog/spec-home-construction-loans-without-presales']:
+        links.insert(0, (prefix + '/commercial/spec-home-construction-loans', 'Financiar varias viviendas sin preventa' if es else 'Financing for multiple spec homes'))
+    if local in ['/blog/subdivision-loan-lot-release-prices','/blog/lot-release-first-construction-draw','/blog/bulk-lot-sale-release-price-cash-flow','/commercial/construction-loans']:
+        links.insert(0, (prefix + '/commercial/land-development-loans', 'Financiar una urbanización' if es else 'Subdivision and horizontal development loans'))
     links = [(url, label) for url, label in links if url != path]
     heading = 'Planifique su próxima obra' if es else 'Plan your next ground-up build'
     intro = 'Revise terreno, desembolsos, varias obras y la salida de alquiler antes de comprometer capital.' if es else 'Work through land, draws, multiple starts and the rental exit before committing capital.'

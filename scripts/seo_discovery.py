@@ -10,7 +10,7 @@ PILLARS = ['/', '/commercial', '/commercial/construction-loans', '/commercial/fi
            '/commercial/hud-financing', '/commercial/hud-223f-loans',
            '/commercial/hud-221d4-construction-loans', '/commercial/hud-build-to-rent-financing',
            '/commercial/hud-232-healthcare-financing',
-           '/commercial/land-development-loans',
+           '/commercial/land-development-loans', '/commercial/spec-home-construction-loans',
            '/commercial/bridge-loans', '/commercial/multifamily', '/commercial/mixed-use',
            '/commercial/commercial-property', '/commercial/multifamily-acquisition',
            '/commercial/multifamily-agency-vs-bridge', '/commercial/apartment-construction-loan-takeout',

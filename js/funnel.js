@@ -91,6 +91,8 @@
   var ATTR_KEY = "sh_source_context_v1";
   var CHANNELS = ["organic_search", "ai_referral", "paid_campaign", "referral", "direct_or_unknown"];
   var CRE_CONTENT = [
+    "/blog/ground-up-construction-draw-schedule-cash-flow",
+    "/commercial/spec-home-construction-loans",
     "/blog/45-million-builder-fix-and-flip-capital",
     "/blog/atlanta-teardown-rebuild-construction-financing",
     "/blog/100-ltc-construction-loans-builder-cash-needed",
@@ -285,6 +287,9 @@
   function constructionGuide() {
     if (privateContext()) return "";
     var path = safePublicPath(window.location.pathname).replace(/^\/es(?=\/)/, "");
+    if (path === "/blog/ground-up-construction-draw-schedule-cash-flow") return "draw-gap";
+    if (path === "/commercial/spec-home-construction-loans") return "multi-spec";
+    if (path === "/commercial/land-development-loans") return "land-development";
     if (path === "/blog/subdivision-loan-lot-release-prices") return "lot-release";
     if (path === "/blog/construction-loan-property-already-owned-mortgage-payoff") return "owned-land";
     if (path === "/blog/construction-loan-term-sheet-comparison") return "term-sheet";
@@ -295,11 +300,11 @@
     var query = new URLSearchParams(window.location.search);
     if (path === "/construction-loan-calculator" && query.get("example") === "owned-land") return "owned-land";
     var guide = query.get("guide");
-    return ["owned-land", "lot-release", "interest-reserve", "builder-cash", "draw-interest", "term-sheet"].includes(guide) ? guide : "";
+    return ["owned-land", "lot-release", "interest-reserve", "builder-cash", "draw-interest", "term-sheet", "draw-gap", "multi-spec", "land-development"].includes(guide) ? guide : "";
   }
   function guideForForm(form) {
     var id = form.getAttribute("data-sh-form") || "";
-    if (!/^(?:quick-(?:es-)?(?:commercial-construction-loans|construction-loan-calculator|construction-(?:interest-reserve|builder-cash|owned-land|lot-release|term-sheet))|commercial-construction-loans)$/.test(id)) return "";
+    if (!/^(?:quick-(?:es-)?(?:commercial-(?:construction-loans|spec-home-construction-loans|land-development-loans)|construction-loan-calculator|construction-(?:interest-reserve|builder-cash|owned-land|lot-release|term-sheet|draw-gap))|commercial-(?:construction-loans|spec-home-construction-loans|land-development-loans))$/.test(id)) return "";
     return constructionGuide();
   }
   function carryConstructionGuide() {
@@ -326,7 +331,7 @@
   var editedGuide = "";
   document.addEventListener("sh-builder-edit", function () {
     var guide = constructionGuide();
-    if (editedGuide || !["owned-land", "lot-release", "term-sheet"].includes(guide)) return;
+    if (editedGuide || !["owned-land", "lot-release", "term-sheet", "draw-gap"].includes(guide)) return;
     editedGuide = guide;
     analyticsOnly("calc_used", {construction_guide: guide, language: document.documentElement.lang || "en"});
   });

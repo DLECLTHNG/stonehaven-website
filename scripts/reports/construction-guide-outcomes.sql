@@ -4,10 +4,10 @@
 -- explicit team decision at report time applies even if made after intake.
 BEGIN READ ONLY;
 WITH guides(guide, ordering) AS (
-  VALUES ('owned-land', 1), ('lot-release', 2), ('interest-reserve', 3), ('builder-cash', 4), ('draw-interest', 5), ('term-sheet', 6), ('unattributed', 7)
+  VALUES ('owned-land', 1), ('lot-release', 2), ('interest-reserve', 3), ('builder-cash', 4), ('draw-interest', 5), ('term-sheet', 6), ('draw-gap', 7), ('multi-spec', 8), ('land-development', 9), ('unattributed', 10)
 ), intake AS (
   SELECT l.id, l.intake_extra->>'construction_tool_used' = 'yes' AS edited_tool,
-    CASE WHEN l.intake_extra->>'construction_guide' IN ('owned-land','lot-release','interest-reserve','builder-cash','draw-interest','term-sheet')
+    CASE WHEN l.intake_extra->>'construction_guide' IN ('owned-land','lot-release','interest-reserve','builder-cash','draw-interest','term-sheet','draw-gap','multi-spec','land-development')
          THEN l.intake_extra->>'construction_guide' ELSE 'unattributed' END AS guide
   FROM "Lead" l
   WHERE l."sourceChannel" = 'website' AND l.product = 'Commercial'
@@ -19,7 +19,10 @@ WITH guides(guide, ordering) AS (
       'quick-construction-owned-land','quick-es-construction-owned-land',
       'quick-construction-lot-release','quick-es-construction-lot-release',
       'quick-construction-term-sheet','quick-es-construction-term-sheet',
-      'commercial-construction-loans')
+      'quick-construction-draw-gap','quick-es-construction-draw-gap',
+      'quick-commercial-spec-home-construction-loans','quick-es-commercial-spec-home-construction-loans',
+      'quick-commercial-land-development-loans','quick-es-commercial-land-development-loans',
+      'commercial-spec-home-construction-loans','commercial-land-development-loans','commercial-construction-loans')
     AND l."createdAt" >= (:'start'::date::timestamp AT TIME ZONE 'America/New_York' AT TIME ZONE 'UTC')
     AND l."createdAt" < (:'stop'::date::timestamp AT TIME ZONE 'America/New_York' AT TIME ZONE 'UTC')
     AND concat_ws(' ',l.name,l.email,l.intake_extra::text) !~* 'SHQA[0-9]{8}|monitor canary'

@@ -4,9 +4,9 @@
   "type": "guide",
   "product": "Commercial",
   "en": {
-    "title": "Construction loan draws: how much cash do builders need between payments?",
-    "metaTitle": "Construction Loan Draws & Builder Cash Flow | Stonehaven",
-    "desc": "Map construction draws, inspections, retainage and deposits before breaking ground. A worked cash-flow example explains why loan size is not spendable cash.",
+    "title": "Construction draw calculator for builder working capital",
+    "metaTitle": "Construction Draw & Working Capital Calculator | Stonehaven",
+    "desc": "Estimate how much cash you need between construction loan draws. Enter bills, retainage and payment dates to see your largest shortfall if funding arrives late.",
     "eyebrow": "Construction · Draws and working cash",
     "terms": [
       [
@@ -23,7 +23,13 @@
       ]
     ],
     "body": [
-      "<strong>A construction loan commitment is not a bank balance available on day one.</strong> Funds may be held back and released as work meets the loan’s draw conditions. Before starting, match the contractor’s payment dates to inspection, documentation and disbursement requirements. The gap between paying for work and receiving an advance is part of the builder’s cash plan.",
+      "To estimate working capital, list each bill on the day you pay it and each net draw on the day you expect the money. The lowest running cash balance shows how much extra cash you may need. Try the same schedule with a delayed inspection.",
+      "<div id=\"builder-worksheet\"></div>",
+      "<div id=\"builder-review-placement\"></div>",
+      {
+        "h": "What does a two-week delay cost in cash?"
+      },
+      "Suppose you start with $100,000, pay $90,000 on day 1 and another $70,000 on day 15. A $90,000 draw less 10% retainage puts $81,000 back on day 10. That leaves $21,000 after the second payment. If the draw slips to day 24, you are $60,000 short on day 15. The same bills and reimbursements can require very different amounts of working capital.",
       "Stonehaven helps builders review that structure as a mortgage broker. A proposal that finances a large share of the budget still needs a workable first-draw plan and enough liquidity for the next stage.",
       {
         "h": "Separate four numbers on every draw"
@@ -72,9 +78,9 @@
     ]
   },
   "es": {
-    "title": "Desembolsos de construcción: cuánto efectivo necesita entre pagos",
-    "metaTitle": "Desembolsos de construcción y efectivo | Stonehaven",
-    "desc": "Coordine desembolsos, inspecciones, retenciones y depósitos antes de iniciar. Un ejemplo explica por qué el monto aprobado no es efectivo disponible.",
+    "title": "Calculadora de desembolsos y capital para la obra",
+    "metaTitle": "Calculadora de desembolsos de obra | Stonehaven",
+    "desc": "Calcule cuánto efectivo necesita entre desembolsos de construcción. Ingrese facturas, retenciones y fechas para ver el déficit si se retrasa un pago.",
     "eyebrow": "Construcción · Desembolsos y liquidez",
     "terms": [
       [
@@ -91,7 +97,13 @@
       ]
     ],
     "body": [
-      "<strong>El compromiso de un préstamo de construcción no es un saldo bancario disponible el primer día.</strong> Los fondos pueden reservarse y liberarse cuando la obra cumple las condiciones. Antes de empezar, coordine los pagos del contratista con inspecciones, documentos y desembolsos. La diferencia entre pagar la obra y recibir fondos forma parte de su plan de efectivo.",
+      "Para calcular el capital de trabajo, anote las facturas el día que las paga y cada desembolso neto el día que espera cobrarlo. El saldo más bajo indica cuánto efectivo adicional podría necesitar. Pruebe el mismo calendario con una inspección tardía.",
+      "<div id=\"builder-worksheet\"></div>",
+      "<div id=\"builder-review-placement\"></div>",
+      {
+        "h": "¿Cuánto efectivo exige una demora de dos semanas?"
+      },
+      "Suponga que dispone de $100,000, paga $90,000 el día 1 y otros $70,000 el día 15. Con una retención del 10%, el primer desembolso de $90,000 aporta $81,000 el día 10. Le quedan $21,000 después del segundo pago. Si cobra el día 24, le faltarán $60,000 el día 15. Los mismos gastos y reembolsos pueden exigir distintas cantidades de capital de trabajo.",
       "Stonehaven ayuda a revisar esa estructura como intermediario hipotecario. Financiar gran parte del presupuesto no elimina la necesidad de planificar el primer desembolso y disponer de liquidez para la siguiente etapa.",
       {
         "h": "Separe cuatro cifras en cada solicitud"
@@ -140,7 +152,7 @@
     ]
   },
   "contentRevision": {
-    "updated": "2026-11-01",
+    "updated": "2026-12-08",
     "citations": [
       "https://help.aiacontracts.com/hc/en-us/articles/1500009387461-summary-g702-1992-application-and-certificate-for-payment",
       "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf"

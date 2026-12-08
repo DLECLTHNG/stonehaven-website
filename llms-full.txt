@@ -1,6 +1,6 @@
 # Stonehaven Lending: public pillar content
 
-Latest source content update: 2026-11-18.
+Latest source content update: 2026-12-08.
 
 Selected public English pillar excerpts for the three promoted business lines. Navigation, input controls, footers and references to other programs are omitted. Excerpts retain their source links. Canonical web pages remain authoritative. This file does not establish indexing, rankings or program eligibility.
 
@@ -185,6 +185,10 @@ Underwriting background: OCC commercial real estate lending handbook (https://ww
 ### What are you planning?
 
 Start with the project. Each guide explains what to review and what to prepare.
+
+#### Build multiple spec homes (https://stonehavencre.com/commercial/spec-home-construction-loans)
+
+Compare a builder line with individual loans and check overlapping starts.
 
 #### Ground-up construction financing (https://stonehavencre.com/commercial/construction-loans)
 
@@ -447,7 +451,7 @@ Work through land, draws, multiple starts and the rental exit before committing 
 - Ground-up construction financing (https://stonehavencre.com/commercial/construction-loans)
 - Construction calculator: land equity, LTC and funding gap (https://stonehavencre.com/construction-loan-calculator)
 - Spec home construction loans: can you build without a buyer? (https://stonehavencre.com/blog/spec-home-construction-loans-without-presales)
-- Construction loan draws: how much cash do builders need between payments? (https://stonehavencre.com/blog/ground-up-construction-draw-schedule-cash-flow)
+- Construction draw calculator for builder working capital (https://stonehavencre.com/blog/ground-up-construction-draw-schedule-cash-flow)
 - Financing multiple spec homes: plan exposure, starts and sales (https://stonehavencre.com/blog/financing-multiple-spec-homes-builder-exposure)
 - Build-to-rent financing: plan the DSCR exit before construction (https://stonehavencre.com/blog/build-to-rent-construction-loan-dscr-exit)
 - How to compare construction loan term sheets before you commit (https://stonehavencre.com/blog/construction-loan-term-sheet-comparison)
@@ -787,9 +791,11 @@ Planning a long-term apartment or rental-community hold? Explore HUD acquisition
 
 Work through land, draws, multiple starts and the rental exit before committing capital.
 
+- Subdivision and horizontal development loans (https://stonehavencre.com/commercial/land-development-loans)
+- Financing for multiple spec homes (https://stonehavencre.com/commercial/spec-home-construction-loans)
 - Construction calculator: land equity, LTC and funding gap (https://stonehavencre.com/construction-loan-calculator)
 - Spec home construction loans: can you build without a buyer? (https://stonehavencre.com/blog/spec-home-construction-loans-without-presales)
-- Construction loan draws: how much cash do builders need between payments? (https://stonehavencre.com/blog/ground-up-construction-draw-schedule-cash-flow)
+- Construction draw calculator for builder working capital (https://stonehavencre.com/blog/ground-up-construction-draw-schedule-cash-flow)
 - Financing multiple spec homes: plan exposure, starts and sales (https://stonehavencre.com/blog/financing-multiple-spec-homes-builder-exposure)
 - Build-to-rent financing: plan the DSCR exit before construction (https://stonehavencre.com/blog/build-to-rent-construction-loan-dscr-exit)
 - How to compare construction loan term sheets before you commit (https://stonehavencre.com/blog/construction-loan-term-sheet-comparison)
@@ -1525,28 +1531,49 @@ Stonehaven acts as your mortgage broker. This is an initial inquiry; financing i
 
 ---
 
-# Land development loans From site to finished lots
+# Subdivision and horizontal development loans
 
 Source: https://stonehavencre.com/commercial/land-development-loans
 
-LAND ACQUISITION · DEVELOPMENT · FINISHED LOTS
+Land development financing
 
-## Land development loans
-From site to finished lots
+## Subdivision and horizontal development loans
 
-From a site under contract to a subdivision ready for homebuilders, Stonehaven helps developers arrange capital for land acquisition, site improvements and finished lots. Bring us the project, the budget and the plan for getting repaid.
+Buying a tract, installing utilities or delivering finished lots? We help developers structure financing around site work, builder contracts and the dates lots can actually close.
 
-Discuss your financing (https://stonehavencre.com/commercial/land-development-loans#quick-inquiry) See the numbers (https://stonehavencre.com/commercial/land-development-loans#example)
+Review my subdivision (https://stonehavencre.com/commercial/land-development-loans#quick-inquiry) See the numbers (https://stonehavencre.com/commercial/land-development-loans#example)
 
 The short answer
 
-### Land development and residential lot financing
+### What does a horizontal development loan cover?
 
-Land acquisition and development financing, often called A&D financing, supports the purchase and preparation of land for a business-purpose real estate project. Residential lot financing addresses the lots a developer sells or a builder holds before home construction. Stonehaven is a mortgage brokerage: we help package the project, compare suitable lending sources and work through the financing structure with you.
+Horizontal development financing pays for eligible work that turns a tract into buildable lots, such as grading, drainage, roads and utilities. An acquisition and development loan can also include the land purchase. Confirm separately how you will finance the homes. Stonehaven acts as your mortgage broker.
 
 Project scope | Land acquisition, residential subdivisions, horizontal development and finished-lot inventory.
 
 Financing size | Share the total project cost and requested financing. We assess the capital need, available equity and repayment plan for each deal.
+
+### From site work to the first home
+
+Start with the first block of lots you can deliver. A road or sewer connection serving the entire subdivision may need to be paid for before the first ten lots can sell.
+
+#### Model a lot release
+
+Change the order of sales to see how much cash stays in the project after debt payments.
+
+Explore →  (https://stonehavencre.com/blog/subdivision-loan-lot-release-prices#lot-release-example)
+
+#### Check the gap between draws
+
+Match contractor payments to reimbursements and test a delay.
+
+Explore →  (https://stonehavencre.com/blog/ground-up-construction-draw-schedule-cash-flow#draw-calculator)
+
+#### Finance several spec homes
+
+Compare staggered starts with building all the homes at once.
+
+Explore →  (https://stonehavencre.com/commercial/spec-home-construction-loans)
 
 ### Capital for the stage your project is in
 
@@ -1562,9 +1589,9 @@ You own or control the land and are preparing buildable lots. Present the work i
 
 You are purchasing completed lots, holding inventory for your own builds or selling lots to other homebuilders. We help explain how lot ownership, construction starts and sale proceeds connect.
 
-### Land development loan terms: what to check on a term sheet
+### Which terms affect cash between lot sales?
 
-A rate is only one term. Compare these items against the same budget and lot-sale schedule. Stonehaven helps you review the proposal as your mortgage broker; the signed loan documents and underwriting determine the actual terms.
+Compare each proposal against the same civil budget and delivery schedule. Check the release terms before committing to builder prices.
 
 Transparent assumptions
 
@@ -1598,6 +1625,10 @@ The $7 million figure is projected gross sales, not an appraisal, profit or cash
 
 For a separate repayment illustration, a $175,000 lot sale with an agreed $110,000 principal release payment leaves $65,000 before other closing costs and obligations. That remainder is not automatically distributable profit. Use the actual release agreement when planning cash flow.
 
+Suppose the first ten lots close at $175,000 each. With $105,000 of debt repaid and $5,000 of selling costs per lot, those closings leave $650,000. A $900,000 utility invoice due next would leave a $250,000 gap before other available funds.
+
+If only six of the ten lots close on time, the same invoice leaves a $510,000 gap. Ask the builder which approvals trigger each purchase and what happens if utility acceptance slips.
+
 ### How Stonehaven helps move the project forward
 
 #### 1. Turn the plan into a financing request
@@ -1628,6 +1659,10 @@ This page is for business-purpose development and lot financing. If you are buil
 
 ### Questions before you start
 
+What is a builder takedown schedule?
+
+It sets out when a builder is expected to purchase groups of lots. Check the minimum number per closing, deposits, inspection rights and conditions that let the buyer postpone or cancel. Match each closing to the loan’s required release payment.
+
 Can land I already own contribute to the deal?
 
 We can review a project with owned land. Share the acquisition basis, current debt and any recent valuation. Whether the land receives equity credit, and how much, depends on the lender’s accepted basis and the financing structure. Existing ownership does not automatically eliminate the need for cash.
@@ -1650,11 +1685,9 @@ How quickly will I hear back?
 
 We aim to provide initial deal feedback in under one hour and follow up by text. Initial feedback is a first look at the scenario, not a lender approval or a commitment to close on a particular date. Include your target closing date so timing is part of the review.
 
- Start a conversation
+### Discuss my subdivision
 
-### Discuss your financing
-
-Land development financing. Start with your name and email. Deal details are optional; we will review your inquiry and explain the next step.
+Send your name and email. If you have a site, budget or closing date, you can add those details below.
 
 Thank you. Your inquiry was submitted.
 
@@ -1713,7 +1746,7 @@ The OCC materials below provide background on bank development-loan review, valu
 - OCC: Commercial Real Estate Lending handbook (https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf)
 - OCC: Residential Tract Development Lending FAQs (https://www.occ.treas.gov/news-issuances/bulletins/2005/bulletin-2005-32.html)
 
-Updated October 25, 2026. Editorial standards (https://stonehavencre.com/editorial-policy)  · Meet the team (https://stonehavencre.com/management)
+Updated December 8, 2026. Editorial standards (https://stonehavencre.com/editorial-policy)  · Meet the team (https://stonehavencre.com/management)
 
 ### Prepare the next decision
 
@@ -1726,7 +1759,180 @@ Work through land, draws, multiple starts and the rental exit before committing 
 - Ground-up construction financing (https://stonehavencre.com/commercial/construction-loans)
 - Construction calculator: land equity, LTC and funding gap (https://stonehavencre.com/construction-loan-calculator)
 - Spec home construction loans: can you build without a buyer? (https://stonehavencre.com/blog/spec-home-construction-loans-without-presales)
-- Construction loan draws: how much cash do builders need between payments? (https://stonehavencre.com/blog/ground-up-construction-draw-schedule-cash-flow)
+- Construction draw calculator for builder working capital (https://stonehavencre.com/blog/ground-up-construction-draw-schedule-cash-flow)
+- Financing multiple spec homes: plan exposure, starts and sales (https://stonehavencre.com/blog/financing-multiple-spec-homes-builder-exposure)
+- Build-to-rent financing: plan the DSCR exit before construction (https://stonehavencre.com/blog/build-to-rent-construction-loan-dscr-exit)
+- How to compare construction loan term sheets before you commit (https://stonehavencre.com/blog/construction-loan-term-sheet-comparison)
+
+---
+
+# Construction loans for multiple spec homes
+
+Source: https://stonehavencre.com/commercial/spec-home-construction-loans
+
+Ground-up construction for builders
+
+## Construction loans for multiple spec homes
+
+You have three lots ready. Should you break ground on all three or wait for the first sale? We help builders compare financing, draw timing and cash needs across the whole project.
+
+Review my spec builds (https://stonehavencre.com/commercial/spec-home-construction-loans#quick-inquiry) See the numbers (https://stonehavencre.com/commercial/spec-home-construction-loans#example)
+
+The short answer
+
+### Can I finance several homes before they sell?
+
+A builder can request financing for several homes without signed buyers. Options may include separate construction loans or a line that authorizes individual starts. Stonehaven works as your mortgage broker to check the proposed limits against your active builds, unsold homes and sales schedule.
+
+One schedule | List every lot, current stage, cost to finish and expected closing.
+
+Two limits | Check the dollar ceiling and how many unsold homes can be open at once.
+
+One stress test | Move the first sale back 60 days. Can you still pay crews on the other sites?
+
+### Which structure fits your starts?
+
+#### Individual loans
+
+Each home has its own budget and payoff. Compare separate closing costs, maturities and any guarantees that connect the loans.
+
+#### A builder line
+
+Ask how each lot is approved and when a payoff restores borrowing capacity. A revolving limit alone does not authorize a new start.
+
+#### A phased build
+
+Start the next house when a defined milestone frees up cash or a slot. Confirm whether a signed contract counts or the sale must close.
+
+### What could hold up the next start?
+
+Read the proposed terms against the week you plan to pour the next foundation.
+
+What could hold up the next start?
+ | Check | What to gather | Question for the review
+ | Inventory | Active builds and completed homes still for sale | Does a finished home count toward the cap until closing?
+ | Available credit | Outstanding draws and amounts reserved for unfinished work | How much can be assigned to a new lot today?
+ | Liquidity | Subcontractor bills, deposit dates and reimbursement dates | Which invoices overlap if an inspection moves?
+ | Payoff | Expected sale proceeds less selling costs and loan payoff | When can the builder use the remaining cash?
+
+Transparent assumptions
+
+### Three lots and two open build slots
+
+Hypothetical example. Assume each home ties up its full allocation until sale, and this line permits only two unsold starts.
+
+Cost per home including lot | $600,000
+
+Loan allocation per home | $450,000
+
+Line limit | $1,200,000
+
+Two allocations | $900,000
+
+Unused line capacity | $300,000
+
+Three allocations | $1,350,000
+
+Two starts leave $300,000 of costs outside the line, before any credit for land equity. The third allocation exceeds the line limit by $150,000. Increasing the dollar limit alone would still leave the two-home restriction in place.
+
+If the first closing slips two months and that house costs $4,000 a month to carry, allow another $8,000. Ask whether to delay the third foundation until the payoff clears and the next start is approved.
+
+### How we review your pipeline
+
+#### Map the lots
+
+Separate owned land, contracted lots and pending purchases. Identify any payoff needed to release each lot.
+
+#### Test overlapping draws
+
+Compare the biggest week of unpaid costs with available cash. Include work on other projects that draws on the same funds.
+
+#### Match the exit
+
+Use comparable sales, actual sales pace and remaining inventory to test a slower closing schedule.
+
+### What to have ready
+
+- Lot list with current stage, title status and debt
+- Budget and remaining costs for each house
+- Expected list prices, competing homes and time to sell
+- Recent builds and the proposed start and sale calendar
+
+#### Building on raw land?
+
+Separate roads, utilities and lot delivery from the house budgets. Identify who funds that work before vertical construction begins.
+
+### Questions before you start
+
+What is a spec home?
+
+A spec home is built for resale without a committed buyer at the start. The builder carries the cost of the unsold home.
+
+Does selling one home let me start another?
+
+Check whether the facility revolves, what payoff is required and whether a separate lot approval is needed. A closing date alone does not establish availability.
+
+Can I use equity in my lots?
+
+Ask which land basis is recognized, how existing debt affects it and whether the equity can be applied across lots. You may still need cash between draws.
+
+### Review my next spec builds
+
+Send your name and email. If you have a site, budget or closing date, you can add those details below.
+
+Thank you. Your inquiry was submitted.
+
+Our team will review it and respond by your preferred method. This is not an approval or a rate quote.
+
+Ready with the numbers? Use the detailed review (https://stonehavencre.com/commercial/spec-home-construction-loans#inquire)  · Book a conversation (https://stonehavencre.com/book?product=Commercial)
+
+Initial inquiry only. Financing is subject to underwriting, documentation and program availability.
+
+ Project review
+
+### Tell us about your next spec homes
+
+Share the basics. We follow up by text and aim for initial deal feedback in under one hour. Initial feedback is not credit approval.
+
+Keep account numbers, tax records and private documents out of this public form. We can arrange a secure next step for documents.
+
+### Related guides and examples
+
+#### Check the gap between draws
+
+Match contractor payments to reimbursements and test a delay.
+
+Explore →  (https://stonehavencre.com/blog/ground-up-construction-draw-schedule-cash-flow#draw-calculator)
+
+#### Subdivision financing
+
+Plan grading and utility costs before home starts.
+
+Explore →  (https://stonehavencre.com/commercial/land-development-loans)
+
+#### Review builder exposure
+
+Compare active loans with unfinished inventory.
+
+Explore →  (https://stonehavencre.com/blog/financing-multiple-spec-homes-builder-exposure)
+
+### Sources and editorial standards
+
+These references explain bank review of development and construction risk. The figures above are illustrative. Actual terms depend on underwriting and the loan documents.
+
+- OCC: Commercial Real Estate Lending handbook (https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf)
+- OCC: Residential Tract Development Lending FAQs (https://www.occ.treas.gov/news-issuances/bulletins/2005/bulletin-2005-32.html)
+
+Updated December 8, 2026. Editorial standards (https://stonehavencre.com/editorial-policy)  · Meet the team (https://stonehavencre.com/management)
+
+### Plan your next ground-up build
+
+Work through land, draws, multiple starts and the rental exit before committing capital.
+
+- Ground-up construction financing (https://stonehavencre.com/commercial/construction-loans)
+- Construction calculator: land equity, LTC and funding gap (https://stonehavencre.com/construction-loan-calculator)
+- Spec home construction loans: can you build without a buyer? (https://stonehavencre.com/blog/spec-home-construction-loans-without-presales)
+- Construction draw calculator for builder working capital (https://stonehavencre.com/blog/ground-up-construction-draw-schedule-cash-flow)
 - Financing multiple spec homes: plan exposure, starts and sales (https://stonehavencre.com/blog/financing-multiple-spec-homes-builder-exposure)
 - Build-to-rent financing: plan the DSCR exit before construction (https://stonehavencre.com/blog/build-to-rent-construction-loan-dscr-exit)
 - How to compare construction loan term sheets before you commit (https://stonehavencre.com/blog/construction-loan-term-sheet-comparison)

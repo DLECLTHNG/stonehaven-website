@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-const {subdivision, proposal} = createRequire(import.meta.url)('../js/builder-math.js');
+const {subdivision, proposal, workingCapital} = createRequire(import.meta.url)('../js/builder-math.js');
 
 const lot = {sale:180000, costs:9000, release:125000, start:60000};
 test('subdivision distinguishes the peak shortfall, debt payoff and final proceeds', () => {
@@ -37,4 +37,30 @@ test('construction quotes compare leverage, charges and reserve without counting
   for (const invalid of [{average:1500001},{loan:0},{points:-1},{rate:101},{fees:Infinity},{reserve:1500001}])
     assert.equal(proposal(project,{...offer,...invalid}), null);
   assert.equal(proposal({...project,months:1.5},offer), null);
+});
+
+const phases = [{bill:90000, paid:1, gross:90000, received:10}, {bill:70000, paid:15, gross:70000, received:24}];
+test('a delayed draw changes peak working capital, while net receipts stay the same', () => {
+  const base = workingCapital(100000,10,0,phases);
+  const late = workingCapital(100000,10,14,phases);
+  assert.equal(base.gap,0);
+  assert.equal(base.schedule[2][4],21000);
+  assert.equal(late.gap,60000);
+  assert.equal(late.peakDay,15);
+  assert.equal(late.held,16000);
+  assert.equal(late.end,84000);
+  assert.equal(base.end,late.end);
+  assert.deepEqual(workingCapital(100000,10,14,[...phases].reverse()),late);
+});
+test('same-day receipts follow bills and an excluded deposit stays unfunded', () => {
+  const result = workingCapital(0,0,0,[{bill:100.02, paid:2,gross:100.02,received:2},{bill:0.01,paid:2,gross:0,received:0}]);
+  assert.deepEqual(result.schedule,[[2,100.03,100.02,-100.03,-0.01]]);
+  assert.equal(result.gap,100.03);
+  assert.equal(workingCapital(0,100,0,phases).gap,160000);
+});
+test('reject impossible reimbursements, bad schedules and invalid assumptions', () => {
+  for (const item of [{gross:91000},{received:0},{paid:1.5},{gross:NaN},{bill:-1}])
+    assert.equal(workingCapital(0,0,0,[{...phases[0],...item}]),null);
+  for (const args of [[0,0,0,[]],[0,0,-1,phases],[0,101,0,phases],[0,0,0,Array(13).fill(phases[0])]])
+    assert.equal(workingCapital(...args),null);
 });

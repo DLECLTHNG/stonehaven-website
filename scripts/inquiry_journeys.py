@@ -8,6 +8,7 @@ BUILDER_CASH_GUIDE = '/blog/100-ltc-construction-loans-builder-cash-needed'
 ARTICLE_GUIDES = {**TOOL_GUIDES, RESERVE_GUIDE: 'interest-reserve', BUILDER_CASH_GUIDE: 'builder-cash'}
 
 PRIORITY = {
+ '/commercial/spec-home-construction-loans': ('Commercial','Spec home construction financing','Financiamiento de casas sin preventa'),
  '/commercial/hud-financing': ('Commercial','HUD financing review','Revisión de financiamiento HUD'),
  '/commercial/hud-223f-loans': ('Commercial','HUD 223(f) apartment financing','Financiamiento de apartamentos HUD 223(f)'),
  '/commercial/hud-221d4-construction-loans': ('Commercial','HUD 221(d)(4) construction financing','Financiamiento de construcción HUD 221(d)(4)'),
@@ -38,12 +39,22 @@ def quick_form(product,purpose,es,path,full):
  guide = ARTICLE_GUIDES.get(path.removeprefix('/es'))
  if guide:
   source = 'quick-' + ('es-' if es else '') + 'construction-' + guide
- builder = calculator or guide is not None or path.endswith('/commercial/construction-loans')
+ builder = calculator or guide is not None or path.endswith(('/commercial/construction-loans','/commercial/spec-home-construction-loans','/commercial/land-development-loans'))
  heading = t('Review my construction project','Revisar mi proyecto de construcción') if builder else t('Discuss your financing','Hablemos de su financiamiento')
  intro = (t('Send your name and email. If you have a site, budget or closing date, you can add those details below.',
             'Envíe su nombre y correo. Si ya tiene un terreno, un presupuesto o una fecha de cierre, puede añadir esos detalles abajo.') if builder else
           escape(purpose) + '. ' + t('Start with your name and email. Deal details are optional; we will review your inquiry and explain the next step.','Empiece con su nombre y correo. Los detalles son opcionales; revisaremos su consulta y explicaremos el siguiente paso.'))
  about_label = t('What would you like to finance?','¿Qué desea financiar?')
+ if guide == 'draw-gap':
+  heading = t('Review my draw schedule', 'Revisar mi calendario de desembolsos')
+  intro = t('We can help you check which bills come due before the next draw and how to plan for a delay.', 'Le ayudamos a revisar qué facturas vencen antes del próximo desembolso y cómo prever una demora.')
+  about_label = t('Where is the build and when do you expect the next payment and draw?', '¿Dónde está la obra y cuándo prevé el próximo pago y desembolso?')
+ if path.endswith('/commercial/spec-home-construction-loans'):
+  heading = t('Review my next spec builds', 'Revisar mis próximas obras sin preventa')
+  about_label = t('Where are the lots, how many homes will overlap and when do you want to start?', '¿Dónde están los lotes, cuántas obras coincidirán y cuándo quiere empezar?')
+ if path.endswith('/commercial/land-development-loans'):
+  heading = t('Discuss my subdivision', 'Consultar sobre mi subdivisión')
+  about_label = t('Where is the site, how many lots are planned and which approvals are in hand?', '¿Dónde está el terreno, cuántos lotes prevé y qué autorizaciones tiene?')
  if guide == 'lot-release':
   heading = t('Review my subdivision financing', 'Revisar el financiamiento de mi subdivisión')
   intro = t('We can review your release payments and the cash you need to start the next homes.', 'Podemos revisar los pagos de liberación y el efectivo que necesita para iniciar las próximas viviendas.')
@@ -120,6 +131,7 @@ def transform(text,path):
   prefix='/es' if es else ''
   if local in TOOL_GUIDES:
    purposes = {
+    'draw-gap': ('Construction draw and working capital review', 'Revisión de desembolsos y capital de trabajo'),
     'lot-release': ('Subdivision lot release review', 'Revisión de liberación de lotes'),
     'owned-land': ('Construction on owned land', 'Construcción en terreno propio'),
     'term-sheet': ('Construction term sheet comparison', 'Comparación de propuestas de construcción'),
@@ -152,6 +164,10 @@ def transform(text,path):
   start=text.index('<main>');end=text.index('</section>',start)
   hero=text[start:end]
   action_label=('Hablemos de su obra nueva' if es else 'Discuss my ground-up build') if local=='/commercial/construction-loans' else ('Hablemos de su financiamiento' if es else 'Discuss your financing')
+  if local=='/commercial/spec-home-construction-loans':
+   action_label='Revisar mis obras' if es else 'Review my spec builds'
+  if local=='/commercial/land-development-loans':
+   action_label='Revisar mi subdivisión' if es else 'Review my subdivision'
   hero=re.sub(r'(<a class="btn-primary" href=")[^"]+(">).*?(</a>)',lambda m:m[1]+'#quick-inquiry'+m[2]+action_label+m[3],hero,count=1,flags=re.S)
   text=text[:start]+hero+text[end:]
   if local in ['/dscr','/dscr/cash-out-refinance','/dscr/bridge-loan-refinance','/commercial/construction-loans']:

@@ -68,6 +68,10 @@ def form(slug, lang, c):
                  ('Finished-lot acquisition / inventory', 'Compra o inventario de lotes terminados'),
                  ('Land development plus home construction', 'Desarrollo de terrenos y construcción de viviendas'),
                  ('Other business-purpose project', 'Otro proyecto con fines comerciales')]
+    if slug == 'spec-home-construction-loans':
+        types = [('Multiple spec homes', 'Varias casas sin preventa'), ('Spec and presold homes', 'Casas con y sin preventa'), ('Single spec home', 'Una casa sin preventa')]
+        fields += field('home_count', 'Viviendas previstas' if es else 'Planned home count', 'number')
+        fields += field('active_homes', 'Casas sin vender en obra o terminadas (opcional)' if es else 'Current unsold builds and finished homes (optional)', 'number', False).replace('min="1"', 'min="0"')
     ordered = sorted(types, key=lambda item: item[0] != c['default_type'])
     fields += field('project_type', 'Tipo de proyecto' if es else 'Project type', options=[('', choose)] + [(v, text if es else v) for v, text in ordered])
     fields += field('property_owned', '¿Ya es dueño del inmueble?' if es else 'Do you own the property already?', options=[('', choose), ('Yes', 'Sí' if es else 'Yes'), ('Under contract', 'Bajo contrato' if es else 'Under contract'), ('No', 'No')])
@@ -102,10 +106,11 @@ def form(slug, lang, c):
             'By submitting, you ask Stonehaven Lending to contact you by text or email about this inquiry. Consent is not a condition of service. Message and data rates may apply; reply STOP to opt out.')
     caution = ('No incluya números de cuenta, documentos fiscales ni datos privados en este formulario. Podemos coordinar un enlace seguro para documentos.' if es else
                'Keep account numbers, tax records and private documents out of this public form. We can arrange a secure next step for documents.')
+    identity = (f'<input type="hidden" name="product" value="Commercial"/><input type="hidden" name="page" value="commercial-{slug}"/><input type="hidden" name="lang" value="{lang}"/>' if slug in ('spec-home-construction-loans','land-development-loans') else '')
     return f'''<section class="lead cre-inquiry" id="inquire"><div class="wrap"><div class="lead-card">
 <span class="eyebrow">{'Revisión del proyecto' if es else 'Project review'}</span><h2>{e(c['form_title'])}</h2><p class="sub">{e(intro)}</p>
 <form class="lead-form" data-sh-form="commercial-{slug}" data-sh-product="Commercial" data-sh-event="deal_review_request" data-sh-lang="{lang}" data-sh-about-prefix="{e(c['form_prefix'])}" data-sh-thanks="{prefix}/thanks-quote" method="POST" action="{prefix}/thanks-quote" data-netlify="true" netlify-honeypot="company_website">
-<input type="hidden" name="form-name" value="lead"/><input type="hidden" name="loan_program" value="{e(c['form_prefix'])}"/>
+{identity}<input type="hidden" name="form-name" value="lead"/><input type="hidden" name="loan_program" value="{e(c['form_prefix'])}"/>
 <input type="text" name="company_website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true"/>
 {fields}<div class="lead-actions"><span class="note">{e(note)} <a href="{prefix}/privacy">{'Privacidad' if es else 'Privacy policy'}</a></span><button class="lead-submit" type="submit">{'Revisar mi proyecto' if es else 'Get my project reviewed'}</button></div>
 </form><p class="cre-form-fine">{e(caution)}</p></div></div></section>'''
@@ -155,7 +160,11 @@ def build(slug, lang, c):
     hero = f'''<section class="page-hero cre-hero"><div class="wrap"><span class="eyebrow">{e(c['eyebrow'])}</span><h1>{c['h1']}</h1><p>{e(c['intro'])}</p><div class="cre-hero-actions"><a class="btn-primary" href="#inquire">{'Solicitar revisión por texto' if es else 'Get a project review by text'}</a><a class="btn-quiet" href="#example">{'Ver un ejemplo' if es else 'See the numbers'}</a></div></div></section>'''
     trail = '<nav class="cre-breadcrumb wrap" aria-label="' + ('Ruta de navegación' if es else 'Breadcrumb') + '"><ol>' + ''.join(
         '<li>' + ('<span aria-current="page">' + e(label) + '</span>' if link == route else '<a href="' + link + '">' + e(label) + '</a>') + '</li>' for link, label in crumbs) + '</ol></nav>'
-    answer = f'<section class="cre-section cre-answer"><div class="wrap"><span class="eyebrow">{"Respuesta directa" if es else "The short answer"}</span><h2>{e(c["name"])}</h2><p class="cre-lede">{e(c["answer"])}</p><dl class="cre-facts">' + ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in c['facts']) + '</dl></div></section>'
+    answer = f'<section class="cre-section cre-answer"><div class="wrap"><span class="eyebrow">{"Respuesta directa" if es else "The short answer"}</span><h2>{e(c.get("answer_heading", c["name"]))}</h2><p class="cre-lede">{e(c["answer"])}</p><dl class="cre-facts">' + ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in c['facts']) + '</dl></div></section>'
+    pathways = ''
+    if c.get('pathways'):
+        paths = ''.join(f'<a class="cre-card cre-link-card" href="{e(link)}"><h3>{e(label)}</h3><p>{e(text)}</p><span>{"Explorar" if es else "Explore"} →</span></a>' for link, label, text in c['pathways'])
+        pathways = f'<section id="subdivision-planning" class="cre-section"><div class="wrap"><h2>{e(c["path_title"])}</h2><p class="cre-section-intro">{e(c["path_intro"])}</p><div class="cre-grid">{paths}</div></div></section>'
     fits = f'<section class="cre-section cre-tint"><div class="wrap"><h2>{e(c["fit_title"])}</h2><div class="cre-grid">{cards(c["fits"])}</div></div></section>'
     table = '<table><caption class="cre-sr-only">' + e(c['comparison_title']) + '</caption><thead><tr>' + ''.join('<th scope="col">' + e(col) + '</th>' for col in c['columns']) + '</tr></thead><tbody>'
     for row in c['rows']:
@@ -190,11 +199,14 @@ def build(slug, lang, c):
     questions = f'<section class="cre-section" id="questions"><div class="wrap"><h2>{"Preguntas antes de comenzar" if es else "Questions before you start"}</h2>' + ''.join(f'<details class="cre-faq"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in c['faqs']) + '</div></section>'
     related = f'<section class="cre-section"><div class="wrap"><h2>{"Guías y ejemplos relacionados" if es else "Related guides and examples"}</h2><div class="cre-grid">' + ''.join(f'<a class="cre-card cre-link-card" href="{e(link)}"><h3>{e(label)}</h3><p>{e(text)}</p><span>{"Leer más" if es else "Explore"} →</span></a>' for link, label, text in c['links']) + '</div></div></section>'
     sources = f'<section class="cre-section cre-sources"><div class="wrap"><h2>{"Fuentes y criterios editoriales" if es else "Sources and editorial standards"}</h2><p>{e(c["source_note"])}</p><ul>' + ''.join(f'<li><a href="{e(link)}" rel="noopener">{e(label)}</a></li>' for link, label in c['sources']) + '</ul><p>' + updated_label + f' <a href="{prefix}/editorial-policy">' + ('Criterios editoriales' if es else 'Editorial standards') + '</a> · <a href="/management">' + ('Nuestro equipo' if es else 'Meet the team') + '</a></p></div></section>'
-    output = head + '<main>\n' + '\n'.join(part for part in [hero, trail, answer, fits, comparison, scenario, spec_sale, cash_plan, process, documents, questions, form(slug, lang, c), related, sources] if part) + '\n</main>' + footer
+    output = head + '<main>\n' + '\n'.join(part for part in [hero, trail, answer, pathways, fits, comparison, scenario, spec_sale, cash_plan, process, documents, questions, form(slug, lang, c), related, sources] if part) + '\n</main>' + footer
     (ROOT / (route.lstrip('/') + '.html')).write_text(output)
 
 
-for route_slug, languages in BRIEF['pages'].items():
-    for language, content in languages.items():
-        build(route_slug, language, content)
-print(f'Built {sum(len(languages) for languages in BRIEF["pages"].values())} CRE service pages.')
+if __name__ == '__main__':
+    import sys
+    selected = sys.argv[1:] or BRIEF['pages']
+    for route_slug in selected:
+        for language, content in BRIEF['pages'][route_slug].items():
+            build(route_slug, language, content)
+    print(f'Built {len(selected)} bilingual CRE service pages.')

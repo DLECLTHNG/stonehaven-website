@@ -63,12 +63,13 @@
   overscroll-behavior: contain;
   box-shadow: 0 9px 24px #112d4224;
 }
-.sh-dropdown { min-width: 245px; }
+.sh-dropdown { min-width: 245px; max-height: min(34rem, calc(100dvh - var(--sh-header-height) - 12px)); }
 @supports (top: anchor(bottom)) {
-  .sh-dropdown { position-anchor: --sh-financing; inset: auto; top: calc(anchor(bottom) + 7px); left: calc(anchor(left) - 14px); }
+  .sh-dropdown { position-anchor: --sh-financing; inset: auto; top: calc(var(--sh-header-height) - 3px); left: calc(anchor(left) - 22px); }
 }
-.sh-dropdown a, .sh-mobile-panel a { display: block; padding: 11px 14px; }
-.sh-dropdown a:hover, .sh-mobile-panel a:hover { background: #f1f5f5; }
+.sh-dropdown a, .sh-mobile-panel a { display: flex; align-items: center; min-height: 44px; padding: 11px 14px; }
+.sh-site-header [popover] a:is(:hover,:focus-visible) { background: #eff4f4; text-decoration: none; }
+.sh-site-header [popover] a:focus-visible { outline-offset: -2px; }
 .sh-mobile { display: none; }
 .sh-header-focused .sh-utility { font-size: 14px; }
 .sh-header-focused .header-label { flex: 0 0 auto; font-size: 12px; color: var(--sh-header-ink); text-align: end; }

@@ -1,8 +1,9 @@
-"""Render the three bilingual worksheets in their existing construction guides."""
+"""Render the bilingual worksheets in their existing construction guides."""
 from html import escape
 import re
 
 GUIDES = {
+    '/blog/ground-up-construction-draw-schedule-cash-flow': 'draw-gap',
     '/blog/subdivision-loan-lot-release-prices': 'lot-release',
     '/blog/construction-loan-property-already-owned-mortgage-payoff': 'owned-land',
     '/blog/construction-loan-term-sheet-comparison': 'term-sheet',
@@ -115,6 +116,36 @@ def term_editor(t):
             '<div class="bt-compare"><div aria-hidden="true"><span></span><b>A</b><b>B</b></div><dl>' + results + '</dl></div><p id="tc-comment" role="status"></p>')
 
 
+def draw_editor(t):
+    common = number('wc-cash', t('Starting cash ($)', 'Efectivo inicial ($)'), 100000)
+    common += number('wc-hold', t('Retainage on each draw (%)', 'Retención por desembolso (%)'), 10, maximum=100)
+    common += number('wc-delay', t('Extra days to test on all draws', 'Días extra para cada desembolso'), 14, maximum=3650, integer=True)
+    common += number('wc-count', t('Payments to model (1 to 12)', 'Pagos a simular (1 a 12)'), 2, minimum=1, maximum=12, integer=True)
+    inputs = f'<div class="bt-grid">{common}</div>'
+    for i in range(1,13):
+        key = f'wc-{i}-'
+        amount = [90000,70000][i-1] if i <= 2 else 0
+        fields = number(key+'bill', t('Bill paid ($)', 'Factura pagada ($)'), amount)
+        fields += number(key+'paid', t('Day paid', 'Día del pago'), 1+(i-1)*14, maximum=3650, integer=True)
+        fields += number(key+'gross', t('Draw before retainage ($)', 'Desembolso antes de retención ($)'), amount)
+        fields += number(key+'received', t('Day funds arrive', 'Día de cobro'), 10+(i-1)*14, maximum=3650, integer=True)
+        inputs += f'<fieldset class="wc-phase" id="wc-row-{i}" hidden disabled><legend>{t("Payment","Pago")} {i}</legend><div class="bt-grid">{fields}</div></fieldset>'
+    summary = metrics('wc', [
+        ('base', t('Extra cash needed on schedule', 'Déficit sin demora')),
+        ('gap', t('Extra cash needed with delay', 'Déficit con demora')),
+        ('held', t('Total retained', 'Total retenido')),
+        ('end', t('Cash after all listed draws', 'Saldo tras los desembolsos')),
+    ])
+    heads = [t('Day','Día'),t('Paid','Pagado'),t('Net draw','Desembolso neto'),t('Cash after payments','Saldo tras pagar'),t('End of day','Saldo al cierre')]
+    outputs = summary + f"""
+    <p role="status" id="wc-comment"></p>
+    <details><summary>{t('See cash by day with the delay','Ver saldos diarios con demora')}</summary>
+    <div class="bt-scroll" role="region" tabindex="0" aria-label="{t('Cash by day','Saldos diarios')}"><table>
+    <thead><tr>{''.join('<th scope="col">'+h+'</th>' for h in heads)}</tr></thead><tbody id="wc-days"></tbody></table></div></details>"""
+    return inputs, outputs
+
+
+
 def add_tools(html, path):
     es = path.startswith('/es/')
     guide = GUIDES.get(path.removeprefix('/es'))
@@ -123,7 +154,17 @@ def add_tools(html, path):
     def t(en, sp):
         return sp if es else en
 
-    if guide == 'lot-release':
+    if guide == 'draw-gap':
+        anchor = 'draw-calculator'
+        heading = t('Will a late draw leave you short?', '¿Le faltará efectivo si se retrasa un desembolso?')
+        intro = t('Use day 0 as the start of your schedule. Enter each bill and its expected reimbursement. For a deposit you cannot draw against, enter zero for the draw.',
+                  'Use el día 0 como inicio. Indique cada pago y su reembolso previsto. Si un anticipo no es reembolsable, indique cero como desembolso.')
+        inputs, outputs = draw_editor(t)
+        note = t('Bills go out before same-day receipts. The delay shifts all receipts, leaving bills in place. Retainage stays withheld. The ending balance excludes any extra cash you might add. Include interest and fees as separate bills if applicable.',
+                 'Los pagos preceden a los cobros del mismo día. La demora aplaza todos los cobros, sin cambiar los pagos. La retención no se libera. El saldo final excluye aportes adicionales. Anote intereses y cargos por separado si corresponde.')
+        error = t('Check each payment. Use 1 to 12 payments, days 0 to 3650, nonnegative amounts and 0% to 100% retainage. A draw cannot exceed its bill or arrive before payment.',
+                  'Revise cada pago. Use de 1 a 12 pagos, días de 0 a 3650, importes no negativos y retención del 0% al 100%. El desembolso no puede superar la factura ni preceder al pago.')
+    elif guide == 'lot-release':
         anchor = 'lot-release-example'
         heading = t('Will lot sales fund your next builds?', '¿Alcanzan las ventas para las próximas obras?')
         intro = t('Start with the same terms for each lot. Adjust individual sales below to test which lots should close first.',

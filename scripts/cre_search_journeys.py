@@ -3,6 +3,7 @@ import re
 from html import escape, unescape
 
 JOURNEYS = [
+ ('/commercial/spec-home-construction-loans', 'Build multiple spec homes', 'Construir varias viviendas sin preventa', 'Compare a builder line with individual loans and check overlapping starts.', 'Compare una línea de crédito con préstamos por vivienda y revise las obras simultáneas.'),
  ('/commercial/construction-loans', 'Ground-up construction financing', 'Financiamiento de obra nueva', 'Compare acquisition, land equity, the build budget and cash between draws.', 'Compare adquisición, patrimonio del terreno, presupuesto y efectivo entre desembolsos.'),
  ('/commercial/hud-financing', 'Plan a long-term HUD loan', 'Planificar un préstamo HUD', 'Explore apartment refinancing, rental construction, build-to-rent and eligible care facilities.', 'Explore refinanciamiento de apartamentos, construcción de alquiler y centros de cuidados elegibles.'),
  ('/commercial/fix-and-flip', 'Buy, renovate and sell', 'Comprar, renovar y vender', 'Separate the purchase advance, renovation funding and planned resale.', 'Separe los fondos para compra, renovación y la reventa prevista.'),

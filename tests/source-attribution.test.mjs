@@ -490,7 +490,7 @@ test('all generated quick forms deliver their rendered program and language with
    assert.equal(p.extra().inquiry_path,'quick-v1');
   }
  }
- assert.equal(count,50);
+ assert.equal(count,54);
 });
 
 test('GPC and sensitive Family pages suppress inquiry engagement events',()=>{
@@ -536,6 +536,7 @@ test('only tagged construction journeys attach a guide to CRM intake and accepte
 
 test('same-page worksheet edits are counted once and respect privacy controls',async()=>{
   const tools = [
+    ['ground-up-construction-draw-schedule-cash-flow','draw-gap'],
     ['subdivision-loan-lot-release-prices','lot-release'],
     ['construction-loan-property-already-owned-mortgage-payoff','owned-land'],
     ['construction-loan-term-sheet-comparison','term-sheet']
