@@ -1,0 +1,181 @@
+"""Render the three bilingual worksheets in their existing construction guides."""
+from html import escape
+import re
+
+GUIDES = {
+    '/blog/subdivision-loan-lot-release-prices': 'lot-release',
+    '/blog/construction-loan-property-already-owned-mortgage-payoff': 'owned-land',
+    '/blog/construction-loan-term-sheet-comparison': 'term-sheet',
+}
+
+
+def number(key, label, value, *, minimum=0, maximum=1000000000000, integer=False, optional=False):
+    mode, step = ('numeric', '1') if integer else ('decimal', '0.01')
+    required = '' if optional else ' required'
+    return (f'<label for="{key}">{escape(label)}<input id="{key}" type="number" inputmode="{mode}" '
+            f'min="{minimum}" max="{maximum}" step="{step}" value="{value}"{required}/></label>')
+
+
+def metrics(prefix, items):
+    return '<dl>' + ''.join(f'<div><dt>{escape(label)}</dt><dd id="{prefix}-{key}"></dd></div>'
+                            for key, label in items) + '</dl>'
+
+
+def lot_editor(t):
+    fields = [
+        ('sale', 180000, t('Lot sale price ($)', 'Precio de venta por lote ($)')),
+        ('costs', 9000, t('Selling costs per lot ($)', 'Gastos por venta ($)')),
+        ('release', 125000, t('Release payment per lot ($)', 'Pago de liberación por lote ($)')),
+        ('start', 60000, t('Cash set aside per sale for new builds ($)', 'Efectivo por venta para nuevas obras ($)')),
+    ]
+    base = number('lr-debt', t('Development loan balance ($)', 'Deuda de urbanización ($)'), 2000000)
+    base += number('lr-count', t('Lots to sell', 'Lotes por vender'), 20, minimum=1, maximum=500, integer=True)
+    base += ''.join(number('lr-' + key, label, default) for key, default, label in fields)
+    custom = ''.join(number('lr-custom-' + key, label, '', optional=True) for key, _, label in fields)
+    summary = metrics('lr', [
+        ('net', t('First sale after costs and debt', 'Primera venta neta de gastos y deuda')),
+        ('gap', t('After the first build allocation', 'Tras el primer aporte a la obra')),
+        ('funding', t('Peak cash shortfall', 'Déficit máximo de efectivo')),
+        ('cash', t('Ending cash before outside funding', 'Saldo final antes de aportes externos')),
+    ])
+    heads = [t('Sale', 'Venta'), t('Lot', 'Lote'), t('Paydown', 'Abono'), t('Loan left', 'Deuda restante'),
+             t('Net sale', 'Venta neta'), t('Cash to date', 'Saldo acumulado')]
+    return f'''
+    <div class="bt-grid">{base}</div>
+    <details id="lr-custom"><summary>{t('Edit individual lots and sale order', 'Editar lotes y orden de venta')}</summary>
+    <p>{t('Select a sale. Blank fields use the amounts above. Move the selected lot to test another sequence.', 'Elija una venta. Los campos vacíos usan los importes anteriores. Mueva el lote para probar otro orden.')}</p>
+    <label for="lr-selected">{t('Sale and lot', 'Venta y lote')}<select id="lr-selected"></select></label>
+    <div class="bt-grid">{custom}</div>
+    <div class="bt-controls"><button type="button" id="lr-up">{t('Sell earlier', 'Vender antes')}</button>
+    <button type="button" id="lr-down">{t('Sell later', 'Vender después')}</button></div></details>''', f'''
+    {summary}<p id="lr-comment" role="status"></p>
+    <details><summary>{t('See the sale-by-sale schedule', 'Ver el calendario de ventas')}</summary>
+    <div class="bt-scroll" role="region" tabindex="0" aria-label="{t('Lot sales', 'Ventas de lotes')}">
+    <table><thead><tr>{''.join('<th scope="col">'+h+'</th>' for h in heads)}</tr></thead><tbody id="lr-sales"></tbody></table></div></details>'''
+
+
+def land_editor(t):
+    fields = [
+        number('le-land', t('Recognized land basis ($)', 'Valor del terreno aceptado ($)'), 600000),
+        number('le-payoff', t('Debt to pay off ($)', 'Deuda por liquidar ($)'), 200000),
+        number('le-hard', t('Remaining eligible budget ($)', 'Presupuesto elegible pendiente ($)'), 1400000),
+        number('le-excluded', t('Other unfunded costs ($)', 'Otros costos sin financiar ($)'), 0),
+        number('le-value', t('Completed value ($)', 'Valor al terminar ($)'), 3000000, minimum=1),
+        number('le-ltc', t('Loan-to-cost limit (%)', 'Límite sobre costo (%)'), 80, minimum=0.1, maximum=100),
+        number('le-ltv', t('Completed-value limit (%)', 'Límite sobre valor final (%)'), 65, minimum=0.1, maximum=100),
+    ]
+    summary = metrics('le', [
+        ('landEquity', t('Land basis less payoff', 'Valor aceptado menos deuda')),
+        ('loan', t('Estimated loan', 'Préstamo estimado')),
+        ('byCost', t('Cost ceiling', 'Límite según costo')),
+        ('byValue', t('Value ceiling', 'Límite según valor')),
+        ('available', t('Loan left for construction', 'Préstamo disponible para la obra')),
+        ('gap', t('Additional cash needed', 'Efectivo adicional necesario')),
+    ])
+    return '<div class="bt-grid">' + ''.join(fields) + '</div>', summary + '<p id="le-comment" role="status"></p>'
+
+
+def term_editor(t):
+    common = [
+        number('tc-cost', t('Eligible project cost ($)', 'Costo elegible del proyecto ($)'), 2000000, minimum=1),
+        number('tc-uses', t('Uses still to fund ($)', 'Gastos por financiar ($)'), 1700000),
+        number('tc-value', t('Completed value ($)', 'Valor final ($)'), 3000000, minimum=1),
+        number('tc-months', t('Months to payoff', 'Meses hasta liquidar'), 12, minimum=1, maximum=600, integer=True),
+    ]
+    offers = [
+        ('loan', t('Commitment ($)', 'Préstamo ($)'), 1500000, 1600000),
+        ('average', t('Average drawn ($)', 'Saldo promedio ($)'), 900000, 960000),
+        ('rate', t('Annual rate (%)', 'Tasa anual (%)'), 9, 10),
+        ('points', t('Points (%)', 'Puntos (%)'), 2, 1),
+        ('reserve', t('Interest reserve inside loan ($)', 'Reserva dentro del préstamo ($)'), 75000, 90000),
+        ('fees', t('Other fees ($)', 'Otros cargos ($)'), 0, 0),
+    ]
+    comparisons = [
+        ('ltc', t('Loan to cost', 'Préstamo sobre costo')),
+        ('ltv', t('Loan to completed value', 'Préstamo sobre valor final')),
+        ('gap', t('Budget gap before adjustments', 'Déficit antes de ajustes')),
+        ('unreserved', t('Commitment outside reserve', 'Importe sin la reserva')),
+        ('charge', t('Origination points', 'Costo de los puntos')),
+        ('interest', t('Estimated interest', 'Intereses estimados')),
+        ('uncovered', t('Interest beyond reserve', 'Intereses sin reserva')),
+        ('total', t('Interest, points and fees', 'Intereses, puntos y cargos')),
+    ]
+    columns = ''
+    results = ''
+    for letter, index in [('A', 2), ('B', 3)]:
+        prefix = 'tc-' + letter
+        title = t('Proposal ', 'Propuesta ') + letter
+        fields = ''.join(number(prefix + '-' + row[0], row[1], row[index],
+                               minimum=1 if row[0] == 'loan' else 0,
+                               maximum=100 if row[0] in ('rate', 'points') else 1000000000000) for row in offers)
+        columns += f'<fieldset><legend>{title}</legend>{fields}</fieldset>'
+    for key, label in comparisons:
+        results += f'<div><dt>{label}</dt><dd><span class="bt-sr">A </span><span id="tc-A-{key}"></span></dd><dd><span class="bt-sr">B </span><span id="tc-B-{key}"></span></dd></div>'
+    return ('<div class="bt-grid">' + ''.join(common) + '</div><div class="bt-offers">' + columns + '</div>',
+            '<div class="bt-compare"><div aria-hidden="true"><span></span><b>A</b><b>B</b></div><dl>' + results + '</dl></div><p id="tc-comment" role="status"></p>')
+
+
+def add_tools(html, path):
+    es = path.startswith('/es/')
+    guide = GUIDES.get(path.removeprefix('/es'))
+    if not guide:
+        return html
+    def t(en, sp):
+        return sp if es else en
+
+    if guide == 'lot-release':
+        anchor = 'lot-release-example'
+        heading = t('Will lot sales fund your next builds?', '¿Alcanzan las ventas para las próximas obras?')
+        intro = t('Start with the same terms for each lot. Adjust individual sales below to test which lots should close first.',
+                  'Comience con los mismos importes para cada lote. Ajuste las ventas para probar qué lotes conviene vender primero.')
+        inputs, outputs = lot_editor(t)
+        note = t('Start with zero cash. Each sale pays costs and debt, then sets cash aside for construction. The last lot repays all remaining principal. Negative balances show cash needed. Include any site work in the cash set aside. Excludes new advances and interest.',
+                 'El saldo inicial es cero. Cada venta cubre gastos y deuda antes de apartar efectivo para obras. La última liquida la deuda restante. Los saldos negativos indican faltantes. Incluya la urbanización en el efectivo reservado. Se excluyen nuevos desembolsos e intereses.')
+        error = t('Enter 1 to 500 whole lots and nonnegative dollar amounts. Check any individual sale edits.',
+                  'Indique de 1 a 500 lotes enteros e importes no negativos. Revise los cambios de cada venta.')
+    elif guide == 'owned-land':
+        anchor = 'land-equity-calculator'
+        heading = t('How much cash will I need if I own the land?', '¿Cuánto efectivo necesito si ya tengo el terreno?')
+        intro = t('Use the land basis accepted for financing. Include all remaining eligible costs once, including financing and contingency.',
+                  'Use el valor del terreno aceptado para financiar. Incluya una sola vez los costos elegibles pendientes, el financiamiento y los imprevistos.')
+        inputs, outputs = land_editor(t)
+        note = t('The estimate caps the loan at the lowest of the cost limit, value limit and remaining eligible uses. The cash gap includes unfunded costs. Closing cash and money needed between draws can differ.',
+                 'El préstamo se limita al menor de los topes por costo, valor y usos elegibles pendientes. El déficit incluye gastos sin financiar. El efectivo al cierre y entre desembolsos puede variar.')
+        error = t('Use nonnegative amounts, a positive cost and completed value, and limits from 0.1% to 100%.',
+                  'Use importes no negativos, costo y valor final positivos y límites de 0.1% a 100%.')
+    else:
+        anchor = 'term-sheet-calculator'
+        heading = t('Compare two construction loan offers', 'Compare dos ofertas de construcción')
+        intro = t('Use the same budget for both offers. Include the financing allowance once in costs and remaining uses. Enter each offer’s average outstanding balance over the loan term.',
+                  'Use el mismo presupuesto para ambas ofertas. Incluya una vez la provisión financiera en los costos y gastos pendientes. Indique el saldo promedio de cada préstamo durante el plazo.')
+        inputs, outputs = term_editor(t)
+        note = t('The gap compares remaining uses with each commitment. Reconcile the budget allowance with actual charges before relying on it. Interest uses the average balance and months divided by 12. Points apply to the commitment. The reserve is earmarked for interest inside the loan and adds no separate fee.',
+                 'El déficit compara los gastos pendientes con cada préstamo. Ajuste la provisión a los cargos reales. Los intereses usan el saldo promedio y los meses divididos entre 12. Los puntos se calculan sobre el préstamo. La reserva dentro del préstamo cubre intereses y no suma otro cargo.')
+        error = t('Check both offers. Average balance and reserve cannot exceed the loan. Use positive costs, value and loans, 1 to 600 whole months, and rates and points from 0% to 100%.',
+                  'Revise las dos ofertas. El saldo promedio y la reserva no pueden superar el préstamo. Use costos, valor y préstamos positivos, de 1 a 600 meses enteros y tasas y puntos del 0% al 100%.')
+    marker = '<div id="builder-worksheet"></div>'
+    if html.count(marker) != 1:
+        raise ValueError('Missing worksheet location: ' + path)
+    section = f'''<div id="{anchor}" class="bt-anchor">
+    <noscript><p>{t('Enable JavaScript to edit the calculator. The worked example and inquiry form are available below.', 'Active JavaScript para editar la calculadora. El ejemplo y la consulta están disponibles a continuación.')}</p></noscript>
+    <section class="builder-tool" data-builder-tool="{guide}" aria-labelledby="bt-heading" hidden>
+    <h2 id="bt-heading">{heading}</h2><p>{intro}</p>
+    {inputs.strip()}
+    <p class="bt-error" role="alert" hidden>{error}</p>
+    <div class="bt-results">{outputs}</div>
+    <p class="bt-note">{note}</p>
+    <p class="bt-note">{t('These examples use hypothetical terms. Calculator amounts stay in your browser.', 'Los ejemplos usan condiciones hipotéticas. Las cifras de la calculadora se quedan en su navegador.')}</p>
+    <button type="button" id="bt-reset">{t('Reset example', 'Restablecer el ejemplo')}</button></section></div>'''
+    assets = '<link rel="stylesheet" href="/builder-tools.css?v=1"/><script src="/js/builder-math.js?v=1" defer></script>'
+    if guide == 'owned-land':
+        assets += '<script src="/js/construction-math.js?v=2" defer></script>'
+    assets += '<script src="/js/builder-tools.js?v=1" defer></script>'
+    html = html.replace(assets, '').replace('</head>', assets + '</head>')
+    html = re.sub(r'<!-- TOOL-ENTRY -->.*?<!-- /TOOL-ENTRY -->', '', html, flags=re.S)
+    html = re.sub(r' · ((?:Updated|Actualizado) <time[^>]*>[^<]+</time>)',
+                  lambda m: ' <span class="bt-updated">' + m[1] + '</span>', html, count=1)
+    links = f'''<!-- TOOL-ENTRY --><div class="inquiry-hero-actions bt-entry">
+    <a class="btn-primary" id="bt-open" hidden href="#{anchor}">{t('Use the calculator', 'Usar la calculadora')}</a>
+    <a data-sh-inquiry-cta="construction-article" href="#quick-inquiry">{t('Request a project review', 'Solicitar una revisión')}</a></div><!-- /TOOL-ENTRY -->'''
+    html = html.replace('</section>', links + '</section>', 1)
+    return html.replace(marker, section)

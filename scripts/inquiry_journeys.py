@@ -1,10 +1,11 @@
 """Short, optional first-contact paths and reported-deal context on existing pages."""
 from html import escape
+from builder_tools import GUIDES as TOOL_GUIDES
 import re
 
 RESERVE_GUIDE = '/blog/construction-loan-interest-reserve-vs-contingency'
 BUILDER_CASH_GUIDE = '/blog/100-ltc-construction-loans-builder-cash-needed'
-ARTICLE_GUIDES = {RESERVE_GUIDE: 'interest-reserve', BUILDER_CASH_GUIDE: 'builder-cash'}
+ARTICLE_GUIDES = {**TOOL_GUIDES, RESERVE_GUIDE: 'interest-reserve', BUILDER_CASH_GUIDE: 'builder-cash'}
 
 PRIORITY = {
  '/commercial/hud-financing': ('Commercial','HUD financing review','Revisión de financiamiento HUD'),
@@ -43,6 +44,18 @@ def quick_form(product,purpose,es,path,full):
             'Envíe su nombre y correo. Si ya tiene un terreno, un presupuesto o una fecha de cierre, puede añadir esos detalles abajo.') if builder else
           escape(purpose) + '. ' + t('Start with your name and email. Deal details are optional; we will review your inquiry and explain the next step.','Empiece con su nombre y correo. Los detalles son opcionales; revisaremos su consulta y explicaremos el siguiente paso.'))
  about_label = t('What would you like to finance?','¿Qué desea financiar?')
+ if guide == 'lot-release':
+  heading = t('Review my subdivision financing', 'Revisar el financiamiento de mi subdivisión')
+  intro = t('We can review your release payments and the cash you need to start the next homes.', 'Podemos revisar los pagos de liberación y el efectivo que necesita para iniciar las próximas viviendas.')
+  about_label = t('Where is the project, how many lots are left and when is the next sale?', '¿Dónde está el proyecto, cuántos lotes quedan y cuándo es la próxima venta?')
+ if guide == 'owned-land':
+  heading = t('Review my land equity and build budget', 'Revisar mi terreno y el presupuesto de obra')
+  intro = t('Ask us how the land payoff could affect the cash you need to break ground.', 'Consúltenos cómo influye la deuda del terreno en el efectivo para iniciar la obra.')
+  about_label = t('Where are you building, what do you owe on the land and when do you plan to start?', '¿Dónde construirá, cuánto debe por el terreno y cuándo piensa empezar?')
+ if guide == 'term-sheet':
+  heading = t('Review my construction loan offers', 'Revisar mis ofertas de financiamiento')
+  intro = t('We can compare the first advance, draw requirements and financing costs against your schedule.', 'Podemos comparar el anticipo inicial, los requisitos de desembolso y los costos según su calendario.')
+  about_label = t('Where is the project, when do you need to close and which terms are you weighing?', '¿Dónde está el proyecto, cuándo necesita cerrar y qué condiciones está comparando?')
  if guide == 'builder-cash':
   heading = t('How much cash will your build need?', '¿Cuánto efectivo necesitará para su obra?')
   intro = t('We can review what your land equity may cover, what you may need at closing and which bills come due before the first construction draw.',
@@ -105,7 +118,15 @@ def transform(text,path):
  if 'noindex' in text or '<main>' not in text:return text
  if local in ARTICLE_GUIDES:
   prefix='/es' if es else ''
-  if local == BUILDER_CASH_GUIDE:
+  if local in TOOL_GUIDES:
+   purposes = {
+    'lot-release': ('Subdivision lot release review', 'Revisión de liberación de lotes'),
+    'owned-land': ('Construction on owned land', 'Construcción en terreno propio'),
+    'term-sheet': ('Construction term sheet comparison', 'Comparación de propuestas de construcción'),
+   }
+   purpose=purposes[TOOL_GUIDES[local]][int(es)]
+   marker='<div id="builder-review-placement"></div>'
+  elif local == BUILDER_CASH_GUIDE:
    purpose='Revisión del efectivo para obra nueva' if es else 'Ground-up construction cash review'
    marker='<div id="builder-cash-review-placement"></div>'
   else:

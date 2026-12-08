@@ -4,10 +4,10 @@
 -- explicit team decision at report time applies even if made after intake.
 BEGIN READ ONLY;
 WITH guides(guide, ordering) AS (
-  VALUES ('owned-land', 1), ('lot-release', 2), ('interest-reserve', 3), ('builder-cash', 4), ('unattributed', 5)
+  VALUES ('owned-land', 1), ('lot-release', 2), ('interest-reserve', 3), ('builder-cash', 4), ('draw-interest', 5), ('term-sheet', 6), ('unattributed', 7)
 ), intake AS (
-  SELECT l.id,
-    CASE WHEN l.intake_extra->>'construction_guide' IN ('owned-land','lot-release','interest-reserve','builder-cash')
+  SELECT l.id, l.intake_extra->>'construction_tool_used' = 'yes' AS edited_tool,
+    CASE WHEN l.intake_extra->>'construction_guide' IN ('owned-land','lot-release','interest-reserve','builder-cash','draw-interest','term-sheet')
          THEN l.intake_extra->>'construction_guide' ELSE 'unattributed' END AS guide
   FROM "Lead" l
   WHERE l."sourceChannel" = 'website' AND l.product = 'Commercial'
@@ -16,6 +16,9 @@ WITH guides(guide, ordering) AS (
       'quick-commercial-construction-loans','quick-es-commercial-construction-loans',
       'quick-construction-interest-reserve','quick-es-construction-interest-reserve',
       'quick-construction-builder-cash','quick-es-construction-builder-cash',
+      'quick-construction-owned-land','quick-es-construction-owned-land',
+      'quick-construction-lot-release','quick-es-construction-lot-release',
+      'quick-construction-term-sheet','quick-es-construction-term-sheet',
       'commercial-construction-loans')
     AND l."createdAt" >= (:'start'::date::timestamp AT TIME ZONE 'America/New_York' AT TIME ZONE 'UTC')
     AND l."createdAt" < (:'stop'::date::timestamp AT TIME ZONE 'America/New_York' AT TIME ZONE 'UTC')
@@ -34,6 +37,8 @@ WITH guides(guide, ordering) AS (
 )
 SELECT g.guide, count(o.id) AS crm_inquiries,
   count(*) FILTER (WHERE o.status = 'construction qualified') AS qualified,
+  count(*) FILTER (WHERE o.edited_tool) AS after_tool_edit,
+  count(*) FILTER (WHERE o.edited_tool AND o.status = 'construction qualified') AS qualified_after_tool_edit,
   count(*) FILTER (WHERE o.status = 'construction not qualified') AS not_qualified,
   count(o.id) FILTER (WHERE o.status IS NULL) AS awaiting_review
 FROM guides g LEFT JOIN outcomes o USING (guide)

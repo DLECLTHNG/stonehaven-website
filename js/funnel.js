@@ -285,17 +285,21 @@
   function constructionGuide() {
     if (privateContext()) return "";
     var path = safePublicPath(window.location.pathname).replace(/^\/es(?=\/)/, "");
+    if (path === "/blog/subdivision-loan-lot-release-prices") return "lot-release";
+    if (path === "/blog/construction-loan-property-already-owned-mortgage-payoff") return "owned-land";
+    if (path === "/blog/construction-loan-term-sheet-comparison") return "term-sheet";
     if (path === "/blog/100-ltc-construction-loans-builder-cash-needed") return "builder-cash";
     if (path === "/blog/construction-loan-interest-reserve-vs-contingency") return "interest-reserve";
+    if (path === "/blog/construction-loan-interest-reserve-draw-schedule") return "draw-interest";
     if (path !== "/commercial/construction-loans" && path !== "/construction-loan-calculator") return "";
     var query = new URLSearchParams(window.location.search);
     if (path === "/construction-loan-calculator" && query.get("example") === "owned-land") return "owned-land";
     var guide = query.get("guide");
-    return ["owned-land", "lot-release", "interest-reserve", "builder-cash"].includes(guide) ? guide : "";
+    return ["owned-land", "lot-release", "interest-reserve", "builder-cash", "draw-interest", "term-sheet"].includes(guide) ? guide : "";
   }
   function guideForForm(form) {
     var id = form.getAttribute("data-sh-form") || "";
-    if (!/^(?:quick-(?:es-)?(?:commercial-construction-loans|construction-loan-calculator|construction-interest-reserve|construction-builder-cash)|commercial-construction-loans)$/.test(id)) return "";
+    if (!/^(?:quick-(?:es-)?(?:commercial-construction-loans|construction-loan-calculator|construction-(?:interest-reserve|builder-cash|owned-land|lot-release|term-sheet))|commercial-construction-loans)$/.test(id)) return "";
     return constructionGuide();
   }
   function carryConstructionGuide() {
@@ -318,9 +322,18 @@
       link.href = url.pathname + url.search + url.hash;
     });
   }
+  // Count the first valid worksheet edit on this page only. Never send figures.
+  var editedGuide = "";
+  document.addEventListener("sh-builder-edit", function () {
+    var guide = constructionGuide();
+    if (editedGuide || !["owned-land", "lot-release", "term-sheet"].includes(guide)) return;
+    editedGuide = guide;
+    analyticsOnly("calc_used", {construction_guide: guide, language: document.documentElement.lang || "en"});
+  });
   function inquiryEventFields(form, fields) {
     var guide = guideForForm(form);
     if (guide) fields.construction_guide = guide;
+    if (guide && guide === editedGuide) fields.construction_tool_used = "yes";
     var entry = managementEntry();
     if (entry) fields.inquiry_entry = entry;
     var purpose = form.querySelector('[name="inquiry_purpose"]');
@@ -507,6 +520,7 @@
       extra.submission_id = inquiryId;
       var guide = guideForForm(form);
       if (guide) extra.construction_guide = guide;
+      if (guide && guide === editedGuide) extra.construction_tool_used = "yes";
       var entry = managementEntry();
       if (entry) extra.inquiry_entry = entry;
       if (attribution) extra.attribution = attribution;
@@ -545,6 +559,7 @@
             // the saved Netlify submission and its CRM relay hold the full record.
             var relayExtra = Object.assign({}, payload.extra);
             delete relayExtra.construction_guide;
+            delete relayExtra.construction_tool_used;
             delete relayExtra.attribution;
             delete relayExtra.submission_id;
             var relayPayload = Object.assign({}, payload, { extra: relayExtra,
@@ -660,7 +675,7 @@
       if (a) analyticsOnly("phone_click", { page_path: window.location.pathname, language: document.documentElement.lang || "en" });
       var cta = event.target.closest && event.target.closest('a[data-sh-inquiry-cta]');
       var placement = cta && cta.getAttribute && cta.getAttribute('data-sh-inquiry-cta');
-      if (!privateContext() && ['construction-result', 'construction-article', 'management-build', 'management-purchase', 'broker-introduction', 'sba-building',
+      if (!privateContext() && ['construction-result', 'construction-article', 'draw-interest-review', 'management-build', 'management-purchase', 'broker-introduction', 'sba-building',
         'home-hero', 'home-proof', 'builder-hero', 'builder-proof', 'builder-example', 'builder-detailed',
         'article-footer', 'calculator-footer', 'product-inquiry'].indexOf(placement) !== -1) {
         analyticsOnly('inquiry_cta_click', { placement: placement, page_path: safePublicPath(window.location.pathname), language: document.documentElement.lang || 'en' });

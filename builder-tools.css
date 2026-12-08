@@ -1,0 +1,89 @@
+.bt-anchor { scroll-margin-top:124px }
+.blog-article .builder-tool {
+  margin: 28px 0 20px;
+  padding: clamp(16px, 3vw, 28px);
+  background: #f4f5f1;
+  border: 1px solid #cfd7d6;
+  border-top: 4px solid #24546a;
+  color: #102f43;
+  scroll-margin-top: 124px;
+  font-variant-numeric: tabular-nums;
+}
+.bt-entry [hidden], .builder-tool [hidden], .builder-tool[hidden], #lot-release-table[hidden] { display:none!important }
+.blog-article .builder-tool h2 { font-size:clamp(1.35rem,3vw,1.8rem); margin:0 0 12px; line-height:1.2 }
+.blog-article .builder-tool p { margin:12px 0; line-height:1.55; font-size:1rem }
+.bt-grid, .bt-offers, .bt-results dl {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin:20px 0;
+}
+.builder-tool label { display:flex; flex-direction:column; justify-content:flex-end; gap:6px; font-size:.9rem; line-height:1.35; font-weight:500 }
+.builder-tool :is(input,select) {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  border:1px solid #738490;
+  border-radius:3px;
+  font-size:16px;
+  font-family:inherit;
+  min-height:46px;
+  padding:9px;
+  color:#102f43;
+  background:white;
+}
+.builder-tool :is(input,select,button,summary):focus-visible { outline:3px solid #986900; outline-offset:2px }
+.builder-tool button, .builder-tool summary {
+  min-height:44px;
+  font:inherit;
+  font-size:.95rem;
+  background:none;
+  border:0;
+  text-align:left;
+  cursor:pointer;
+  color:#124962;
+  padding:10px 0;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.builder-tool button:disabled { color:#6a7073; cursor:default; text-decoration:none }
+.bt-controls { display:flex; justify-content:space-between; gap:12px }
+.bt-results { background:#fff; padding:16px; border:1px solid #cfd7d6; margin:14px 0 }
+.bt-results dt { font-size:.875rem; line-height:1.4 }
+.bt-results dd { font-size:clamp(1.1rem,2vw,1.4rem); margin:4px 0 0; font-weight:600; overflow-wrap:anywhere }
+.bt-results dl { margin:0 }
+.blog-article .bt-results p { border-top:1px solid #cfd7d6; margin:16px 0 0; padding:14px 0 0; font-weight:500 }
+.blog-article .builder-tool .bt-note { color:#465b67; font-size:.86rem; line-height:1.55 }
+.blog-article .bt-error { color:#882d14; padding:12px; background:#fff5ee }
+.bt-scroll { overflow:auto; max-height:360px }
+.blog-article .bt-scroll table { table-layout:auto!important; min-width:570px; margin:0; white-space:nowrap }
+.blog-article .bt-scroll :is(td,th) { padding:8px; font-size:.82rem; text-align:right; width:auto }
+.bt-scroll th { position:sticky; top:0; background:#e3ebeb }
+.bt-offers fieldset { min-width:0; border:0; padding:0; display:grid; gap:12px; grid-template-rows:subgrid; grid-row:span 7 }
+.bt-offers legend { font-weight:600; font-size:1.04rem; padding:0 0 10px }
+.bt-compare dl { display:block }
+.bt-compare>div, .bt-compare dl div { display:grid; grid-template-columns:1.35fr 1fr 1fr; align-items:baseline; gap:8px; text-align:right; padding:9px 0 }
+.bt-compare dl div { border-top:1px solid #dbe2e4 }
+.bt-compare dt { text-align:left }
+.bt-compare dd { font-size:1rem; margin:0 }
+.bt-compare dl div:last-child { background:#e9f1f1; padding-inline:4px }
+.blog-article .bt-anchor + .inquiry-quick { margin:0 0 28px }
+@media(max-width:570px){
+  .bt-grid, .bt-results dl { grid-template-columns:1fr; gap:12px }
+  .bt-offers { gap:10px }
+  .bt-offers label { font-size:.82rem }
+  .bt-offers input { padding-inline:5px }
+  .bt-compare>div, .bt-compare dl div { grid-template-columns:repeat(2,minmax(0,1fr)); text-align:left }
+  .bt-compare>div span { display:none }
+  .bt-compare dt { grid-column:1/-1 }
+  .bt-compare dd { font-size:.96rem }
+}
+.bt-entry a:not(.btn-primary) { text-decoration:underline; text-underline-offset:4px }
+.bt-sr { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+.bt-updated { display:inline-block; white-space:nowrap }
+.bt-updated::before { content:"· " }
+.funnel-hero .inquiry-hero-actions.bt-entry { padding-inline:0 }
+@media (max-width:540px) {
+  .bt-updated { display:block }
+  .bt-updated::before { content:none }
+}

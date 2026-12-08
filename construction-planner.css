@@ -32,3 +32,22 @@ section.planner-copy{padding:0}
 .planner-preset h2{font-size:1.4rem;margin:0 0 6px}
 .planner-preset p{line-height:1.65;margin:0 0 8px}
 .planner-preset button{font:inherit;color:#193951;background:transparent;border:0;text-decoration:underline;cursor:pointer;padding:8px 0}
+.draw-interest{scroll-margin-top:130px}
+.draw-interest fieldset{min-width:0;margin:24px 0 0;padding:20px;border:1px solid #d8d6d0;background:#fff}
+.draw-interest legend{padding:0 8px;font-weight:600}
+.draw-interest .planner-fields{margin-bottom:20px}
+.draw-phase{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,.75fr) minmax(0,.95fr);gap:16px;align-items:end;border-top:1px solid #d8d6d0;padding:16px 0}
+.draw-interest .draw-phase h3{margin:0;align-self:center;font-size:1.06rem;line-height:1.4}
+.draw-interest .draw-monthly{margin:0;font-size:.85rem}
+.draw-monthly strong{display:block;font-variant-numeric:tabular-nums;font-size:1.15rem}
+.draw-totals{margin:0 0 16px;padding:16px 20px;background:#eeeae2}
+.draw-totals div{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.draw-totals dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.draw-totals div:last-child{border-top:1px solid #bbb8b0;margin-top:8px;padding-top:8px}
+.draw-interest .btn-primary{text-align:center;white-space:normal}
+@media(max-width:700px){
+ .draw-phase{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px 12px}
+ .draw-phase h3,.draw-phase .draw-monthly{grid-column:1/-1}
+ .draw-monthly strong{display:inline;margin-left:8px}
+ .draw-totals{font-size:.9rem}
+}

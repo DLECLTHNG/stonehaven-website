@@ -43,7 +43,7 @@ function page(options = {}) {
   const fetch = async (url, opts) => { requests.push({ url, opts }); return { ok: options.accept ? options.accept(url) : true }; };
   vm.runInNewContext(code, { document, window, navigator, sessionStorage, URL, URLSearchParams, fetch, setTimeout, clearTimeout, AbortController, Uint8Array, IntersectionObserver: class { observe() {} } });
   docHandlers.DOMContentLoaded();
-  return { storage, requests, events, meta, ads, fields, navigator, button, start: () => handlers.input({target:fields.name}), cta: () => docHandlers.click({target:{closest:selector=>selector==='a[data-sh-inquiry-cta]'?{getAttribute:()=> 'construction-result'}:null}}), submit: () => handlers.submit({ preventDefault() {} }),
+  return { storage, requests, events, meta, ads, fields, navigator, button, edit: () => docHandlers['sh-builder-edit'](), start: () => handlers.input({target:fields.name}), cta: () => docHandlers.click({target:{closest:selector=>selector==='a[data-sh-inquiry-cta]'?{getAttribute:()=> 'construction-result'}:null}}), submit: () => handlers.submit({ preventDefault() {} }),
     data(index = 0) { const r = requests[index]; return r.opts.headers['Content-Type'] === 'application/json' ? JSON.parse(r.opts.body) : Object.fromEntries(new URLSearchParams(r.opts.body)); },
     extra(index = 0) { const value = this.data(index).extra; return typeof value === 'string' ? JSON.parse(value) : value; } };
 }
@@ -471,7 +471,7 @@ test('quick inquiry preserves email and name requirements and conditional text c
 
 
 test('all generated quick forms deliver their rendered program and language without requiring deal numbers',async()=>{
- const roots=['.','es','commercial','es/commercial','residential','es/residential','dscr'];let count=0;
+ const roots=['.','es','commercial','es/commercial','residential','es/residential','dscr','blog','es/blog'];let count=0;
  for(const dir of roots) for(const file of readdirSync(dir)) {
   if(!file.endsWith('.html'))continue;
   const html=readFileSync(dir+'/'+file,'utf8');
@@ -490,7 +490,7 @@ test('all generated quick forms deliver their rendered program and language with
    assert.equal(p.extra().inquiry_path,'quick-v1');
   }
  }
- assert.equal(count,40);
+ assert.equal(count,50);
 });
 
 test('GPC and sensitive Family pages suppress inquiry engagement events',()=>{
@@ -512,6 +512,9 @@ test('only tagged construction journeys attach a guide to CRM intake and accepte
     ['/es/commercial/construction-loans?guide=interest-reserve','commercial-construction-loans',false,'interest-reserve'],
     ['/blog/100-ltc-construction-loans-builder-cash-needed','quick-construction-builder-cash',false,'builder-cash'],
     ['/es/blog/100-ltc-construction-loans-builder-cash-needed','quick-es-construction-builder-cash',true,undefined],
+    ['/construction-loan-calculator?guide=draw-interest','quick-construction-loan-calculator',false,'draw-interest'],
+    ['/es/construction-loan-calculator?guide=draw-interest','quick-es-construction-loan-calculator',true,undefined],
+    ['/commercial/construction-loans?guide=draw-interest','commercial-construction-loans',false,'draw-interest'],
     ['/es/construction-loan-calculator?guide=builder-cash','quick-es-construction-loan-calculator',false,'builder-cash'],
     ['/commercial/construction-loans?guide=builder-cash','commercial-construction-loans',false,'builder-cash'],
     ['/construction-loan-calculator?guide=unknown','quick-construction-loan-calculator',false,undefined],
@@ -528,5 +531,23 @@ test('only tagged construction journeys attach a guide to CRM intake and accepte
     assert.equal(accepted.length, 1);
     assert.equal(accepted[0][2].construction_guide, expected, route);
     assert.ok(!JSON.stringify(p.meta).includes('construction_guide'));
+  }
+});
+
+test('same-page worksheet edits are counted once and respect privacy controls',async()=>{
+  const tools = [
+    ['subdivision-loan-lot-release-prices','lot-release'],
+    ['construction-loan-property-already-owned-mortgage-payoff','owned-land'],
+    ['construction-loan-term-sheet-comparison','term-sheet']
+  ];
+  for (const [slug,guide] of tools) for (const prefix of ['','es/']) for (const gpc of [true,false]) {
+    const p = page({url:'https://stonehavencre.com/'+prefix+'blog/'+slug,gpc,
+      formAttrs:{'data-sh-form':'quick-'+(prefix?'es-':'')+'construction-'+guide}});
+    p.edit(); p.edit(); p.start(); p.submit(); await flush();
+    assert.equal(p.events.filter(e=>e[1]==='calc_used').length,gpc?0:1);
+    assert.equal(p.extra().construction_guide,gpc?undefined:guide);
+    assert.equal(p.extra().construction_tool_used,gpc?undefined:'yes');
+    assert.equal(p.events.find(e=>e[1]==='generate_lead')[2].construction_tool_used,gpc?undefined:'yes');
+    assert.ok(!JSON.stringify(p.meta).includes('construction_tool_used'));
   }
 });
