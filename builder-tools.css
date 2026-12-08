@@ -58,7 +58,7 @@
 .bt-scroll { overflow:auto; max-height:360px }
 .blog-article .bt-scroll table { table-layout:auto!important; min-width:570px; margin:0; white-space:nowrap }
 .blog-article .bt-scroll :is(td,th) { padding:8px; font-size:.82rem; text-align:right; width:auto }
-.bt-scroll th { position:sticky; top:0; background:#e3ebeb }
+.bt-scroll thead th { position:sticky; top:0; background:#e3ebeb; z-index:1 }
 .bt-offers fieldset { min-width:0; border:0; padding:0; display:grid; gap:12px; grid-template-rows:subgrid; grid-row:span 7 }
 .bt-offers legend { font-weight:600; font-size:1.04rem; padding:0 0 10px }
 .bt-compare dl { display:block }
@@ -92,9 +92,19 @@
 .wc-phase legend { font-size:1rem; font-weight:600; padding-right:12px }
 .wc-phase .bt-grid { margin:0; gap:12px }
 .wc-phase[hidden] { display:none!important }
-.builder-tool #wc-days th { position:static; background:transparent }
+
 @media(max-width:570px){
   .wc-phase .bt-grid { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:10px }
   .wc-phase label { font-size:.82rem; overflow-wrap:anywhere }
   .wc-phase input { padding-inline:5px }
 }
+
+/* Keep the sale or day visible when comparing a wide schedule on a phone. */
+.builder-tool .bt-scroll thead th:first-child { left:0; z-index:2 }
+.builder-tool .bt-scroll tbody tr > :first-child {
+  position:sticky;
+  left:0;
+  background:#f0f5f5;
+  box-shadow:1px 0 #cfd7d6;
+}
+.bt-scroll:focus-visible { outline:2px solid #2878a6; outline-offset:2px }

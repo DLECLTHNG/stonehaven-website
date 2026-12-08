@@ -132,10 +132,10 @@
               <select id="r-dealtype" name="deal_type" required>
                 <option value="">- Seleccione -</option>
                 <option value="Purchase">Compra</option>
-                <option value="Rate-and-term refinance">Refinanciamiento de tasa y plazo</option>
+                <option value="Rate-and-term refinance" label="Refinanciar tasa y plazo">Refinanciamiento de tasa y plazo</option>
                 <option value="Cash-out refinance" label="Refinanciar y retirar efectivo">Refinanciamiento con retiro de efectivo</option>
                 <option value="BRRRR takeout">Salida BRRRR</option>
-                <option value="Other investor financing">Otro financiamiento de inversión</option>
+                <option value="Other investor financing" label="Otro crédito de inversión">Otro financiamiento de inversión</option>
               </select>
             </div>
           </div>
@@ -183,7 +183,7 @@
             <div class="lf-field"><label for="r-existing">Saldo del préstamo actual ($) <span style="text-transform:none;letter-spacing:0;color:#AAB8C7;">(refi)</span></label><input id="r-existing" type="number" name="existing_balance" inputmode="numeric" min="0"/></div>
             <div class="lf-field"><label for="r-close">Cierre deseado</label><select id="r-close" name="close_timeline" required><option value="">- Seleccione -</option><option value="Under 30 days">Menos de 30 días</option><option value="30-60 days">30-60 días</option><option value="60-90 days">60-90 días</option><option value="Exploring options">Explorando opciones</option></select></div>
             <div class="lf-field"><label for="r-hold">Periodo de tenencia esperado</label><select id="r-hold" name="hold_period"><option value="Under 3 years">Menos de 3 años</option><option value="3-5 years">3-5 años</option><option value="5-10 years">5-10 años</option><option value="10+ years / indefinite">10+ años / indefinido</option></select></div>
-            <div class="lf-field"><label for="r-goal">Objetivo principal</label><select id="r-goal" name="primary_goal"><option value="Maximize cash flow">Maximizar flujo de caja</option><option value="Maximize leverage">Maximizar apalancamiento</option><option value="Lowest total cost">Menor costo total</option><option value="Fast, certain close">Cierre rápido y seguro</option><option value="Free equity for next deal">Liberar capital para el próximo negocio</option></select></div>
+            <div class="lf-field"><label for="r-goal">Objetivo principal</label><select id="r-goal" name="primary_goal"><option value="Maximize cash flow">Maximizar flujo de caja</option><option value="Maximize leverage">Maximizar apalancamiento</option><option value="Lowest total cost">Menor costo total</option><option value="Fast, certain close">Cierre rápido y seguro</option><option value="Free equity for next deal" label="Capital para otra inversión">Liberar capital para el próximo negocio</option></select></div>
           </div>
           <p class="rev-err">Por favor ingrese el monto y el plazo de cierre.</p>
           <div class="rev-nav"><span></span><button type="button" class="btn-primary rev-next">Continuar</button></div>
