@@ -80,3 +80,10 @@
 }
 .bt-entry a:not(.btn-primary) { text-decoration:underline; text-underline-offset:4px }
 .bt-sr { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+.bt-updated { display:inline-block; white-space:nowrap }
+.bt-updated::before { content:"· " }
+.funnel-hero .inquiry-hero-actions.bt-entry { padding-inline:0 }
+@media (max-width:540px) {
+  .bt-updated { display:block }
+  .bt-updated::before { content:none }
+}

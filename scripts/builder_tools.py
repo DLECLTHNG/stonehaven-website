@@ -172,6 +172,8 @@ def add_tools(html, path):
     assets += '<script src="/js/builder-tools.js?v=1" defer></script>'
     html = html.replace(assets, '').replace('</head>', assets + '</head>')
     html = re.sub(r'<!-- TOOL-ENTRY -->.*?<!-- /TOOL-ENTRY -->', '', html, flags=re.S)
+    html = re.sub(r' · ((?:Updated|Actualizado) <time[^>]*>[^<]+</time>)',
+                  lambda m: ' <span class="bt-updated">' + m[1] + '</span>', html, count=1)
     links = f'''<!-- TOOL-ENTRY --><div class="inquiry-hero-actions bt-entry">
     <a class="btn-primary" id="bt-open" hidden href="#{anchor}">{t('Use the calculator', 'Usar la calculadora')}</a>
     <a data-sh-inquiry-cta="construction-article" href="#quick-inquiry">{t('Request a project review', 'Solicitar una revisión')}</a></div><!-- /TOOL-ENTRY -->'''
