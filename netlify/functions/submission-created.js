@@ -38,8 +38,12 @@ exports.handler = async (event) => {
     try { const parsed = JSON.parse(data.extra); if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) extra = parsed; } catch {}
   }
   // Only the dedicated construction forms can claim a public guide source.
-  const constructionForm = /^(?:quick-(?:es-)?(?:commercial-construction-loans|construction-loan-calculator|construction-interest-reserve|construction-builder-cash)|commercial-construction-loans)$/.test(data.page || '');
-  if (!constructionForm || !['owned-land', 'lot-release', 'interest-reserve', 'builder-cash', 'draw-interest'].includes(extra.construction_guide)) delete extra.construction_guide;
+  const constructionForm = /^(?:quick-(?:es-)?(?:commercial-construction-loans|construction-loan-calculator|construction-(?:interest-reserve|builder-cash|owned-land|lot-release|term-sheet))|commercial-construction-loans)$/.test(data.page || '');
+  if (!constructionForm || !['owned-land', 'lot-release', 'interest-reserve', 'builder-cash', 'draw-interest', 'term-sheet'].includes(extra.construction_guide)) delete extra.construction_guide;
+  const worksheet = /^quick-(?:es-)?construction-(owned-land|lot-release|term-sheet)$/.exec(data.page || '');
+  if (!worksheet || worksheet[1] !== extra.construction_guide || extra.construction_tool_used !== 'yes') {
+    delete extra.construction_tool_used;
+  }
   if (constructionForm) extra.source_form_id = data.page;
   if (data.page === 'contact') {
     if (['Financing', 'Professional introduction'].includes(data.inquiry_purpose)) {

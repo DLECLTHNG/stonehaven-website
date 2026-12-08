@@ -59,7 +59,7 @@ for lang,c in DATA.items():
  def language_link(m):
   return re.sub(r'href="[^"]*"', 'href="'+('/es' if m[2]=='ES' else '')+'/construction-loan-calculator"',m[0])
  head=re.sub(r'<a\b([^>]*class="lang-opt[^>]*)>(EN|ES)</a>',language_link,head)
- schema={'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage','url':url,'name':c['heading'],'description':c['desc'],'inLanguage':lang,'datePublished':'2026-10-28','dateModified':'2026-12-03','author':{'@type':'Organization','name':'Stonehaven Lending','url':'https://stonehavencre.com/management'},'citation':SOURCE}
+ schema={'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage','url':url,'name':c['heading'],'description':c['desc'],'inLanguage':lang,'datePublished':'2026-10-28','dateModified':'2026-12-08','author':{'@type':'Organization','name':'Stonehaven Lending','url':'https://stonehavencre.com/management'},'citation':SOURCE}
  extras=''.join(f'<link rel="alternate" hreflang="{l}" href="https://stonehavencre.com{p}/construction-loan-calculator"/>' for l,p in [('en',''),('es','/es'),('x-default','')])
  extras+='<link rel="stylesheet" href="/inquiry-journeys.css?v=1"/><link rel="stylesheet" href="/construction-planner.css?v=3"/><script src="/js/construction-planner.js?v=4" defer></script><script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>'
  head=head.replace('</head>',extras+'</head>')
@@ -85,6 +85,10 @@ for lang,c in DATA.items():
  <section class="planner-copy" id="cp-stress"><h2>{e(c['stress_title'])}</h2><p>{e(c['stress_intro'])}</p>{stress}</section>
  <article class="planner-copy"><h2 id="methodology">{e(c['method_title'])}</h2>{c['method_body']}<h2>{e(c['example_title'])}</h2>{c['example_body']}<h2>{'Preguntas sobre el resultado' if es else 'Questions about your result'}</h2>{questions}
  <h2>{e(c['sources_title'])}</h2><p>{e(c['sources'])} <a href="{SOURCE}">OCC: Commercial Real Estate Lending</a>.</p><p class="planner-note">{e(c['reviewed'])} · <a href="{prefix}/editorial-policy">{'Criterios editoriales' if es else 'Editorial standards'}</a> · <a href="/management">{'Nuestro equipo' if es else 'Meet the team'}</a></p></article>
- <div class="planner-actions"><a class="btn-primary" data-sh-inquiry-cta="calculator-footer" href="#quick-inquiry">{e(c['cta'])}</a><a class="btn-primary" href="{prefix}/blog/construction-loan-term-sheet-comparison">{e(c['guide'])}</a></div></div></main>'''
+ <section class="planner-copy"><h2>{'Más calculadoras para constructores' if es else 'More construction calculators'}</h2>
+ <ul><li><a href="{prefix}/blog/subdivision-loan-lot-release-prices#lot-release-example">{'Planificar las ventas de lotes' if es else 'Model subdivision sales and lot releases'}</a></li>
+ <li><a href="{prefix}/blog/construction-loan-property-already-owned-mortgage-payoff#land-equity-calculator">{'Estimar el efectivo para construir en terreno propio' if es else 'Estimate cash to build on land you own'}</a></li>
+ <li><a href="{prefix}/blog/construction-loan-term-sheet-comparison#term-sheet-calculator">{e(c['guide'])}</a></li></ul></section>
+ <div class="planner-actions"><a class="btn-primary" data-sh-inquiry-cta="calculator-footer" href="#quick-inquiry">{e(c['cta'])}</a></div></div></main>'''
  (R/route.lstrip('/')).with_suffix('.html').write_text(preserve_native_lead_validation(head+main+footer+'</body></html>'))
 print('Built EN and ES construction planners.')

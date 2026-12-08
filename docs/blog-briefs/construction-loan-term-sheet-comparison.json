@@ -4,9 +4,9 @@
   "type": "guide",
   "product": "Commercial",
   "en": {
-    "title": "How to compare construction loan term sheets before you commit",
-    "metaTitle": "Compare Construction Loan Term Sheets | Stonehaven",
-    "desc": "Compare a construction loan’s net proceeds, draw rules, fees, maturity and exit. Use a worked example to see why a lower rate may need more cash.",
+    "title": "Construction loan comparison calculator for builders",
+    "metaTitle": "Construction Loan Comparison Calculator for Builders",
+    "desc": "Compare two construction loan term sheets side by side. See how leverage, points, interest reserves and fees affect your budget and borrowing costs.",
     "eyebrow": "Construction · Comparing financing",
     "terms": [
       [
@@ -25,6 +25,8 @@
     "body": [
       "<strong>Compare construction loan term sheets on usable proceeds, cash timing and the cost to reach your planned exit.</strong> A lower interest rate does not tell you whether the initial advance pays off the land debt, whether you can cover contractor invoices before reimbursement, or what happens if the project runs late.",
       "Stonehaven acts as your mortgage broker. We help organize the project, compare proposed structures and identify questions to resolve before you commit. This guide concerns investment and development projects, not consumer construction of a personal residence.",
+      "<div id=\"builder-worksheet\"></div>",
+      "<div id=\"builder-review-placement\"></div>",
       {
         "h": "Start with one budget and one set of dates"
       },
@@ -76,9 +78,9 @@
     ]
   },
   "es": {
-    "title": "Cómo comparar propuestas de préstamos de construcción antes de comprometerse",
-    "metaTitle": "Compare propuestas de préstamos de construcción | Stonehaven",
-    "desc": "Compare fondos utilizables, desembolsos, cargos, vencimiento y salida. Un ejemplo muestra por qué una tasa menor puede requerir más efectivo.",
+    "title": "Calculadora para comparar préstamos de construcción",
+    "metaTitle": "Calculadora para comparar préstamos de construcción",
+    "desc": "Compare dos ofertas de construcción. Revise los límites sobre costo y valor, los puntos, las reservas de intereses y las comisiones de cada préstamo.",
     "eyebrow": "Construcción · Comparar financiamiento",
     "terms": [
       [
@@ -97,6 +99,8 @@
     "body": [
       "<strong>Compare propuestas de construcción por fondos utilizables, calendario de efectivo y costo hasta la salida prevista.</strong> Una tasa menor no confirma que el desembolso inicial liquide la deuda del terreno, que pueda pagar facturas antes del reembolso ni qué ocurre si la obra se retrasa.",
       "Stonehaven actúa como su intermediario hipotecario. Ayudamos a organizar el proyecto, comparar estructuras propuestas e identificar preguntas pendientes antes de comprometerse. Esta guía trata de inversiones y desarrollos, no de construir una vivienda personal con un préstamo de consumo.",
+      "<div id=\"builder-worksheet\"></div>",
+      "<div id=\"builder-review-placement\"></div>",
       {
         "h": "Empiece con un presupuesto y un calendario comunes"
       },
@@ -148,7 +152,7 @@
     ]
   },
   "contentRevision": {
-    "updated": "2026-11-01",
+    "updated": "2026-12-08",
     "citations": [
       "https://help.aiacontracts.com/hc/en-us/articles/1500009387461-summary-g702-1992-application-and-certificate-for-payment",
       "https://publishedguides.ncua.gov/examiner/Content/ExaminersGuide/Commercial%26MBL/CandD_Loans.htm",

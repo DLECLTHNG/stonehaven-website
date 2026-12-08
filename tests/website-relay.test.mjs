@@ -131,6 +131,9 @@ test('saved construction sources reach the Commercial CRM relay only on eligible
     ['quick-construction-loan-calculator','interest-reserve','interest-reserve'],
     ['quick-construction-loan-calculator','draw-interest','draw-interest'],
     ['quick-es-construction-loan-calculator','draw-interest','draw-interest'],
+    ['quick-construction-owned-land','owned-land','owned-land'],
+    ['quick-es-construction-lot-release','lot-release','lot-release'],
+    ['quick-construction-term-sheet','term-sheet','term-sheet'],
     ['quick-construction-builder-cash','builder-cash','builder-cash'],
     ['quick-es-construction-builder-cash','builder-cash','builder-cash'],
     ['quick-commercial-construction-loans','unrecognized',undefined],
@@ -138,10 +141,12 @@ test('saved construction sources reach the Commercial CRM relay only on eligible
   ]) {
     const body = JSON.parse(event.body);
     Object.assign(body.payload.data, {product:'Commercial', page, extra:JSON.stringify({
-      construction_guide:source, contact_preference:'Email', inquiry_path:'quick-v1'
+      construction_guide:source, construction_tool_used:'yes', contact_preference:'Email', inquiry_path:'quick-v1'
     })});
     assert.equal((await handler({body:JSON.stringify(body)})).statusCode, 200);
     assert.equal(saved.extra.construction_guide, expected);
+    const edited = ['quick-construction-owned-land','quick-es-construction-lot-release','quick-construction-term-sheet'].includes(page);
+    assert.equal(saved.extra.construction_tool_used, edited ? 'yes' : undefined);
     if (expected) assert.equal(saved.extra.source_form_id, page);
     if (page.startsWith('quick-')) assert.equal(saved.page, 'website-commercial');
   }

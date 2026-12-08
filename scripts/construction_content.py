@@ -3,7 +3,7 @@ import json
 import re
 from html import escape
 from pathlib import Path
-from inquiry_journeys import ARTICLE_GUIDES, BUILDER_CASH_GUIDE, RESERVE_GUIDE
+from inquiry_journeys import ARTICLE_GUIDES, BUILDER_CASH_GUIDE, RESERVE_GUIDE, TOOL_GUIDES
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / 'docs/construction-growth/posts.json').read_text())
@@ -11,6 +11,7 @@ POSTS = DATA['posts']
 SOURCES = DATA['sources']
 EXISTING_ARTICLES = {
     'atlanta-teardown-rebuild-construction-financing',
+    'subdivision-loan-lot-release-prices',
     '100-ltc-construction-loans-builder-cash-needed',
     'construction-loan-property-already-owned-mortgage-payoff',
     'construction-loan-interest-reserve-vs-contingency',
@@ -57,6 +58,8 @@ def transform(text, path):
                 'Tell us where you are building and what you need to finance. Start with your name and email; project details are optional.')
         label = 'Hablemos de mi proyecto' if es else 'Discuss my project'
         destination = prefix + '/commercial/construction-loans#quick-inquiry'
+        if local in TOOL_GUIDES:
+            destination = '#quick-inquiry'
         if local == RESERVE_GUIDE:
             prompt = '¿Alcanzará la reserva si se retrasa la venta?' if es else 'Would your reserve cover a later sale?'
             copy = ('Podemos revisar cuánto afectaría el retraso a la reserva de intereses de su obra.' if es else
@@ -74,7 +77,8 @@ def transform(text, path):
         early = '<!-- CONSTRUCTION-CONTENT:START --><aside class="construction-inline-inquiry"><p><strong>' + prompt + '</strong> ' + copy + '</p><a class="btn-primary" data-sh-inquiry-cta="construction-article" href="' + destination + '">' + label + '</a></aside><!-- CONSTRUCTION-CONTENT:END -->'
         def early_cta(m):
             return re.sub(r'<h2\b', lambda _: early + '<h2', m[0], count=1)
-        text = re.sub(r'<article\b[^>]*class="blog-article"[^>]*>.*?</article>', early_cta, text, flags=re.S)
+        if local not in TOOL_GUIDES:
+            text = re.sub(r'<article\b[^>]*class="blog-article"[^>]*>.*?</article>', early_cta, text, flags=re.S)
         text = text.replace('</head>', '<link rel="stylesheet" href="/construction-guides.css?v=2"/></head>')
         if local == BUILDER_CASH_GUIDE:
             text = text.replace('Share your project for follow-up by text.', 'Choose an email or text reply.').replace(
