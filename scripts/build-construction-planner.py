@@ -86,7 +86,8 @@ for lang,c in DATA.items():
  <article class="planner-copy"><h2 id="methodology">{e(c['method_title'])}</h2>{c['method_body']}<h2>{e(c['example_title'])}</h2>{c['example_body']}<h2>{'Preguntas sobre el resultado' if es else 'Questions about your result'}</h2>{questions}
  <h2>{e(c['sources_title'])}</h2><p>{e(c['sources'])} <a href="{SOURCE}">OCC: Commercial Real Estate Lending</a>.</p><p class="planner-note">{e(c['reviewed'])} · <a href="{prefix}/editorial-policy">{'Criterios editoriales' if es else 'Editorial standards'}</a> · <a href="/management">{'Nuestro equipo' if es else 'Meet the team'}</a></p></article>
  <section class="planner-copy"><h2>{'Más calculadoras para constructores' if es else 'More construction calculators'}</h2>
- <ul><li><a href="{prefix}/blog/subdivision-loan-lot-release-prices#lot-release-example">{'Planificar las ventas de lotes' if es else 'Model subdivision sales and lot releases'}</a></li>
+ <ul><li><a href="{prefix}/blog/ground-up-construction-draw-schedule-cash-flow#draw-calculator">{'Calcular el efectivo entre desembolsos' if es else 'Calculate working capital between draws'}</a></li>
+ <li><a href="{prefix}/blog/subdivision-loan-lot-release-prices#lot-release-example">{'Planificar las ventas de lotes' if es else 'Model subdivision sales and lot releases'}</a></li>
  <li><a href="{prefix}/blog/construction-loan-property-already-owned-mortgage-payoff#land-equity-calculator">{'Estimar el efectivo para construir en terreno propio' if es else 'Estimate cash to build on land you own'}</a></li>
  <li><a href="{prefix}/blog/construction-loan-term-sheet-comparison#term-sheet-calculator">{e(c['guide'])}</a></li></ul></section>
  <div class="planner-actions"><a class="btn-primary" data-sh-inquiry-cta="calculator-footer" href="#quick-inquiry">{e(c['cta'])}</a></div></div></main>'''

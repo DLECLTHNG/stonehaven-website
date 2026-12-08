@@ -1403,14 +1403,14 @@
     },
     "land-development-loans": {
       "en": {
-        "updated": "2026-10-25",
-        "title": "Land Development & Residential Lot Loans | Stonehaven",
-        "description": "Explore land acquisition, residential development and finished-lot financing. Stonehaven helps structure project funding, compare lenders and plan lot releases.",
-        "name": "Land development and residential lot financing",
-        "eyebrow": "LAND ACQUISITION · DEVELOPMENT · FINISHED LOTS",
-        "h1": "Land development loans<br><em>From site to finished lots</em>",
-        "intro": "From a site under contract to a subdivision ready for homebuilders, Stonehaven helps developers arrange capital for land acquisition, site improvements and finished lots. Bring us the project, the budget and the plan for getting repaid.",
-        "answer": "Land acquisition and development financing, often called A&D financing, supports the purchase and preparation of land for a business-purpose real estate project. Residential lot financing addresses the lots a developer sells or a builder holds before home construction. Stonehaven is a mortgage brokerage: we help package the project, compare suitable lending sources and work through the financing structure with you.",
+        "updated": "2026-12-08",
+        "title": "Subdivision & Horizontal Development Loans | Stonehaven",
+        "description": "Plan subdivision financing from land purchase through grading, roads and utilities. Model lot releases and check cash needs before the first home starts.",
+        "name": "What does a horizontal development loan cover?",
+        "eyebrow": "Land development financing",
+        "h1": "Subdivision and horizontal development loans",
+        "intro": "Buying a tract, installing utilities or delivering finished lots? We help developers structure financing around site work, builder contracts and the dates lots can actually close.",
+        "answer": "Horizontal development financing pays for eligible work that turns a tract into buildable lots, such as grading, drainage, roads and utilities. An acquisition and development loan can also include the land purchase. Confirm separately how you will finance the homes. Stonehaven acts as your mortgage broker.",
         "facts": [
           [
             "Project scope",
@@ -1440,8 +1440,8 @@
             "You are purchasing completed lots, holding inventory for your own builds or selling lots to other homebuilders. We help explain how lot ownership, construction starts and sale proceeds connect."
           ]
         ],
-        "comparison_title": "Land development loan terms: what to check on a term sheet",
-        "comparison_intro": "A rate is only one term. Compare these items against the same budget and lot-sale schedule. Stonehaven helps you review the proposal as your mortgage broker; the signed loan documents and underwriting determine the actual terms.",
+        "comparison_title": "Which terms affect cash between lot sales?",
+        "comparison_intro": "Compare each proposal against the same civil budget and delivery schedule. Check the release terms before committing to builder prices.",
         "columns": [
           "Term",
           "What it means for the project",
@@ -1533,7 +1533,9 @@
           "The $3.36 million request covers 70% of the modeled $4.8 million cost. The remaining $1.44 million must be addressed through acceptable equity or another approved source. This percentage is an illustration, not a Stonehaven program limit.",
           "A loan commitment is not the same as cash received at closing. The proposal should show the acquisition advance, development funds held for later draws and any costs the borrower must pay before reimbursement.",
           "The $7 million figure is projected gross sales, not an appraisal, profit or cash available today. A useful stress test asks what happens if fewer lots close on schedule, prices change or additional work is needed.",
-          "For a separate repayment illustration, a $175,000 lot sale with an agreed $110,000 principal release payment leaves $65,000 before other closing costs and obligations. That remainder is not automatically distributable profit. Use the actual release agreement when planning cash flow."
+          "For a separate repayment illustration, a $175,000 lot sale with an agreed $110,000 principal release payment leaves $65,000 before other closing costs and obligations. That remainder is not automatically distributable profit. Use the actual release agreement when planning cash flow.",
+          "Suppose the first ten lots close at $175,000 each. With $105,000 of debt repaid and $5,000 of selling costs per lot, those closings leave $650,000. A $900,000 utility invoice due next would leave a $250,000 gap before other available funds.",
+          "If only six of the ten lots close on time, the same invoice leaves a $510,000 gap. Ask the builder which approvals trigger each purchase and what happens if utility acceptance slips."
         ],
         "process_title": "How Stonehaven helps move the project forward",
         "process": [
@@ -1563,6 +1565,10 @@
         "exclusions_title": "Developing homes for sale or building your own home?",
         "exclusions": "This page is for business-purpose development and lot financing. If you are building a home to live in, use our residential lending page so we can review the appropriate consumer-mortgage route and state availability. For documents, start with the form below and we will arrange the appropriate next step.",
         "faqs": [
+          [
+            "What is a builder takedown schedule?",
+            "It sets out when a builder is expected to purchase groups of lots. Check the minimum number per closing, deposits, inspection rights and conditions that let the buyer postpone or cancel. Match each closing to the loan’s required release payment."
+          ],
           [
             "Can I request non-recourse land-development financing?",
             "Yes, tell us that non-recourse is a priority so we can evaluate suitable placement options. Availability and the exact obligations are lender- and project-specific. A non-recourse label does not by itself confirm that completion obligations, exceptions or other guarantees are absent. Review the actual terms with the lender and your legal adviser."
@@ -1637,17 +1643,36 @@
         ],
         "form_title": "Tell us about your land or development project",
         "form_prefix": "Land acquisition, development and residential lot financing inquiry",
-        "default_type": "Land acquisition and development"
+        "default_type": "Land acquisition and development",
+        "pathways": [
+          [
+            "/blog/subdivision-loan-lot-release-prices#lot-release-example",
+            "Model a lot release",
+            "Change the order of sales to see how much cash stays in the project after debt payments."
+          ],
+          [
+            "/blog/ground-up-construction-draw-schedule-cash-flow#draw-calculator",
+            "Check the gap between draws",
+            "Match contractor payments to reimbursements and test a delay."
+          ],
+          [
+            "/commercial/spec-home-construction-loans",
+            "Finance several spec homes",
+            "Compare staggered starts with building all the homes at once."
+          ]
+        ],
+        "path_title": "From site work to the first home",
+        "path_intro": "Start with the first block of lots you can deliver. A road or sewer connection serving the entire subdivision may need to be paid for before the first ten lots can sell."
       },
       "es": {
-        "updated": "2026-10-25",
-        "title": "Financiamiento de terrenos y lotes | Stonehaven",
-        "description": "Explore financiamiento para adquirir terrenos, desarrollar comunidades residenciales y comprar lotes terminados. Prepare su proyecto con Stonehaven.",
-        "name": "Financiamiento de terrenos y lotes residenciales",
-        "eyebrow": "ADQUISICIÓN · DESARROLLO · LOTES TERMINADOS",
-        "h1": "Financiamiento de terrenos<br><em>Del proyecto al lote terminado</em>",
-        "intro": "Desde un terreno bajo contrato hasta una subdivisión lista para constructores, Stonehaven ayuda a tramitar capital para adquisición, mejoras del sitio y lotes terminados. Comparta el proyecto, el presupuesto y el plan de pago.",
-        "answer": "El financiamiento de adquisición y desarrollo, conocido como A&D, apoya la compra y preparación de terrenos para un proyecto inmobiliario con fines comerciales. El financiamiento de lotes residenciales aborda los lotes que un desarrollador vende o un constructor mantiene antes de edificar viviendas. Stonehaven es una correduría hipotecaria: ayudamos a preparar el expediente, comparar fuentes de crédito y revisar la estructura del financiamiento.",
+        "updated": "2026-12-08",
+        "title": "Financiamiento de terrenos y urbanización | Stonehaven",
+        "description": "Planifique la compra del terreno, la nivelación, las vías y los servicios. Simule liberaciones de lotes y calcule el efectivo para iniciar las viviendas.",
+        "name": "¿Qué cubre un préstamo de urbanización?",
+        "eyebrow": "Financiamiento de terrenos",
+        "h1": "Préstamos para subdivisión y urbanización",
+        "intro": "¿Va a comprar terreno, instalar servicios o entregar lotes urbanizados? Le ayudamos a estructurar el financiamiento según las obras, los contratos y las fechas de venta.",
+        "answer": "Un préstamo de urbanización financia obras elegibles que preparan los lotes para construir, como nivelación, drenaje, calles y servicios. Un préstamo de adquisición y desarrollo también puede incluir la compra del terreno. Confirme por separado cómo financiará las viviendas. Stonehaven actúa como intermediario hipotecario.",
         "facts": [
           [
             "Alcance del proyecto",
@@ -1677,8 +1702,8 @@
             "Compra lotes terminados, mantiene inventario para construir o vende lotes a otros constructores. Ayudamos a explicar cómo se relacionan la propiedad de los lotes, el inicio de las obras y los ingresos por ventas."
           ]
         ],
-        "comparison_title": "Condiciones del préstamo de desarrollo: qué revisar en la propuesta",
-        "comparison_intro": "La tasa es solo una condición. Compare estos puntos usando el mismo presupuesto y calendario de ventas. Stonehaven le ayuda a revisar la propuesta como intermediario hipotecario; la evaluación y los documentos firmados determinan las condiciones reales.",
+        "comparison_title": "¿Qué condiciones afectan el efectivo entre ventas?",
+        "comparison_intro": "Compare las propuestas con el mismo presupuesto de obra civil y calendario de entregas. Revise las condiciones de liberación antes de pactar precios con los constructores.",
         "columns": [
           "Condición",
           "Qué significa para el proyecto",
@@ -1770,7 +1795,9 @@
           "La solicitud de $3.36 millones cubre el 70% del costo modelado de $4.8 millones. Los $1.44 millones restantes deben cubrirse con capital admisible u otra fuente aprobada. El porcentaje es ilustrativo, no un límite de programa de Stonehaven.",
           "Un compromiso de préstamo no equivale a recibir todo el dinero al cierre. La propuesta debe mostrar el anticipo de adquisición, los fondos de desarrollo reservados para desembolsos posteriores y los costos que el solicitante paga antes de un reembolso.",
           "Los $7 millones representan ventas brutas previstas, no un avalúo, utilidad ni efectivo disponible hoy. Conviene evaluar qué ocurre si se venden menos lotes según el calendario, cambian los precios o se necesita obra adicional.",
-          "Como ejemplo separado de pago, una venta de lote de $175,000 con un pago de capital acordado de $110,000 para liberar el gravamen deja $65,000 antes de otros costos y obligaciones. Ese saldo no es automáticamente utilidad distribuible. Use el acuerdo real de liberación al planear el flujo de efectivo."
+          "Como ejemplo separado de pago, una venta de lote de $175,000 con un pago de capital acordado de $110,000 para liberar el gravamen deja $65,000 antes de otros costos y obligaciones. Ese saldo no es automáticamente utilidad distribuible. Use el acuerdo real de liberación al planear el flujo de efectivo.",
+          "Si vende los primeros diez lotes a $175,000 cada uno, paga $105,000 de deuda y gasta $5,000 por venta, le quedan $650,000. Para pagar una factura de servicios de $900,000 faltarían $250,000 antes de considerar otras fuentes de efectivo.",
+          "Si solo vende seis lotes a tiempo, faltarían $510,000. Confirme con el constructor qué autorizaciones activan cada compra y qué ocurre si se retrasa la aceptación de las obras."
         ],
         "process_title": "Cómo ayuda Stonehaven a avanzar el proyecto",
         "process": [
@@ -1800,6 +1827,10 @@
         "exclusions_title": "¿Desarrolla viviendas para vender o construye su propia casa?",
         "exclusions": "Esta página trata del financiamiento de desarrollo y lotes con fines comerciales. Si construye una vivienda para habitarla, use nuestra página residencial para revisar la ruta hipotecaria de consumo y la disponibilidad por estado. Para documentos, comience con el formulario y coordinaremos el siguiente paso apropiado.",
         "faqs": [
+          [
+            "¿Qué es un calendario de compra de lotes?",
+            "Indica cuándo se espera que el constructor compre cada grupo de lotes. Revise las cantidades mínimas, los depósitos, los derechos de inspección y las condiciones para aplazar o cancelar. Compare cada cierre con el pago de liberación exigido."
+          ],
           [
             "¿Puedo solicitar financiamiento de desarrollo sin recurso?",
             "Sí. Indique que una estructura sin recurso es una prioridad para evaluar opciones de colocación adecuadas. La disponibilidad y las obligaciones dependen del prestamista y del proyecto. La etiqueta sin recurso no confirma por sí sola que no existan obligaciones de terminación, excepciones u otras garantías. Revise las condiciones reales con el prestamista y su asesor legal."
@@ -1874,7 +1905,366 @@
         ],
         "form_title": "Cuéntenos sobre su terreno o desarrollo",
         "form_prefix": "Land acquisition, development and residential lot financing inquiry",
-        "default_type": "Land acquisition and development"
+        "default_type": "Land acquisition and development",
+        "pathways": [
+          [
+            "/es/blog/subdivision-loan-lot-release-prices#lot-release-example",
+            "Simule una liberación de lote",
+            "Cambie el orden de venta para ver cuánto efectivo queda tras pagar la deuda."
+          ],
+          [
+            "/es/blog/ground-up-construction-draw-schedule-cash-flow#draw-calculator",
+            "Calcule el déficit entre desembolsos",
+            "Compare pagos a contratistas con reembolsos y simule un retraso."
+          ],
+          [
+            "/es/commercial/spec-home-construction-loans",
+            "Financie varias casas sin preventa",
+            "Compare los inicios escalonados con la construcción simultánea."
+          ]
+        ],
+        "path_title": "De la urbanización a la primera casa",
+        "path_intro": "Empiece por los primeros lotes que puede entregar. Es posible que deba pagar una vía o una conexión de alcantarillado para toda la subdivisión antes de vender los primeros diez lotes."
+      }
+    },
+    "spec-home-construction-loans": {
+      "en": {
+        "updated": "2026-12-08",
+        "default_type": "Multiple spec homes",
+        "sources": [
+          [
+            "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
+            "OCC: Commercial Real Estate Lending handbook"
+          ],
+          [
+            "https://www.occ.treas.gov/news-issuances/bulletins/2005/bulletin-2005-32.html",
+            "OCC: Residential Tract Development Lending FAQs"
+          ]
+        ],
+        "title": "Construction Loans for Multiple Spec Homes | Stonehaven",
+        "description": "Financing two or more spec homes? Compare individual loans and a builder line, check cash between draws and see how a delayed sale affects your next start.",
+        "name": "Can I finance several homes before they sell?",
+        "h1": "Construction loans for multiple spec homes",
+        "eyebrow": "Ground-up construction for builders",
+        "intro": "You have three lots ready. Should you break ground on all three or wait for the first sale? We help builders compare financing, draw timing and cash needs across the whole project.",
+        "answer": "A builder can request financing for several homes without signed buyers. Options may include separate construction loans or a line that authorizes individual starts. Stonehaven works as your mortgage broker to check the proposed limits against your active builds, unsold homes and sales schedule.",
+        "facts": [
+          [
+            "One schedule",
+            "List every lot, current stage, cost to finish and expected closing."
+          ],
+          [
+            "Two limits",
+            "Check the dollar ceiling and how many unsold homes can be open at once."
+          ],
+          [
+            "One stress test",
+            "Move the first sale back 60 days. Can you still pay crews on the other sites?"
+          ]
+        ],
+        "fit_title": "Which structure fits your starts?",
+        "fits": [
+          [
+            "Individual loans",
+            "Each home has its own budget and payoff. Compare separate closing costs, maturities and any guarantees that connect the loans."
+          ],
+          [
+            "A builder line",
+            "Ask how each lot is approved and when a payoff restores borrowing capacity. A revolving limit alone does not authorize a new start."
+          ],
+          [
+            "A phased build",
+            "Start the next house when a defined milestone frees up cash or a slot. Confirm whether a signed contract counts or the sale must close."
+          ]
+        ],
+        "comparison_title": "What could hold up the next start?",
+        "comparison_intro": "Read the proposed terms against the week you plan to pour the next foundation.",
+        "columns": [
+          "Check",
+          "What to gather",
+          "Question for the review"
+        ],
+        "rows": [
+          [
+            "Inventory",
+            "Active builds and completed homes still for sale",
+            "Does a finished home count toward the cap until closing?"
+          ],
+          [
+            "Available credit",
+            "Outstanding draws and amounts reserved for unfinished work",
+            "How much can be assigned to a new lot today?"
+          ],
+          [
+            "Liquidity",
+            "Subcontractor bills, deposit dates and reimbursement dates",
+            "Which invoices overlap if an inspection moves?"
+          ],
+          [
+            "Payoff",
+            "Expected sale proceeds less selling costs and loan payoff",
+            "When can the builder use the remaining cash?"
+          ]
+        ],
+        "scenario_title": "Three lots and two open build slots",
+        "scenario_intro": "Hypothetical example. Assume each home ties up its full allocation until sale, and this line permits only two unsold starts.",
+        "scenario_rows": [
+          [
+            "Cost per home including lot",
+            "$600,000"
+          ],
+          [
+            "Loan allocation per home",
+            "$450,000"
+          ],
+          [
+            "Line limit",
+            "$1,200,000"
+          ],
+          [
+            "Two allocations",
+            "$900,000"
+          ],
+          [
+            "Unused line capacity",
+            "$300,000"
+          ],
+          [
+            "Three allocations",
+            "$1,350,000"
+          ]
+        ],
+        "scenario_analysis": [
+          "Two starts leave $300,000 of costs outside the line, before any credit for land equity. The third allocation exceeds the line limit by $150,000. Increasing the dollar limit alone would still leave the two-home restriction in place.",
+          "If the first closing slips two months and that house costs $4,000 a month to carry, allow another $8,000. Ask whether to delay the third foundation until the payoff clears and the next start is approved."
+        ],
+        "process_title": "How we review your pipeline",
+        "process": [
+          [
+            "Map the lots",
+            "Separate owned land, contracted lots and pending purchases. Identify any payoff needed to release each lot."
+          ],
+          [
+            "Test overlapping draws",
+            "Compare the biggest week of unpaid costs with available cash. Include work on other projects that draws on the same funds."
+          ],
+          [
+            "Match the exit",
+            "Use comparable sales, actual sales pace and remaining inventory to test a slower closing schedule."
+          ]
+        ],
+        "docs_title": "What to have ready",
+        "docs": [
+          "Lot list with current stage, title status and debt",
+          "Budget and remaining costs for each house",
+          "Expected list prices, competing homes and time to sell",
+          "Recent builds and the proposed start and sale calendar"
+        ],
+        "exclusions_title": "Building on raw land?",
+        "exclusions": "Separate roads, utilities and lot delivery from the house budgets. Identify who funds that work before vertical construction begins.",
+        "faqs": [
+          [
+            "What is a spec home?",
+            "A spec home is built for resale without a committed buyer at the start. The builder carries the cost of the unsold home."
+          ],
+          [
+            "Does selling one home let me start another?",
+            "Check whether the facility revolves, what payoff is required and whether a separate lot approval is needed. A closing date alone does not establish availability."
+          ],
+          [
+            "Can I use equity in my lots?",
+            "Ask which land basis is recognized, how existing debt affects it and whether the equity can be applied across lots. You may still need cash between draws."
+          ]
+        ],
+        "source_note": "These references explain bank review of development and construction risk. The figures above are illustrative. Actual terms depend on underwriting and the loan documents.",
+        "form_title": "Tell us about your next spec homes",
+        "form_prefix": "Multiple spec home construction financing",
+        "links": [
+          [
+            "/blog/ground-up-construction-draw-schedule-cash-flow#draw-calculator",
+            "Check the gap between draws",
+            "Match contractor payments to reimbursements and test a delay."
+          ],
+          [
+            "/commercial/land-development-loans",
+            "Subdivision financing",
+            "Plan grading and utility costs before home starts."
+          ],
+          [
+            "/blog/financing-multiple-spec-homes-builder-exposure",
+            "Review builder exposure",
+            "Compare active loans with unfinished inventory."
+          ]
+        ]
+      },
+      "es": {
+        "updated": "2026-12-08",
+        "default_type": "Multiple spec homes",
+        "sources": [
+          [
+            "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
+            "OCC: manual de préstamos inmobiliarios comerciales"
+          ],
+          [
+            "https://www.occ.treas.gov/news-issuances/bulletins/2005/bulletin-2005-32.html",
+            "OCC: preguntas sobre desarrollo de conjuntos residenciales"
+          ]
+        ],
+        "title": "Préstamos para construir varias casas sin preventa | Stonehaven",
+        "description": "Compare préstamos por vivienda y una línea de construcción. Calcule cuánto efectivo necesita si se retrasa la venta de una casa sin preventa.",
+        "name": "¿Puedo financiar varias viviendas antes de venderlas?",
+        "h1": "Financiamiento para varias casas sin preventa",
+        "eyebrow": "Obra nueva para constructores",
+        "intro": "Tiene tres lotes listos. ¿Conviene iniciar las tres obras o esperar la primera venta? Le ayudamos a comparar el financiamiento, los desembolsos y el efectivo de todo el proyecto.",
+        "answer": "Puede solicitar financiamiento para varias viviendas sin compradores contratados. Puede haber préstamos por obra o una línea que autorice cada inicio. Como intermediario hipotecario, Stonehaven revisa los límites propuestos junto con las obras activas, el inventario y los plazos de venta.",
+        "facts": [
+          [
+            "Un calendario",
+            "Anote cada lote, etapa, costo pendiente y cierre previsto."
+          ],
+          [
+            "Dos límites",
+            "Confirme el monto máximo y cuántas viviendas sin vender admite la línea."
+          ],
+          [
+            "Una prueba",
+            "Aplace la primera venta 60 días. ¿Aún puede pagar a las otras cuadrillas?"
+          ]
+        ],
+        "fit_title": "¿Cómo financiar cada inicio?",
+        "fits": [
+          [
+            "Préstamos individuales",
+            "Cada casa tiene su presupuesto y saldo. Compare gastos de cierre, vencimientos y garantías que vinculen los préstamos."
+          ],
+          [
+            "Línea de construcción",
+            "Pregunte cómo se aprueba cada lote y cuándo un pago libera crédito. El límite por sí solo no autoriza una obra nueva."
+          ],
+          [
+            "Construcción por etapas",
+            "Inicie la siguiente casa al liberar fondos o un cupo. Confirme si basta un contrato firmado o si la venta debe cerrar."
+          ]
+        ],
+        "comparison_title": "¿Qué puede retrasar la siguiente obra?",
+        "comparison_intro": "Compare las condiciones con la semana en que prevé cimentar la próxima vivienda.",
+        "columns": [
+          "Revisión",
+          "Qué reunir",
+          "Qué preguntar"
+        ],
+        "rows": [
+          [
+            "Inventario",
+            "Obras activas y casas terminadas sin vender",
+            "¿La casa terminada cuenta para el límite hasta el cierre?"
+          ],
+          [
+            "Crédito disponible",
+            "Saldos y fondos reservados para terminar obras",
+            "¿Cuánto se puede asignar hoy a otro lote?"
+          ],
+          [
+            "Liquidez",
+            "Facturas, anticipos y fechas de reembolso",
+            "¿Qué pagos coinciden si se aplaza una inspección?"
+          ],
+          [
+            "Liquidación",
+            "Precio menos gastos de venta y deuda",
+            "¿Cuándo puede usar el efectivo restante?"
+          ]
+        ],
+        "scenario_title": "Tres lotes y dos cupos de construcción",
+        "scenario_intro": "Ejemplo hipotético. Cada vivienda ocupa su asignación completa hasta la venta y la línea permite solo dos obras sin vender.",
+        "scenario_rows": [
+          [
+            "Costo por casa con lote",
+            "$600,000"
+          ],
+          [
+            "Crédito asignado por casa",
+            "$450,000"
+          ],
+          [
+            "Límite de la línea",
+            "$1,200,000"
+          ],
+          [
+            "Dos asignaciones",
+            "$900,000"
+          ],
+          [
+            "Crédito sin asignar",
+            "$300,000"
+          ],
+          [
+            "Tres asignaciones",
+            "$1,350,000"
+          ]
+        ],
+        "scenario_analysis": [
+          "Con dos obras quedan $300,000 de costos fuera de la línea antes de considerar el capital del terreno. La tercera asignación excede el límite en $150,000. Aunque aumente el monto, aún se aplicaría el máximo de dos casas.",
+          "Si el primer cierre se retrasa dos meses y mantener la vivienda cuesta $4,000 al mes, reserve otros $8,000. Evalúe aplazar la tercera cimentación hasta liquidar la deuda y recibir autorización."
+        ],
+        "process_title": "Cómo revisamos su programa de obras",
+        "process": [
+          [
+            "Revisar los lotes",
+            "Separe terrenos propios, contratados y compras pendientes. Anote la deuda que debe cancelar para liberar cada lote."
+          ],
+          [
+            "Revisar desembolsos",
+            "Compare la semana con más gastos pendientes de reembolso con el efectivo disponible. Incluya otras obras que usan esos fondos."
+          ],
+          [
+            "Revisar la salida",
+            "Use ventas comparables, ritmo de ventas e inventario para evaluar cierres más lentos."
+          ]
+        ],
+        "docs_title": "Qué conviene preparar",
+        "docs": [
+          "Lotes, etapa, titularidad y deuda",
+          "Presupuesto y costo pendiente por casa",
+          "Precios previstos, competencia y plazo de venta",
+          "Obras recientes y calendario de inicios y ventas"
+        ],
+        "exclusions_title": "¿Terreno sin urbanizar?",
+        "exclusions": "Separe calles, servicios y entrega de lotes de los presupuestos de vivienda. Identifique quién pagará esas obras antes de construir las casas.",
+        "faqs": [
+          [
+            "¿Qué es una vivienda sin preventa?",
+            "Se construye para venderla sin tener un comprador comprometido al inicio. El constructor asume el costo de mantenerla hasta la venta."
+          ],
+          [
+            "¿Puedo iniciar otra casa al vender una?",
+            "Confirme si la línea es revolvente, qué pago se exige y si el lote requiere aprobación individual. La fecha de cierre no garantiza la disponibilidad."
+          ],
+          [
+            "¿Cuenta el capital de los lotes?",
+            "Pregunte qué valor se acepta, cómo afecta la deuda y si el capital se puede aplicar a varios lotes. Puede necesitar efectivo entre desembolsos."
+          ]
+        ],
+        "source_note": "Estas referencias explican cómo se evalúa el riesgo de desarrollo y construcción. Las cifras son ilustrativas. Las condiciones dependen de la evaluación y del contrato.",
+        "form_title": "Cuéntenos sobre sus próximas obras",
+        "form_prefix": "Construcción de varias casas sin preventa",
+        "links": [
+          [
+            "/es/blog/ground-up-construction-draw-schedule-cash-flow#draw-calculator",
+            "Calcule el déficit entre desembolsos",
+            "Compare pagos a contratistas con reembolsos y simule un retraso."
+          ],
+          [
+            "/es/commercial/land-development-loans",
+            "Financiamiento de urbanización",
+            "Planifique el costo de nivelación y servicios."
+          ],
+          [
+            "/es/blog/financing-multiple-spec-homes-builder-exposure",
+            "Revise el riesgo conjunto",
+            "Compare las deudas con las obras sin terminar."
+          ]
+        ]
       }
     }
   }

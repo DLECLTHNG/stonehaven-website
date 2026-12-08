@@ -52,7 +52,39 @@
       uncovered: Math.max(0, interest - offer.reserve)
     };
   }
-  var api = {subdivision: subdivision, proposal: proposal};
+  // Reimbursements enter cash only after that day's bills have cleared.
+  function workingCapital(cash, hold, delay, phases) {
+    const day = n => Number.isInteger(n) && n >= 0 && n <= 3650;
+    if (!dollars(cash) || !Number.isFinite(hold) || hold < 0 || hold > 100 || !day(delay) ||
+        !Array.isArray(phases) || !phases.length || phases.length > 12) return null;
+    const days = new Map();
+    function at(n) {
+      if (!days.has(n)) days.set(n, {out:0, incoming:0});
+      return days.get(n);
+    }
+    let held = 0;
+    for (const row of phases) {
+      if (!row || !day(row.paid) || !day(row.received) || !dollars(row.bill) ||
+          !dollars(row.gross) || row.gross > row.bill || (row.gross && row.received < row.paid)) return null;
+      const retention = Math.round(cents(row.gross) * (hold / 100));
+      held += retention;
+      at(row.paid).out += cents(row.bill);
+      if (row.gross) at(row.received + delay).incoming += cents(row.gross) - retention;
+    }
+    let balance = cents(cash), low = 0, peakDay = null;
+    const schedule = [];
+    for (const n of [...days.keys()].sort((a,b) => a - b)) {
+      const {out, incoming} = days.get(n);
+      balance -= out;
+      if (balance < low) { low = balance; peakDay = n; }
+      const before = balance;
+      balance += incoming;
+      schedule.push([n, out / 100, incoming / 100, before / 100, balance / 100]);
+    }
+    return {gap:Math.abs(low) / 100, peakDay, held:held / 100, end:balance / 100, schedule};
+  }
+
+  var api = {workingCapital: workingCapital, subdivision: subdivision, proposal: proposal};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SH_BUILDER = api;
 })(typeof window !== 'undefined' ? window : globalThis);

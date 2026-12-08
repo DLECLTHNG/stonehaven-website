@@ -87,3 +87,14 @@
   .bt-updated { display:block }
   .bt-updated::before { content:none }
 }
+
+.builder-tool .wc-phase { padding:12px 0 0; border:0; border-top:1px solid #c5d0d1; min-width:0; margin:16px 0 }
+.wc-phase legend { font-size:1rem; font-weight:600; padding-right:12px }
+.wc-phase .bt-grid { margin:0; gap:12px }
+.wc-phase[hidden] { display:none!important }
+.builder-tool #wc-days th { position:static; background:transparent }
+@media(max-width:570px){
+  .wc-phase .bt-grid { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:10px }
+  .wc-phase label { font-size:.82rem; overflow-wrap:anywhere }
+  .wc-phase input { padding-inline:5px }
+}

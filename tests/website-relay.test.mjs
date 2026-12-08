@@ -131,6 +131,9 @@ test('saved construction sources reach the Commercial CRM relay only on eligible
     ['quick-construction-loan-calculator','interest-reserve','interest-reserve'],
     ['quick-construction-loan-calculator','draw-interest','draw-interest'],
     ['quick-es-construction-loan-calculator','draw-interest','draw-interest'],
+    ['quick-construction-draw-gap','draw-gap','draw-gap'],
+    ['commercial-spec-home-construction-loans','multi-spec','multi-spec'],
+    ['quick-es-commercial-land-development-loans','land-development','land-development'],
     ['quick-construction-owned-land','owned-land','owned-land'],
     ['quick-es-construction-lot-release','lot-release','lot-release'],
     ['quick-construction-term-sheet','term-sheet','term-sheet'],
@@ -145,9 +148,9 @@ test('saved construction sources reach the Commercial CRM relay only on eligible
     })});
     assert.equal((await handler({body:JSON.stringify(body)})).statusCode, 200);
     assert.equal(saved.extra.construction_guide, expected);
-    const edited = ['quick-construction-owned-land','quick-es-construction-lot-release','quick-construction-term-sheet'].includes(page);
+    const edited = ['quick-construction-draw-gap','quick-construction-owned-land','quick-es-construction-lot-release','quick-construction-term-sheet'].includes(page);
     assert.equal(saved.extra.construction_tool_used, edited ? 'yes' : undefined);
     if (expected) assert.equal(saved.extra.source_form_id, page);
-    if (page.startsWith('quick-')) assert.equal(saved.page, 'website-commercial');
+    if (page.startsWith('quick-') || page === 'commercial-spec-home-construction-loans') assert.equal(saved.page, 'website-commercial');
   }
 });

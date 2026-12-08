@@ -127,8 +127,44 @@
     return true;
   }
 
-  const calculate = {'lot-release':updateLots, 'owned-land':updateLand, 'term-sheet':updateTerms}[guide];
+  function updateDraws() {
+    const phases = [];
+    for (let i = 1; i <= read('wc-count'); i++) {
+      const row = {};
+      for (const k of ['bill','paid','gross','received']) row[k] = read('wc-' + i + '-' + k);
+      phases.push(row);
+    }
+    const run = delay => window.SH_BUILDER.workingCapital(read('wc-cash'), read('wc-hold'), delay, phases);
+    const base = run(0), stress = run(read('wc-delay'));
+    if (!base || !stress) return false;
+    write('wc-base', format(base.gap));
+    for (const k of ['gap','held','end']) write('wc-' + k, format(stress[k]));
+    write('wc-comment', stress.gap
+      ? t('With the delay, the largest shortfall is on day ', 'Con la demora, el mayor déficit ocurre el día ') +
+        stress.peakDay + t(', before receipts that day.', ', antes de los cobros de ese día.')
+      : t('Starting cash covers all modeled payments, even with the delay.', 'El efectivo inicial cubre los pagos incluso con la demora.'));
+    const fragment = document.createDocumentFragment();
+    for (const values of stress.schedule) {
+      const tr = document.createElement('tr');
+      values.forEach((value, index) => {
+        const cell = document.createElement(index ? 'td' : 'th');
+        if (!index) cell.scope = 'row';
+        cell.textContent = index ? format(value) : value;
+        tr.append(cell);
+      });
+      fragment.append(tr);
+    }
+    el('wc-days').replaceChildren(fragment);
+    return true;
+  }
+
+  const calculate = {'draw-gap':updateDraws, 'lot-release':updateLots, 'owned-land':updateLand, 'term-sheet':updateTerms}[guide];
   function update(event) {
+    if (guide === 'draw-gap' && el('wc-count').validity.valid) {
+      panel.querySelectorAll('.wc-phase').forEach((row, i) => {
+        row.disabled = row.hidden = i >= read('wc-count');
+      });
+    }
     const inputsValid = Array.from(panel.querySelectorAll('input')).every(input => input.validity.valid);
     if (select) {
       select.disabled = !inputsValid;

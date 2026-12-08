@@ -53,7 +53,8 @@ Key facts:
 - [South Carolina home loans](https://stonehavencre.com/residential/south-carolina): statewide
 
 ## Commercial programs
-- [Land development and residential lot financing](https://stonehavencre.com/commercial/land-development-loans): Business-purpose land acquisition, subdivision development and finished-lot financing. Includes a hypothetical budget, lender comparison questions, lot-release considerations and a Commercial project inquiry form. Requests are reviewed individually; no universal leverage or guarantee terms are promised.
+- [Loans for multiple spec homes](https://stonehavencre.com/commercial/spec-home-construction-loans) compares individual loans, builder lines and staggered starts with a three-lot example.
+- [Subdivision and horizontal development loans](https://stonehavencre.com/commercial/land-development-loans) covers land acquisition, infrastructure budgets, phased lot deliveries and release payments.
 - [Construction financing](https://stonehavencre.com/commercial/construction-loans): Business-purpose ground-up and teardown financing; projects are reviewed individually, with cost, loan amount and completed value defined separately.
 - [Fix-and-flip financing](https://stonehavencre.com/commercial/fix-and-flip): Acquisition and renovation capital, rehab holdbacks, cash timing and resale or refinance planning.
 - [Commercial bridge loans](https://stonehavencre.com/commercial/bridge-loans): Transitional income-producing property, lease-up, existing debt and permanent-financing exit review.
@@ -155,7 +156,7 @@ The HUD section explains commercial FHA mortgage insurance programs, not consume
 
 - [Ground-up construction loans for builders](https://stonehavencre.com/commercial/construction-loans): Stonehaven acts as a mortgage broker for spec builds, teardown and rebuild projects, multiple starts and rental construction. Eligibility and financing terms require project review.
 - [Spec home construction loans: can you build without a buyer?](https://stonehavencre.com/blog/spec-home-construction-loans-without-presales): educational guide with explicit hypothetical assumptions and a construction-specific inquiry path.
-- [Construction loan draws: how much cash do builders need between payments?](https://stonehavencre.com/blog/ground-up-construction-draw-schedule-cash-flow): educational guide with explicit hypothetical assumptions and a construction-specific inquiry path.
+- [Construction draw calculator](https://stonehavencre.com/blog/ground-up-construction-draw-schedule-cash-flow) estimates working capital needs with and without reimbursement delays.
 - [Financing multiple spec homes: plan exposure, starts and sales](https://stonehavencre.com/blog/financing-multiple-spec-homes-builder-exposure): educational guide with explicit hypothetical assumptions and a construction-specific inquiry path.
 - [Build-to-rent financing: plan the DSCR exit before construction](https://stonehavencre.com/blog/build-to-rent-construction-loan-dscr-exit): educational guide with explicit hypothetical assumptions and a construction-specific inquiry path.
 
