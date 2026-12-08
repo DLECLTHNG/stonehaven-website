@@ -1406,7 +1406,7 @@
         "updated": "2026-12-08",
         "title": "Subdivision & Horizontal Development Loans | Stonehaven",
         "description": "Plan subdivision financing from land purchase through grading, roads and utilities. Model lot releases and check cash needs before the first home starts.",
-        "name": "What does a horizontal development loan cover?",
+        "name": "Subdivision and land development loans",
         "eyebrow": "Land development financing",
         "h1": "Subdivision and horizontal development loans",
         "intro": "Buying a tract, installing utilities or delivering finished lots? We help developers structure financing around site work, builder contracts and the dates lots can actually close.",
@@ -1662,13 +1662,14 @@
           ]
         ],
         "path_title": "From site work to the first home",
-        "path_intro": "Start with the first block of lots you can deliver. A road or sewer connection serving the entire subdivision may need to be paid for before the first ten lots can sell."
+        "path_intro": "Start with the first block of lots you can deliver. A road or sewer connection serving the entire subdivision may need to be paid for before the first ten lots can sell.",
+        "answer_heading": "What does a horizontal development loan cover?"
       },
       "es": {
         "updated": "2026-12-08",
         "title": "Financiamiento de terrenos y urbanización | Stonehaven",
         "description": "Planifique la compra del terreno, la nivelación, las vías y los servicios. Simule liberaciones de lotes y calcule el efectivo para iniciar las viviendas.",
-        "name": "¿Qué cubre un préstamo de urbanización?",
+        "name": "Préstamos de urbanización",
         "eyebrow": "Financiamiento de terrenos",
         "h1": "Préstamos para subdivisión y urbanización",
         "intro": "¿Va a comprar terreno, instalar servicios o entregar lotes urbanizados? Le ayudamos a estructurar el financiamiento según las obras, los contratos y las fechas de venta.",
@@ -1924,7 +1925,8 @@
           ]
         ],
         "path_title": "De la urbanización a la primera casa",
-        "path_intro": "Empiece por los primeros lotes que puede entregar. Es posible que deba pagar una vía o una conexión de alcantarillado para toda la subdivisión antes de vender los primeros diez lotes."
+        "path_intro": "Empiece por los primeros lotes que puede entregar. Es posible que deba pagar una vía o una conexión de alcantarillado para toda la subdivisión antes de vender los primeros diez lotes.",
+        "answer_heading": "¿Qué cubre un préstamo de urbanización?"
       }
     },
     "spec-home-construction-loans": {
@@ -1943,7 +1945,7 @@
         ],
         "title": "Construction Loans for Multiple Spec Homes | Stonehaven",
         "description": "Financing two or more spec homes? Compare individual loans and a builder line, check cash between draws and see how a delayed sale affects your next start.",
-        "name": "Can I finance several homes before they sell?",
+        "name": "Multiple spec home financing",
         "h1": "Construction loans for multiple spec homes",
         "eyebrow": "Ground-up construction for builders",
         "intro": "You have three lots ready. Should you break ground on all three or wait for the first sale? We help builders compare financing, draw timing and cash needs across the whole project.",
@@ -2095,7 +2097,8 @@
             "Review builder exposure",
             "Compare active loans with unfinished inventory."
           ]
-        ]
+        ],
+        "answer_heading": "Can I finance several homes before they sell?"
       },
       "es": {
         "updated": "2026-12-08",
@@ -2112,7 +2115,7 @@
         ],
         "title": "Préstamos para construir varias casas sin preventa | Stonehaven",
         "description": "Compare préstamos por vivienda y una línea de construcción. Calcule cuánto efectivo necesita si se retrasa la venta de una casa sin preventa.",
-        "name": "¿Puedo financiar varias viviendas antes de venderlas?",
+        "name": "Construcción de varias casas sin preventa",
         "h1": "Financiamiento para varias casas sin preventa",
         "eyebrow": "Obra nueva para constructores",
         "intro": "Tiene tres lotes listos. ¿Conviene iniciar las tres obras o esperar la primera venta? Le ayudamos a comparar el financiamiento, los desembolsos y el efectivo de todo el proyecto.",
@@ -2264,7 +2267,8 @@
             "Revise el riesgo conjunto",
             "Compare las deudas con las obras sin terminar."
           ]
-        ]
+        ],
+        "answer_heading": "¿Puedo financiar varias viviendas antes de venderlas?"
       }
     }
   }

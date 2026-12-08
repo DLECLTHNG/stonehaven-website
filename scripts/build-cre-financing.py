@@ -160,7 +160,7 @@ def build(slug, lang, c):
     hero = f'''<section class="page-hero cre-hero"><div class="wrap"><span class="eyebrow">{e(c['eyebrow'])}</span><h1>{c['h1']}</h1><p>{e(c['intro'])}</p><div class="cre-hero-actions"><a class="btn-primary" href="#inquire">{'Solicitar revisión por texto' if es else 'Get a project review by text'}</a><a class="btn-quiet" href="#example">{'Ver un ejemplo' if es else 'See the numbers'}</a></div></div></section>'''
     trail = '<nav class="cre-breadcrumb wrap" aria-label="' + ('Ruta de navegación' if es else 'Breadcrumb') + '"><ol>' + ''.join(
         '<li>' + ('<span aria-current="page">' + e(label) + '</span>' if link == route else '<a href="' + link + '">' + e(label) + '</a>') + '</li>' for link, label in crumbs) + '</ol></nav>'
-    answer = f'<section class="cre-section cre-answer"><div class="wrap"><span class="eyebrow">{"Respuesta directa" if es else "The short answer"}</span><h2>{e(c["name"])}</h2><p class="cre-lede">{e(c["answer"])}</p><dl class="cre-facts">' + ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in c['facts']) + '</dl></div></section>'
+    answer = f'<section class="cre-section cre-answer"><div class="wrap"><span class="eyebrow">{"Respuesta directa" if es else "The short answer"}</span><h2>{e(c.get("answer_heading", c["name"]))}</h2><p class="cre-lede">{e(c["answer"])}</p><dl class="cre-facts">' + ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in c['facts']) + '</dl></div></section>'
     pathways = ''
     if c.get('pathways'):
         paths = ''.join(f'<a class="cre-card cre-link-card" href="{e(link)}"><h3>{e(label)}</h3><p>{e(text)}</p><span>{"Explorar" if es else "Explore"} →</span></a>' for link, label, text in c['pathways'])
