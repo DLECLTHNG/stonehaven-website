@@ -12,7 +12,7 @@
   padding: 0;
   color: var(--sh-header-ink);
   background: #fff;
-  border-bottom: 3px solid var(--sh-header-gold);
+  border-bottom: 1px solid #142d4019;
   font-family: "DM Sans", system-ui, sans-serif;
   line-height: 1.4;
 }
@@ -22,7 +22,7 @@
 .sh-header-row {
   width: var(--sh-header-width);
   max-width: none;
-  min-height: calc(var(--sh-header-height) - 3px);
+  min-height: calc(var(--sh-header-height) - 1px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -36,15 +36,27 @@
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
-  gap: 13px;
+  gap: 10px;
 }
-.sh-site-header .sh-sign-mark { display: block; width: 46px; height: 56px; object-fit: contain; }
-.sh-site-header .sh-sign-word { display: block; width: 201px; height: auto; }
-.sh-header-stack { display: grid; justify-items: end; align-content: center; row-gap: 7px; }
+.sh-site-header .sh-sign-mark { display: block; width: 40px; height: 49px; object-fit: contain; }
+.sh-site-header .sh-sign-word { display: block; width: 178px; height: auto; }
+.sh-header-stack { display: flex; align-items: center; flex: 1; justify-content: space-between; }
+.sh-header-stack .sh-utility {gap: clamp(14px,1.65vw,25px); font-size: 14px; }
+.sh-header-stack .sh-utility a[href^="tel:"] {
+  display: inline-flex; gap: 10px; align-items: center; min-height: 44px; padding: 10px 17px;
+  color: white; font-weight: 580; background: #102e43; text-decoration: none; white-space: nowrap;
+  border: none; border-radius: 3px; transition: background .2s;
+}
+.sh-header-stack .sh-utility a[href^="tel:"]:hover {background: #244b60;}
+.sh-header-stack .sh-utility a[hreflang] {color: #344f61;}
+.sh-header-stack .sh-primary {margin-inline: auto; padding-inline-end: 16px;}
+.sh-site-header .sh-primary > a, .sh-header-stack .sh-financing-trigger {min-height: 44px;}
+.sh-header-row .sh-mobile-trigger {padding-right: 0;}
+
 .sh-primary, .sh-utility { display: flex; align-items: center; }
 .sh-utility { gap: 16px; font-size: 12px; font-weight: 500; color: #455f70; }
 .sh-utility a + a { border-inline-start: 1px solid var(--sh-header-rule); padding-inline-start: 16px; }
-.sh-primary { gap: 28px; font-size: 14px; font-weight: 650; }
+.sh-primary { gap: clamp(19px,2.5vw,39px); font-size: 15px; font-weight: 550; }
 .sh-site-header button { font: inherit; border: 0; border-radius: 0; padding: 0; min-width: 0; background: transparent; color: inherit; cursor: pointer; }
 .sh-primary > a, .sh-financing-trigger { display: inline-flex; align-items: center; min-height: 28px; }
 .sh-site-header [aria-current="page"] { text-decoration: underline; text-decoration-color: var(--sh-header-gold); text-underline-offset: .35em; }
@@ -63,9 +75,9 @@
   overscroll-behavior: contain;
   box-shadow: 0 9px 24px #112d4224;
 }
-.sh-dropdown { min-width: 245px; max-height: min(34rem, calc(100dvh - var(--sh-header-height) - 12px)); }
+.sh-dropdown { min-width: 264px; max-height: min(34rem, calc(100dvh - var(--sh-header-height) - 12px)); }
 @supports (top: anchor(bottom)) {
-  .sh-dropdown { position-anchor: --sh-financing; inset: auto; top: calc(var(--sh-header-height) - 3px); left: calc(anchor(left) - 22px); }
+  .sh-dropdown { position-anchor: --sh-financing; inset: auto; top: calc(var(--sh-header-height) - 12px); left: calc(anchor(left) - 22px); }
 }
 .sh-dropdown a, .sh-mobile-panel a { display: flex; align-items: center; min-height: 44px; padding: 11px 14px; }
 .sh-site-header [popover] a:is(:hover,:focus-visible) { background: #eff4f4; text-decoration: none; }
@@ -74,6 +86,14 @@
 .sh-header-focused .sh-utility { font-size: 14px; }
 .sh-header-focused .header-label { flex: 0 0 auto; font-size: 12px; color: var(--sh-header-ink); text-align: end; }
 .sh-header-focused .header-label span { display: block; margin-top: 2px; font-weight: 500; }
+@media (min-width: 801px) and (max-width: 1120px) {
+  .sh-header-stack {display: grid; justify-items: end; flex: initial; row-gap: 3px;}
+  .sh-header-stack .sh-primary {padding: 0;}
+  .sh-header-stack .sh-utility {font-size: 13px;}
+  .sh-header-stack .sh-utility a[href^="tel:"] {background: none; color: inherit; min-height: 0; padding: 0 0 0 16px; border-left: 1px solid var(--sh-header-rule);}
+  .sh-header-stack .sh-utility a[href^="tel:"]::before {display: none;}
+  .sh-site-header .sh-primary > a, .sh-header-stack .sh-financing-trigger {min-height: 34px;}
+}
 @media (max-width: 1000px) {
   .sh-site-header .sh-sign-word { width: 165px; }
   .sh-site-header .sh-sign-mark { width: 40px; height: 49px; }

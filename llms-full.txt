@@ -1,6 +1,6 @@
 # Stonehaven Lending: public pillar content
 
-Latest source content update: 2026-12-08.
+Latest source content update: 2026-12-13.
 
 Selected public English pillar excerpts for the three promoted business lines. Navigation, input controls, footers and references to other programs are omitted. Excerpts retain their source links. Canonical web pages remain authoritative. This file does not establish indexing, rankings or program eligibility.
 
@@ -25,19 +25,19 @@ Discuss your project  (https://stonehavencre.com/#inquire) Explore financing  (h
 
 #### Ground-up construction (https://stonehavencre.com/commercial/construction-loans)
 
-Land you own, a site under contract or a phased development. Plan your build budget and the cash you need between draws.
+See how land you already own (https://stonehavencre.com/blog/construction-loan-property-already-owned-mortgage-payoff)  affects cash at closing. Plan for contractor payments between draws.
 
 Explore construction loans  (https://stonehavencre.com/commercial/construction-loans)
 
 #### Commercial & investment (https://stonehavencre.com/commercial)
 
-Acquisition, bridge and permanent financing for apartments, rental properties and commercial real estate.
+Buying or renovating a property? Compare bridge and permanent financing (https://stonehavencre.com/resources/bridge-vs-permanent-financing)  for your next investment.
 
 Explore commercial financing  (https://stonehavencre.com/commercial)
 
 #### High-value homes (https://stonehavencre.com/residential)
 
-Purchase and refinance options for homes valued at $1 million or more across six Southeastern states.
+Buying a home valued at $1 million or more? Review jumbo down payments and reserves (https://stonehavencre.com/blog/jumbo-mortgage-down-payment-reserves)  before making an offer.
 
 Explore residential mortgages  (https://stonehavencre.com/residential)
 
@@ -45,7 +45,7 @@ Insights
 
 ### Before you break ground.
 
-All financing guides  (https://stonehavencre.com/blog)
+All financing guides  (https://stonehavencre.com/blog) Guías en español (https://stonehavencre.com/es/blog)
 
 Builder guide
 
@@ -89,31 +89,31 @@ The timing and terms belonged to that transaction and its prepared file. They ar
 
 Read the DSCR case study (https://stonehavencre.com/blog/florida-dscr-cash-out-refinance-75-ltv-hard-money-payoff)  · Discuss your project (https://stonehavencre.com/#inquire)
 
-In One Sentence
+About Stonehaven
 
 Stonehaven Lending is a bilingual mortgage brokerage in Alpharetta, Georgia (NMLS #1752355) that arranges commercial real estate, investment property and SBA financing nationwide, with availability varying by state, and mortgages for homes valued at $1 million and above in Georgia, Alabama, Tennessee, Florida, North Carolina and South Carolina.
 
 Why Stonehaven
 
-### Who you’ll deal with
+### Who you’ll work with
 
 i
 
 #### Founder-run
 
-Your file is handled by the people who own the firm (https://stonehavencre.com/management) , not a call center.
+Meet the people who run Stonehaven (https://stonehavencre.com/management)  and review your financing request.
 
 ii
 
 #### One team, start to finish
 
-The person you speak to first is the person who closes you.
+Your point of contact stays with you from the first conversation through closing.
 
 iii
 
 #### Straight answers
 
-What fits, what it takes, and what to gather - within one business day. (470) 970-4979 (tel:+14709704979) .
+Tell us what you plan to finance. We’ll respond within one business day with next steps. (470) 970-4979 (tel:+14709704979) .
 
 ### High-value home financing
 
@@ -153,7 +153,7 @@ Commercial Financing
 ## Commercial real estate
 financing, nationwide
 
-Acquisition, refinance, construction and bridge - sized to the asset. Call (470) 970-4979 (tel:+14709704979) .
+Compare financing for a purchase, a new build or a refinance with a mortgage broker who reviews your property and business plan. Call (470) 970-4979 (tel:+14709704979) .
 
 Get a project review by text (https://stonehavencre.com/commercial#inquire) Book a 15-minute call (https://stonehavencre.com/book?product=Commercial)
 
@@ -226,7 +226,7 @@ i
 
 #### Multifamily
 
-5+ units, sized on the rent roll - agency, bank and bridge.
+For five or more apartments, start with actual rents, occupancy and operating expenses.
 
  (https://stonehavencre.com/commercial/multifamily)
 
@@ -234,7 +234,7 @@ ii
 
 #### Mixed Use
 
-Retail or office below, residential above - lenders who take both.
+Separate apartment rents from retail or office income and check commercial lease expirations.
 
  (https://stonehavencre.com/commercial/mixed-use)
 
@@ -242,7 +242,7 @@ iii
 
 #### Investor (1–4)
 
-1-4 unit rentals qualified on cash flow - the DSCR desk.
+For one to four units, compare eligible rent with the monthly property payment.
 
  (https://stonehavencre.com/dscr)
 
@@ -256,23 +256,23 @@ Office, industrial, retail, self-storage, hospitality, special-purpose.
 
 Refinance
 
-### Maturity due? Declined?
+### When does your commercial loan mature?
 
-We quantify the gap and compare the paths - refinance, extension, recapitalization or sale. If it cannot be restructured, we say so.
+Start with the expected payoff on your maturity date. Use the refinance gap calculator (https://stonehavencre.com/resources/bridge-vs-permanent-financing#payoff-check)  to check whether the new loan covers the payoff, fees and reserves. If it falls short, we can help you compare options before the deadline.
 
 Review my maturing loan (https://stonehavencre.com/contact#inquire)
 
 The Program
 
-We arrange financing on the merits of the asset and the strength of the borrower - nationwide, on terms built to hold.
+Stonehaven is a mortgage brokerage. We compare financing against your property, budget and planned holding period.
 
 Overview
 
 ### Capital that fits the asset
 
-We underwrite the asset first - cash flow, market, plan - then match terms to your hold.
+We review the income the property earns today, the work it needs and how you plan to repay the debt.
 
-Owner-occupied? SBA 7(a) or 504 (https://stonehavencre.com/sba)  may lower your down payment. Rentals? DSCR (https://stonehavencre.com/dscr)  qualifies on cash flow.
+If your business occupies the property, compare SBA 7(a) and 504 options (https://stonehavencre.com/sba) . For a rental home, see how rental income affects DSCR financing (https://stonehavencre.com/dscr) .
 
 At a Glance
 
@@ -458,16 +458,16 @@ Work through land, draws, multiple starts and the rental exit before committing 
 
 ---
 
-# Ground-up construction financing. Built around your next project.
+# Ground-up construction loans for builders and developers.
 
 Source: https://stonehavencre.com/commercial/construction-loans
 
 Ground-up construction · Teardown and rebuild
 
-## Ground-up construction financing.
- Built around your next project.
+## Ground-up construction loans
+ for builders and developers.
 
-Build to sell, build to hold or develop in phases. Stonehaven helps structure financing around your land, construction budget, draw schedule and exit.
+Already own the land or buying a lot? We help you work out what you need at closing and before the first draw, from a single spec home to a phased development.
 
 Discuss my ground-up build (https://stonehavencre.com/commercial/construction-loans#quick-inquiry) See the numbers (https://stonehavencre.com/commercial/construction-loans#example)
 
@@ -598,19 +598,21 @@ Run a slower completion and sale scenario. Identify which reserve covers interes
 
 Discuss my construction plan (https://stonehavencre.com/commercial/construction-loans#quick-inquiry) Send my project numbers (https://stonehavencre.com/commercial/construction-loans#inquire)
 
-### Compare the funding schedule, not just the commitment
+### How do you compare two construction loan offers?
 
-#### At closing
+#### Cash at closing
 
-Identify what funds acquisition or payoff, which costs have already been paid, and whether your equity goes in before loan proceeds.
+Subtract the land payoff and closing costs from the opening advance. How much is left to get the contractor on site? Check when you have to contribute your own equity.
 
-#### During construction
+#### Cash between draws
 
-Confirm inspection requirements, draw documentation, reimbursement timing, retainage and treatment of change orders. Keep a working-cash plan between draws. Ask which milestones release funds and whether deposits require your cash before reimbursement.
+Suppose you pay a $100,000 invoice before inspection. If the entire invoice qualifies and the loan holds back 10%, you get $90,000 back. You need to cover the full $100,000 first and carry $10,000 until the holdback is released.
 
-#### At completion
+#### Time to sell or refinance
 
-Build time for listing, sale or lease-up into the exit. Check maturity, extension conditions and the payoff calculation before relying on a refinance. Match the proposed maturity to construction plus marketing time; get extension conditions, notice deadlines and any costs in writing.
+Compare maturity with your expected sale or refinance date. If closing slips by two months, what would an extension cost and how early would you have to request it?
+
+Use the same budget to compare two construction term sheets (https://stonehavencre.com/blog/construction-loan-term-sheet-comparison#term-sheet-calculator) , then calculate cash needed between draws (https://stonehavencre.com/blog/ground-up-construction-draw-schedule-cash-flow#draw-calculator) .
 
 #### Will the remaining construction funds cover the cost to complete?
 
@@ -721,25 +723,25 @@ Explore →  (https://stonehavencre.com/blog/construction-loan-property-already-
 
 #### Spec home construction loans: can you build without a buyer?
 
-Practical questions and worked examples for your next project.
+Check comparable sales and budget for the months between completion and a buyer closing.
 
 Explore →  (https://stonehavencre.com/blog/spec-home-construction-loans-without-presales)
 
 #### Construction loan draws: how much cash do builders need between payments?
 
-Practical questions and worked examples for your next project.
+Estimate the cash gap when a contractor invoice comes due before the next draw.
 
 Explore →  (https://stonehavencre.com/blog/ground-up-construction-draw-schedule-cash-flow)
 
 #### Financing multiple spec homes: plan exposure, starts and sales
 
-Practical questions and worked examples for your next project.
+Compare overlapping builds with staggered starts and see when cash needs peak.
 
 Explore →  (https://stonehavencre.com/blog/financing-multiple-spec-homes-builder-exposure)
 
 #### Build-to-rent financing: plan the DSCR exit before construction
 
-Practical questions and worked examples for your next project.
+Use projected rent to check if the refinance could repay your construction balance.
 
 Explore →  (https://stonehavencre.com/blog/build-to-rent-construction-loan-dscr-exit)
 
@@ -768,7 +770,7 @@ The OCC CRE handbook provides background on budgets, equity, construction contro
 - OCC: Commercial Real Estate Lending handbook (https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf)
 - OCC, Commercial Real Estate Lending handbook (https://occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf)
 
-Updated November 18, 2026. Editorial standards (https://stonehavencre.com/editorial-policy)  · Meet the team (https://stonehavencre.com/management)
+Updated December 13, 2026. Editorial standards (https://stonehavencre.com/editorial-policy)  · Meet the team (https://stonehavencre.com/management)
 
 ### Prepare the next decision
 
@@ -1423,15 +1425,15 @@ Stonehaven acts as your mortgage broker. This is an initial inquiry; financing i
 
 ---
 
-# HUD financing for residential care facilities.
+# HUD 232 healthcare facility loans
 
 Source: https://stonehavencre.com/commercial/hud-232-healthcare-financing
 
 HUD · Commercial real estate
 
-## HUD financing for residential care facilities.
+## HUD 232 healthcare facility loans
 
-Stonehaven brokers HUD 232 financing for eligible residential care facilities. We help organize the request around the property, operating business and long-term plan.
+Stonehaven brokers HUD 232 financing for eligible assisted living facilities, nursing homes and other residential care properties. We review the real estate, the operator and the proposed use of funds together.
 
 Discuss your financing (https://stonehavencre.com/commercial/hud-232-healthcare-financing#quick-inquiry)
 
@@ -1439,7 +1441,9 @@ Discuss your financing (https://stonehavencre.com/commercial/hud-232-healthcare-
 
 Section 232 mortgage insurance supports eligible residential healthcare facilities, including nursing homes, assisted living and board-and-care facilities. It can support eligible purchase, refinancing, new construction and substantial rehabilitation transactions. HUD’s Office of Residential Care Facilities administers the program using the LEAN process.
 
-Healthcare financing requires a review of both the real estate and the operating business. An apartment rent roll is not a substitute for the facility’s licensing, staffing, financial and regulatory picture.
+#### How should you present a facility expansion?
+
+Suppose a nursing home has 80 licensed beds and plans to add 20. Show occupancy and expenses for the existing 80 beds first. For the proposed 20, list approvals still needed, staffing costs and the expected opening date. Use facility totals and leave out resident information.
 
 ### Identify the facility before selecting the program
 
@@ -1498,7 +1502,7 @@ Program research checked October 20, 2026. Issued HUD updates control over older
 - HUD Mortgagee Letter 2025-03: underwriting ratios (https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf)
 - HUD healthcare underwriting queues (https://www.hud.gov/stat/fha/underwriting-queues)
 
-Updated October 20, 2026. Editorial standards (https://stonehavencre.com/editorial-policy)  · Meet the team (https://stonehavencre.com/management)
+Updated December 13, 2026. Editorial standards (https://stonehavencre.com/editorial-policy)  · Meet the team (https://stonehavencre.com/management)
 
 ### Explore HUD financing
 
@@ -2096,6 +2100,8 @@ Updated September 20, 2026. Editorial standards (https://stonehavencre.com/edito
 ### Prepare the next decision
 
 Test the commercial refinance cash-in gap (https://stonehavencre.com/blog/commercial-refinance-cash-in-gap)  before maturity by comparing replacement proceeds with the payoff, transaction costs and required reserves.
+
+Before relying on a refinance, use the bridge payoff calculator (https://stonehavencre.com/resources/bridge-vs-permanent-financing#payoff-check)  to see how much cash you would need if the permanent loan comes in lower than expected.
 
 If the investment needs improvements, our first rehab loan guide (https://stonehavencre.com/resources/first-rehab-loan)  connects the scope, contractor payments and draws with the planned sale or refinance. Use the investment deal checklist (https://stonehavencre.com/resources/investment-property-deal-checklist)  before comparing proposals.
 
@@ -4114,16 +4120,16 @@ All residential guides (https://stonehavencre.com/resources/residential)
 
 ---
 
-# Bank statement loans. Built around your income.
+# Bank statement loans for self-employed borrowers
 
 Source: https://stonehavencre.com/bank-statement-loans
 
 Self-employed mortgage options
 
-## Bank statement loans.
-Built around your income.
+## Bank statement loans
+for self-employed borrowers
 
-For a high-value home purchase or refinance, business income may need a more detailed review. Stonehaven arranges financing and helps compare bank statement documentation with other income paths. Eligibility and required records are determined by the lender.
+A bank statement mortgage can use eligible deposits to document income. Stonehaven helps business owners compare this option with a tax-return review when buying or refinancing a high-value home.
 
 Request a consultation (https://stonehavencre.com/bank-statement-loans#inquire)
 
@@ -4175,6 +4181,10 @@ Review qualifying income, credit requirements, down payment or equity, closing c
 
 A bank statement mortgage still requires documented income and lender underwriting. Transfers between accounts, borrowed funds and other non-income deposits may need to be excluded. Business expenses, ownership share and income trends can affect the result. Total deposits are not automatically your qualifying income.
 
+#### Which deposits count as income?
+
+Suppose your business account shows $22,000 in deposits this month. You moved $4,000 from savings, leaving $18,000 in customer payments. That is revenue before expenses. A mortgage review still has to account for your expenses, ownership share and income history. Keep the statements from both accounts to show where the transfer came from.
+
 ### Compare the income paths
 
  | Question | Conventional review | Bank statement review
@@ -4184,7 +4194,11 @@ A bank statement mortgage still requires documented income and lender underwriti
 
 Compare both options. Bank statement programs can have different rates, down-payment requirements and fees. A different documentation method does not guarantee a larger loan or a faster closing.
 
+### Home purchase guides by state
+
 Prepare your business income for a jumbo purchase (https://stonehavencre.com/blog/self-employed-jumbo-mortgage-documentation) . See how to document ownership and work out how much operating cash will remain after closing.
+
+Georgia (https://stonehavencre.com/residential/georgia)  · Alabama (https://stonehavencre.com/residential/alabama)  · Tennessee (https://stonehavencre.com/residential/tennessee)  · Florida (https://stonehavencre.com/residential/florida)  · North Carolina (https://stonehavencre.com/residential/north-carolina)  · South Carolina (https://stonehavencre.com/residential/south-carolina)
 
 ### Questions before you start
 

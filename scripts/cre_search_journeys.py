@@ -16,7 +16,7 @@ GUIDES = [
  ('/construction-loan-calculator', 'How much construction funding does the project need?', 'Calculate cost and value limits, land equity and the remaining funding gap before requesting terms.'),
  ('/blog/construction-loan-term-sheet-comparison', 'Which construction term sheet fits the cash plan?', 'Compare usable proceeds, initial advances, draw rules and financing costs using the same project assumptions.'),
  ('/resources/how-lenders-size-commercial-loans', 'How much can the property support?', 'Work through NOI, DSCR, LTV and debt yield. Identify the constraint before choosing a requested amount.'),
- ('/resources/bridge-vs-permanent-financing', 'Bridge or permanent financing?', 'Compare the property’s readiness, financing costs and exit before choosing a structure.'),
+ ('/resources/bridge-vs-permanent-financing', 'Bridge-to-perm financing', 'Compare a conversion with a new loan and calculate the cash needed to repay a bridge loan.'),
  ('/resources/commercial-refinance-guide', 'What happens when the loan matures?', 'Organize the payoff, prepayment terms and refinance proceeds before the deadline.'),
  ('/blog/construction-loan-property-already-owned-mortgage-payoff', 'Can land equity support the build?', 'Separate ownership basis, value and existing debt when preparing a construction request.'),
  ('/blog/100-ltc-construction-loans-builder-cash-needed', 'Does 100% LTC mean no cash needed?', 'Check eligible costs, reserves and draw timing. Budget coverage and cash at closing are different.'),

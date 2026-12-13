@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Commercial Bridge vs. Permanent Financing | Stonehaven</title>
-<meta name="description" content="Compare bridge and permanent CRE financing, renovation fit, draw requirements and exit risk, with a worked refinance stress test."/>
+<title>Bridge-to-Perm Financing for Commercial Real Estate | Stonehaven</title>
+<meta name="description" content="Will permanent financing cover your bridge payoff? Compare a conversion with a new loan and test your cash shortfall in a $4.6 million refinance example."/>
 <link rel="canonical" href="https://stonehavencre.com/resources/bridge-vs-permanent-financing"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="Stonehaven Lending"/>
-<meta property="og:title" content="Commercial Bridge vs. Permanent Financing | Stonehaven"/>
-<meta property="og:description" content="Compare bridge and permanent CRE financing, renovation fit, draw requirements and exit risk, with a worked refinance stress test."/>
+<meta property="og:title" content="Bridge-to-Perm Financing for Commercial Real Estate | Stonehaven"/>
+<meta property="og:description" content="Will permanent financing cover your bridge payoff? Compare a conversion with a new loan and test your cash shortfall in a $4.6 million refinance example."/>
 <meta property="og:url" content="https://stonehavencre.com/resources/bridge-vs-permanent-financing"/>
 <meta property="og:image" content="https://stonehavencre.com/assets/stonehaven-social-v1.jpg"/>
 <link sizes="48x48" rel="icon" type="image/png" href="/assets/stonehaven-icon-48-v1.png"/>
@@ -46,16 +46,88 @@
 .guide-cta{display:flex;justify-content:center;margin-top:22px;}
 .guide-cta .btn-primary{max-width:100%;white-space:normal;text-align:center;}
 @media(max-width:600px){.cre-guide-section>.wrap{padding-left:24px;padding-right:24px;}.cre-guide .guide-answer,.cre-guide .guide-note,.cre-guide .guide-toc{padding:20px;}.cre-guide h2{margin-top:38px;}}
+/* Interactive worksheet, isolated from inquiry form styles. */
+#payoff-check {scroll-margin-top:8px}
+.payoff-block {margin:56px auto 36px;max-width:100%;color:#163549}
+.cre-guide .payoff-block h2 {font-size:clamp(34px,3.6vw,49px);margin:10px 0 12px}
+.payoff-block > .eyebrow {color:#896128}
+.cre-guide .payoff-block > p {font-size:16px;line-height:1.65;max-width:730px}
+.cre-guide .payoff-block > .guide-small {color:#516673;font-size:13px;line-height:1.55;margin:14px 0 0}
+.cre-guide .payoff-check:not([hidden]) {
+  display:grid;grid-template-columns:1.1fr 1fr;border:1px solid #d2d9d9;
+  border-radius:6px;overflow:hidden;margin:24px 0 0;padding:0;box-shadow:0 10px 36px #122f4210;
+}
+.payoff-check > div {min-width:0;padding:clamp(22px,2.6vw,40px)}
+.payoff-inputs {background:#fff}
+.payoff-presets {display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eff2f2;padding:4px;border-radius:5px}
+.payoff-presets button {
+  padding:9px 6px;min-height:44px;line-height:1.2;border:1px solid transparent;background:transparent;
+  border-radius:3px;font:600 14px/1.3 "DM Sans",system-ui,sans-serif;color:#3e5667;cursor:pointer;
+}
+.payoff-presets button:hover {background:#f8f9f9}
+.payoff-presets button[aria-pressed="true"] {background:#fff;color:#0e3045;box-shadow:0 2px 5px #163a4b12;border:1px solid #c6d0d3}
+.payoff-presets button[aria-pressed="true"]::before {content:"";display:inline-block;margin-right:7px;width:7px;height:7px;border-radius:50%;background:#ab7b33;vertical-align:2px}
+.cre-guide #payoff-help {margin:12px 0 20px;color:#526572;font-size:13px;line-height:1.5}
+.payoff-fields {display:grid;gap:16px}
+.payoff-fields label {display:grid;gap:6px;font-size:14px;line-height:1.35;font-weight:600;letter-spacing:0;min-width:0}
+.payoff-fields label > span {display:flex;align-items:center;gap:11px;border:1px solid #b9c7cf;border-radius:3px;min-width:0;padding-left:14px;color:#516777;font-size:17px;font-weight:400}
+.payoff-fields input {min-width:0;flex:1;width:100%;box-sizing:border-box;border:0;background:transparent;font:500 18px/1.3 "DM Sans",system-ui,sans-serif;color:#102f45;padding:11px 9px 11px 0;min-height:46px;font-variant-numeric:tabular-nums}
+.payoff-fields label > span:focus-within,.payoff-presets button:focus-visible {outline:2px solid #286680;outline-offset:2px}
+body .payoff-check .payoff-fields input:focus-visible {outline:0}
+.payoff-fields label > span:has([aria-invalid=true]) {border-color:#a43317}
+.payoff-result {
+  display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+  color:#fff;background:#0d2a40;position:relative;isolation:isolate;
+}
+.payoff-result::before {content:"";position:absolute;inset:0;background:url(/assets/design/elevation.svg) no-repeat right -50px bottom -22px / 105% auto;opacity:.17;z-index:-1}
+.payoff-result .result-label {font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:#f3d39a;font-weight:650;display:flex;align-items:center;gap:10px}
+.payoff-result .result-label::before {content:"";width:28px;height:1px;background:currentColor}
+.payoff-result output {display:block;color:inherit;font-size:17px;line-height:1.5;margin:24px 0 32px;font-weight:400;overflow-wrap:anywhere;}
+.payoff-result .cash-gap {font-size:clamp(34px,4.15vw,60px);line-height:1.08;letter-spacing:-.045em;font-weight:500;display:block;margin-bottom:6px}
+.payoff-result .cash-gap[data-long] {font-size:clamp(18px,2.15vw,29px)}
+.payoff-result .cash-status {display:block;color:#d3e2e9}
+.payoff-result .cash-status::first-letter {text-transform:uppercase}
+.payoff-result .cash-target:not(:empty) {display:block;border-top:1px solid #ffffff40;padding-top:20px;margin-top:30px;font-size:14px;color:#d3e2e9}
+.payoff-result .cash-target b {font-size:23px;font-weight:500;display:block;letter-spacing:-.02em;color:white;margin-top:3px}
+.cre-guide .payoff-result a {display:flex;align-items:center;justify-content:space-between;gap:16px;background:#ebc98e;color:#0e2c42;padding:15px 19px;border-radius:3px;font-size:15px;font-weight:650;text-decoration:none;line-height:1.4}
+.cre-guide .payoff-result a:hover {background:#f9dfae}
+.payoff-result a span {font-size:20px;line-height:1}
+@media(min-width:940px){
+  .payoff-block {width:min(1010px,86vw);max-width:none;position:relative;left:50%;transform:translateX(-50%)}
+}
+@media(max-width:749px){
+  .cre-guide .payoff-check:not([hidden]) {grid-template-columns:minmax(0,1fr)}
+  .payoff-check > div {padding:22px 20px}
+  .payoff-presets button {font-size:13px}
+  .payoff-fields {gap:10px}
+  .payoff-fields label {grid-template-columns: minmax(0,1fr) minmax(0,1.14fr);align-items:center;font-size:13px;gap:8px}
+  .payoff-fields label > span {padding-left:9px;gap:6px}
+  .payoff-fields input {font-size:16px}
+  .payoff-fields input {min-height:44px;padding-block:9px}
+  .payoff-result output {margin:12px 0 20px}
+  .payoff-result .cash-target:not(:empty) {margin-top:14px;padding-top:11px}
+  .payoff-result .cash-target b {font-size:20px}
+  .payoff-result .cash-gap {font-size:clamp(31px,9vw,42px)}
+  .payoff-result .cash-gap[data-long] {font-size:clamp(17px,4.8vw,24px)}
+  .cre-guide .payoff-block > p {font-size:15px}
+  .cre-guide .payoff-block > .guide-small {font-size:13px}
+  .cre-guide #payoff-help {margin-bottom:14px}
+}
+@media print {
+  .payoff-result,.payoff-result * {background:white!important;color:#112d42!important}
+  .payoff-result::before,.payoff-presets,.payoff-result a {display:none!important}
+}
 </style>
+<script defer src="/js/bridge-payoff.js"></script>
 <noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
 <script src="../js/site-config.js?v=6" defer></script>
 <script src="../js/funnel.js?v=16" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Commercial Bridge vs. Permanent Financing: Fit, Costs and Exit Risk", "author": {"@type": "Person", "name": "Chris De Leeuw", "@id": "https://stonehavencre.com/management#chris-de-leeuw", "url": "https://stonehavencre.com/management#chris-de-leeuw"}, "publisher": {"@type": "Organization", "name": "Stonehaven Lending", "logo": {"@type": "ImageObject", "url": "https://stonehavencre.com/assets/stonehaven-logo-512-v1.webp"}, "@id": "https://stonehavencre.com/#org", "email": "office@stonehavencre.com", "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": "1752355"}, "description": "Stonehaven Lending is a bilingual mortgage brokerage in Alpharetta, Georgia (NMLS #1752355) that arranges commercial real estate, investment property and SBA financing nationwide, with availability varying by state, and mortgages for homes valued at one million dollars and above in Georgia, Alabama, Tennessee, Florida, North Carolina and South Carolina."}, "datePublished": "2026-07-30", "dateModified": "2026-09-18", "mainEntityOfPage": "https://stonehavencre.com/resources/bridge-vs-permanent-financing", "description": "Compare bridge and permanent CRE financing, renovation fit, draw requirements and exit risk, with a worked refinance stress test.", "inLanguage": "en", "@id": "https://stonehavencre.com/resources/bridge-vs-permanent-financing#article"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bridge-to-Perm Financing for Commercial Real Estate", "author": {"@type": "Person", "name": "Chris De Leeuw", "@id": "https://stonehavencre.com/management#chris-de-leeuw", "url": "https://stonehavencre.com/management#chris-de-leeuw"}, "publisher": {"@type": "Organization", "name": "Stonehaven Lending", "logo": {"@type": "ImageObject", "url": "https://stonehavencre.com/assets/stonehaven-logo-512-v1.webp"}, "@id": "https://stonehavencre.com/#org", "email": "office@stonehavencre.com", "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": "1752355"}, "description": "Stonehaven Lending is a bilingual mortgage brokerage in Alpharetta, Georgia (NMLS #1752355) that arranges commercial real estate, investment property and SBA financing nationwide, with availability varying by state, and mortgages for homes valued at one million dollars and above in Georgia, Alabama, Tennessee, Florida, North Carolina and South Carolina."}, "datePublished": "2026-07-30", "dateModified": "2026-12-13", "mainEntityOfPage": "https://stonehavencre.com/resources/bridge-vs-permanent-financing", "description": "Will permanent financing cover your bridge payoff? Compare a conversion with a new loan and test your cash shortfall in a $4.6 million refinance example.", "inLanguage": "en", "@id": "https://stonehavencre.com/resources/bridge-vs-permanent-financing#article"}</script>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta property="og:image:type" content="image/jpeg"/>
 <meta property="og:image:alt" content="Stonehaven Lending: commercial real estate, SBA and high-value home financing"/>
-<!-- SEARCH-NAV:SCHEMA:START --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://stonehavencre.com/"}, {"@type": "ListItem", "position": 2, "name": "Commercial resources", "item": "https://stonehavencre.com/resources/commercial"}, {"@type": "ListItem", "position": 3, "name": "Commercial Bridge vs. Permanent Financing", "item": "https://stonehavencre.com/resources/bridge-vs-permanent-financing"}]}</script><!-- SEARCH-NAV:SCHEMA:END -->
+<!-- SEARCH-NAV:SCHEMA:START --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://stonehavencre.com/"}, {"@type": "ListItem", "position": 2, "name": "Commercial resources", "item": "https://stonehavencre.com/resources/commercial"}, {"@type": "ListItem", "position": 3, "name": "Bridge-to-Perm Financing for Commercial Real Estate", "item": "https://stonehavencre.com/resources/bridge-vs-permanent-financing"}]}</script><!-- SEARCH-NAV:SCHEMA:END -->
 <link rel="stylesheet" href="/search-navigation.css?v=1"/></head>
 <body><noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4039555362846500&ev=PageView&noscript=1" alt=""/></noscript><header class="nav" id="nav">
   <div class="wrap nav-inner">
@@ -77,16 +149,21 @@
   </div>
 </header>
 <main>
-<section class="funnel-hero">
+<section class="funnel-hero bridge-cover">
+  <picture class="design-panorama"><source media="(max-width:720px)" srcset="/assets/design/architecture-mobile-480.webp 480w, /assets/design/architecture-mobile-800.webp 800w" sizes="100vw"><img src="/assets/design/architecture-wide.webp" width="2098" height="749" fetchpriority="high" alt=""></picture>
   <span class="eyebrow">Commercial · Guide</span>
-  <h1>Bridge vs. permanent: <br><em>which does your deal need?</em></h1>
-  <p>Choose financing around the property, the work ahead and a realistic sale or refinance exit.</p>
-  <p style="font-size:13px;color:var(--slate-400);margin-top:16px;">By <a href="/management#chris-de-leeuw"><b>Chris De Leeuw</b></a> · Stonehaven Lending · Published July 30, 2026 · Updated September 18, 2026</p>
-</section><!-- SEARCH-NAV:TRAIL:START --><nav class="search-breadcrumb wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/resources/commercial">Commercial resources</a></li><li><span aria-current="page">Commercial Bridge vs. Permanent Financing</span></li></ol></nav><!-- SEARCH-NAV:TRAIL:END -->
+  <h1>Bridge-to-perm financing <br><em>for commercial real estate</em></h1>
+  <p>A $4.9 million refinance can leave just $150,000 after paying off a $4.6 million bridge loan. See where the rest goes and test your own numbers.</p>
+  <a class="btn-primary" href="#payoff-check">Check my bridge payoff <span aria-hidden="true">↓</span></a>
+  <p class="bridge-byline">By <a href="/management#chris-de-leeuw"><b>Chris De Leeuw</b></a> · Stonehaven Lending · Published July 30, 2026 · Updated December 13, 2026</p>
+</section><!-- SEARCH-NAV:TRAIL:START --><nav class="search-breadcrumb wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/resources/commercial">Commercial resources</a></li><li><span aria-current="page">Bridge-to-Perm Financing for Commercial Real Estate</span></li></ol></nav><!-- SEARCH-NAV:TRAIL:END -->
 
 <section class="cre-guide-section"><div class="wrap"><article class="cre-guide">
-<div class="guide-answer" id="answer"><span class="eyebrow">The Short Answer</span><p><strong>Bridge financing supports a defined transition; permanent financing supports the planned hold after the property meets the lender's requirements.</strong> Renovation, lease-up, a time-sensitive purchase or an approaching maturity may justify a bridge. A stable, income-producing property may fit longer-term debt without an intermediate loan.</p><p>The deciding question is not just which loan closes first. It is whether the business plan, cash reserves and eventual sale or refinance can repay the loan on time.</p></div>
-<nav class="guide-toc" aria-label="On this page"><strong>In this guide</strong><ul><li><a href="#comparison">Bridge and permanent financing compared</a></li><li><a href="#fit">Which structure fits your project?</a></li><li><a href="#exit-example">A bridge-to-permanent exit example</a></li><li><a href="#terms">Terms to compare beyond the payment</a></li><li><a href="#review">Prepare the project for review</a></li></ul></nav>
+<div class="guide-answer" id="answer"><span class="eyebrow">How bridge-to-perm financing works</span>
+<p><strong>Bridge-to-perm financing uses a short-term loan to buy, renovate or lease up a property, then replaces it with long-term debt once the property qualifies.</strong></p>
+<p>Check the term sheet for a conversion clause. If the loan converts, ask which occupancy, income and completion tests you must meet and by what date. If it requires a new refinance, work backward from maturity to allow time for valuation, underwriting and closing.</p>
+<p>In either case, <a href="#payoff-check">check whether the permanent loan covers the payoff</a> after closing costs and required reserves.</p></div>
+<nav class="guide-toc" aria-label="On this page"><strong>In this guide</strong><ul><li><a href="#comparison">Bridge and permanent financing compared</a></li><li><a href="#fit">Which structure fits your project?</a></li><li><a href="#exit-example">A bridge-to-permanent exit example</a></li><li><a href="#payoff-check">Bridge payoff calculator</a></li><li><a href="#terms">Terms to compare beyond the payment</a></li><li><a href="#review">Prepare the project for review</a></li></ul></nav>
 <h2 id="comparison">Commercial bridge vs. permanent financing</h2>
 <p class="guide-table-hint">Swipe the table to see all columns.</p><div class="guide-table" role="region" tabindex="0" aria-label="Compare the structure, not only the headline loan amount"><table><caption>Compare the structure, not only the headline loan amount</caption><thead><tr><th scope="col">Question</th><th scope="col">Bridge financing</th><th scope="col">Permanent financing</th></tr></thead><tbody><tr><th scope="row">Primary purpose</th><td>Complete a defined business plan or bridge a timing gap.</td><td>Finance the property through a longer planned hold.</td></tr><tr><th scope="row">Property position</th><td>May accommodate renovation, lease-up or another transition, subject to the program.</td><td>Generally relies on demonstrated, supportable property operations. Some programs allow defined rehabilitation.</td></tr><tr><th scope="row">Income review</th><td>Current cash flow and the path to projected operations both matter.</td><td>The lender determines the income, occupancy and history it will accept.</td></tr><tr><th scope="row">Funding</th><td>May separate initial advance, renovation draws and reserves.</td><td>May fund largely at closing, with repair escrows or other holdbacks if required.</td></tr><tr><th scope="row">Repayment</th><td>Usually relies on a sale or refinance by a shorter maturity.</td><td>May amortize, but can still have a balloon before the amortization period ends.</td></tr><tr><th scope="row">Main risk to test</th><td>Can the project finish and the exit retire the debt?</td><td>Does the structure fit the hold, cash flow and future sale or refinance?</td></tr><tr><th scope="row">Costs to examine</th><td>Origination, draw, extension, exit, reserve and eventual refinancing costs.</td><td>Closing costs, prepayment restrictions, reserve requirements and any future balloon.</td></tr></tbody></table></div>
 <p>These are broad distinctions, not fixed program terms. Neither label guarantees speed, leverage, nonrecourse treatment or an interest-only payment. Compare actual proposals for the same property, sponsor and use of proceeds.</p>
@@ -105,6 +182,32 @@
 <p class="guide-table-hint">Swipe the table to see all columns.</p><div class="guide-table" role="region" tabindex="0" aria-label="Base case and downside bridge exit"><table><caption>Base case and downside bridge exit</caption><thead><tr><th scope="col">Exit calculation</th><th scope="col">Base case</th><th scope="col">Downside case</th></tr></thead><tbody><tr><th scope="row">Underwritten annual NOI</th><td>$500,000</td><td>$450,000</td></tr><tr><th scope="row">Lender-accepted value</th><td>$7,000,000</td><td>$6,300,000</td></tr><tr><th scope="row">Annual debt-service constant</th><td>8.0%</td><td>8.5%</td></tr><tr><th scope="row">DSCR-supported loan, at 1.25x</th><td>$500,000 ÷ 1.25 ÷ 0.08 = $5,000,000</td><td>$450,000 ÷ 1.25 ÷ 0.085 = $4,235,294</td></tr><tr><th scope="row">LTV-supported loan, at 70%</th><td>$4,900,000</td><td>$4,410,000</td></tr><tr><th scope="row">Debt-yield loan limit, at 9%</th><td>$5,555,556</td><td>$5,000,000</td></tr><tr><th scope="row">Lowest supported gross loan</th><td>$4,900,000</td><td>$4,235,294</td></tr><tr><th scope="row">Less refinance costs and reserves</th><td>($150,000)</td><td>($150,000)</td></tr><tr><th scope="row">Available to pay the bridge</th><td>$4,750,000</td><td>$4,085,294</td></tr><tr><th scope="row">Less bridge payoff</th><td>($4,600,000)</td><td>($4,600,000)</td></tr><tr><th scope="row">Surplus or additional cash needed</th><td><strong>$150,000 surplus</strong></td><td><strong>$514,706 shortfall</strong></td></tr></tbody></table></div>
 <p class="guide-small">Loan limits and results are rounded to the nearest dollar. The downside combines 10% lower NOI, 10% lower value and a higher debt-service constant. The minimum DSCR, maximum LTV, minimum debt yield, payoff, closing costs and reserves are held constant for comparison.</p>
 <p>The base case works on paper, but its cushion is only $150,000. In the downside, the property needs approximately $515,000 of additional cash even though the plan still produces income. If delays also increase the payoff or carrying costs, the shortfall could be larger. The bridge should be evaluated against both outcomes before committing equity.</p>
+<div class="payoff-block" id="payoff-check">
+<span class="eyebrow">Refinance planning</span>
+<h2>Bridge payoff calculator</h2>
+<p>Will your new loan cover the bridge payoff? Include accrued interest and exit fees in the payoff, then add closing costs and new reserves separately.</p>
+<div class="guide-note payoff-check" hidden>
+  <div class="payoff-inputs">
+    <div class="payoff-presets" role="group" aria-label="Load an example">
+      <button type="button" data-loan="4900000" aria-pressed="true">Base case</button>
+      <button type="button" data-loan="4235294" aria-pressed="false">Downside case</button>
+    </div>
+    <p id="payoff-help">Pick an example or edit the amounts in whole US dollars.</p>
+    <div class="payoff-fields">
+      <label>Permanent loan<span>$<input inputmode="numeric" id="permanent-amount" value="4,900,000" aria-describedby="payoff-help"></span></label>
+      <label>Total bridge payoff<span>$<input inputmode="numeric" id="bridge-payoff" value="4,600,000" aria-describedby="payoff-help"></span></label>
+      <label>Closing costs and reserves<span>$<input inputmode="numeric" id="exit-costs" value="150,000" aria-describedby="payoff-help"></span></label>
+    </div>
+  </div>
+  <div class="payoff-result">
+    <span class="result-label">Your estimate</span>
+    <output for="permanent-amount bridge-payoff exit-costs" aria-live="polite" aria-atomic="true"><span class="cash-gap"></span> <span class="cash-status"></span> <span class="cash-target"></span></output>
+    <a href="/commercial/bridge-loans#inquire" data-sh-inquiry-cta="product-inquiry">Request a bridge review <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+<p class="guide-small">This estimate assumes the full loan is available at closing. A cushion may be held back or restricted. It is not a cash-out quote or approval.</p>
+</div>
+<p>If there is a shortfall, ask how much cash you would need and whether an extension is available before maturity. Have your expected payoff, maturity date and rent roll summary ready for a <a href="/commercial/bridge-loans#inquire" data-sh-inquiry-cta="product-inquiry">bridge financing review</a>.</p>
 <p>Use <a href="/resources/how-lenders-size-commercial-loans">the commercial sizing guide</a> for the formulas and <a href="/resources/commercial-refinance-guide">the refinance guide</a> for payoff and prepayment analysis. The <a href="/commercial-loan-calculator">commercial calculator</a> models DSCR and LTV from your assumptions; check any required debt-yield test separately.</p>
 <h2 id="terms">Questions to ask before choosing a bridge term sheet</h2>
 <ul><li><strong>What funds at closing?</strong> Separate acquisition or refinance proceeds from undrawn renovation funds, fees and interest reserves.</li><li><strong>How do draws work?</strong> Confirm eligible costs, inspections, reimbursement timing, retainage and whether you must advance cash first.</li><li><strong>Who covers a delay or overrun?</strong> Identify contingencies, reserve requirements, completion obligations and sponsor liquidity after closing.</li><li><strong>What does extension require?</strong> Check notice dates, fees, performance tests, a possible principal paydown and any required replacement interest-rate protection.</li><li><strong>What must the exit lender accept?</strong> Verify the property's use, occupancy, operating history, condition, ownership and sponsor requirements.</li><li><strong>What is plan B?</strong> Quantify a longer hold, slower sales or leasing, lower valuation and additional equity rather than relying only on optimistic rent growth.</li></ul>
@@ -118,7 +221,7 @@
 <p>No. Property complexity, title, documentation, valuation, insurance and lender capacity affect the timeline. A short deadline should be discussed early, but it does not remove closing requirements or make an unsuitable exit workable.</p>
 
 </article></div></section>
-<section class="lead"><div class="wrap"><div class="lead-card reveal" style="text-align:center;"><span class="eyebrow">Commercial Structure Review</span><h2>Match the financing to the business plan</h2><p class="sub">Send the project, budget, timeline and intended exit. We follow up by text with preliminary feedback in under 1 hour.</p><div class="guide-cta"><a class="btn-primary" href="/terms-sheet#deal-review">Send my deal for review</a></div><p class="guide-small" style="font-size:13px;margin:22px auto 0;max-width:600px;">Stonehaven is a mortgage brokerage. Any financing is subject to lender underwriting, documentation, program availability and applicable licensing.</p></div></div></section>
+<section class="lead"><div class="wrap"><div class="lead-card reveal" style="text-align:center;"><span class="eyebrow">Commercial Structure Review</span><h2>Match the financing to the business plan</h2><p class="sub">Send the project, budget, timeline and intended exit. We follow up by text with preliminary feedback in under 1 hour.</p><div class="guide-cta"><a class="btn-primary" href="/terms-sheet#deal-review" data-sh-inquiry-cta="product-inquiry">Send my deal for review</a></div><p class="guide-small" style="font-size:13px;margin:22px auto 0;max-width:600px;">Stonehaven is a mortgage brokerage. Any financing is subject to lender underwriting, documentation, program availability and applicable licensing.</p></div></div></section>
 
 <!-- SEARCH-NAV:CONTEXT:START --><section class="wrap search-topics search-context"><h2>Prepare the next decision</h2><p>If the investment needs improvements, our <a href="/resources/first-rehab-loan">first rehab loan guide</a> connects the scope, contractor payments and draws with the planned sale or refinance. Use the <a href="/resources/investment-property-deal-checklist">investment deal checklist</a> before comparing proposals.</p></section><!-- SEARCH-NAV:CONTEXT:END -->
 </main>
