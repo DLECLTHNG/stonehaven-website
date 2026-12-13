@@ -194,7 +194,16 @@ def build(slug, lang, c):
                    f'<div class="cre-analysis"><p>{e(b["explanation"])}</p><p>{e(b["action"])} '
                    f'<a href="{prefix}/commercial/apartment-construction-loan-takeout">{e(b["takeout"])}</a>.</p></div></div>'
                    f'<div class="cre-hero-actions"><a class="btn-primary" href="#inquire">{e(b["cta"])}</a></div></div></section>')
-    process = f'<section class="cre-section"><div class="wrap"><h2>{e(c["process_title"])}</h2><div class="cre-grid">{cards(c["process"])}</div></div>{balance}</section>'
+    comparison_tools = ''
+    if slug == 'construction-loans':
+        offers = prefix + '/blog/construction-loan-term-sheet-comparison#term-sheet-calculator'
+        draws = prefix + '/blog/ground-up-construction-draw-schedule-cash-flow#draw-calculator'
+        comparison_tools = (
+            f'<p>Use el mismo presupuesto para <a href="{offers}">comparar dos ofertas de préstamo</a> y luego <a href="{draws}">calcule el efectivo entre desembolsos</a>.</p>'
+            if es else
+            f'<p>Use the same budget to <a href="{offers}">compare two construction term sheets</a>, then <a href="{draws}">calculate cash needed between draws</a>.</p>'
+        )
+    process = f'<section class="cre-section"><div class="wrap"><h2>{e(c["process_title"])}</h2><div class="cre-grid">{cards(c["process"])}</div>{comparison_tools}</div>{balance}</section>'
     documents = f'<section class="cre-section cre-tint"><div class="wrap cre-docs"><div><h2>{e(c["docs_title"])}</h2><ul class="cre-checklist">' + ''.join('<li>' + e(item) + '</li>' for item in c['docs']) + f'</ul></div><aside class="cre-note"><h3>{e(c["exclusions_title"])}</h3><p>{e(c["exclusions"])}</p></aside></div></section>'
     questions = f'<section class="cre-section" id="questions"><div class="wrap"><h2>{"Preguntas antes de comenzar" if es else "Questions before you start"}</h2>' + ''.join(f'<details class="cre-faq"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in c['faqs']) + '</div></section>'
     related = f'<section class="cre-section"><div class="wrap"><h2>{"Guías y ejemplos relacionados" if es else "Related guides and examples"}</h2><div class="cre-grid">' + ''.join(f'<a class="cre-card cre-link-card" href="{e(link)}"><h3>{e(label)}</h3><p>{e(text)}</p><span>{"Leer más" if es else "Explore"} →</span></a>' for link, label, text in c['links']) + '</div></div></section>'

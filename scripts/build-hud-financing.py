@@ -21,11 +21,12 @@ def build():
         for lang, content in languages.items():
             prefix = '/es' if lang == 'es' else ''
             route = prefix + '/commercial/' + slug
+            updated = content.get('updated', source['updated'])
             (ROOT / (route.lstrip('/') + '.html')).write_text(
-                renderer.render(slug, lang, content, source['updated']))
+                renderer.render(slug, lang, content, updated))
             loc = 'https://stonehavencre.com' + route
             if f'<loc>{loc}</loc>' not in sitemap:
-                sitemap = sitemap.replace('</urlset>', f'<url><loc>{loc}</loc><lastmod>{source["updated"]}</lastmod></url>\n</urlset>')
+                sitemap = sitemap.replace('</urlset>', f'<url><loc>{loc}</loc><lastmod>{updated}</lastmod></url>\n</urlset>')
             redirect = f'{route}.html {route} 301!'
             if redirect not in redirects.splitlines():
                 redirects = redirects.rstrip() + '\n' + redirect + '\n'

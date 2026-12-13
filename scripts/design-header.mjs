@@ -58,12 +58,12 @@ function mainNavigation(es, utilities, file) {
   const pages = pageLinks(primary, file);
   const navLabel = es ? 'Navegación principal' : 'Main navigation';
   return `<div class="sh-header-stack">
-    <div class="sh-utility">${utilities}</div>
     <nav class="sh-primary" aria-label="${navLabel}">
       <button class="sh-financing-trigger" type="button" popovertarget="sh-financing-menu">${es ? 'Financiamiento' : 'Financing'} <span class="sh-caret" aria-hidden="true"></span></button>
       <div id="sh-financing-menu" class="sh-dropdown" popover="auto">${programs}</div>
       ${pages}
     </nav>
+    <div class="sh-utility">${utilities}</div>
   </div>
   <div class="sh-mobile">
     <button type="button" class="sh-mobile-trigger" popovertarget="sh-mobile-menu">${es ? 'Menú' : 'Menu'} <span class="sh-burger" aria-hidden="true"></span></button>
@@ -78,7 +78,8 @@ export function renderHeader(html, file) {
     const secure = kind === 'page-header';
     const style = kind.startsWith('nav') ? 'fixed' : (kind === 'fo-head' ? 'sticky' : 'flow');
     const phone = old.includes('href="tel:+14709704979"') ? '<a href="tel:+14709704979">(470) 970-4979</a>' : '';
-    const utilities = phone + languageLink(html, old, es, full);
+    const language = languageLink(html, old, es, full);
+    const utilities = full ? language + phone : phone + language;
     // The application identifies the flow in its header and has no outbound links.
     const trailing = secure ? old.match(/<div class="header-label">[\s\S]*?<\/div>/)?.[0] || '' : '';
     const controls = full ? mainNavigation(es, utilities, file) : (utilities ? `<div class="sh-utility sh-utility-compact">${utilities}</div>` : '');
