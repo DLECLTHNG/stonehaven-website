@@ -40,3 +40,6 @@
  .review-pair{width:94%}
  .inquiry-quick .review-pair .lead-card{padding-inline:16px}
 }
+
+/* Keep direct links aligned below the fixed header as fonts settle on long builder pages. */
+html:has(.review-pair):has(:is(#quick-inquiry,#inquire):target){scroll-behavior:auto}
