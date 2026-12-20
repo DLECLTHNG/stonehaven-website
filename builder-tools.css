@@ -108,3 +108,24 @@
   box-shadow:1px 0 #cfd7d6;
 }
 .bt-scroll:focus-visible { outline:2px solid #2878a6; outline-offset:2px }
+
+.blog-article .builder-tool a.cash-cta{display:flex;justify-content:center;max-width:max-content;margin:20px auto 0;white-space:normal;text-align:center;line-height:1.35;min-height:46px}
+
+.blog-article .offer-sheet table{table-layout:fixed!important;width:100%;margin:14px 0}
+.blog-article .offer-sheet :is(td,th){font-size:14px;line-height:1.3;font-weight:500;white-space:normal;padding:8px;text-align:left;border:1px solid #9baeb5;width:25%}
+.blog-article .offer-sheet tr th:first-child{width:50%}
+@media print{
+ body.print-offers :not(:has(.offer-sheet),.offer-sheet,.offer-sheet *){display:none!important}
+ body.print-offers :has(.offer-sheet){display:block!important;position:static!important;max-width:none!important;width:100%!important;height:auto!important;padding:0!important;margin:0!important;border:0!important;overflow:visible!important}
+ body.print-offers #tc-print{display:none!important}
+ body.print-offers .offer-sheet h3{font-size:20pt}
+ body.print-offers .offer-sheet :is(p,th,td){font-size:10pt!important;color:black!important}
+ body.print-offers .offer-sheet tr{height:28pt;break-inside:avoid}
+}
+
+@media(max-width:570px){
+ .blog-article .builder-tool{margin-inline:-12px;padding:14px}
+ .builder-tool .bt-results{margin-inline:-10px;padding:12px}
+ .builder-tool .bt-results .cash-band{margin-inline:-8px}
+ .builder-tool .bt-results dl:not(.cash-band dl,.bt-compare dl) div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px}
+}

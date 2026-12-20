@@ -29,6 +29,7 @@
         "h": "What changes when there is no presale?"
       },
       "A comparable sale supports a value discussion; it does not reserve a buyer. Prepare a realistic selling period, a carrying-cost allowance and a response if the house sells below the original estimate. Ask whether a proposal imposes a presale requirement, a limit on unsold homes or conditions before starting another build.",
+      "For example, three $450,000 allocations would use $1.35 million. A $1.2 million line with a two-home limit fails both tests. If the first home sells 60 days late, what happens to the third foundation? <a href=\"/commercial/spec-home-construction-loans#example\">Compare one, two and three starts</a>.",
       "<div class=\"construction-table\" role=\"region\" tabindex=\"0\" aria-label=\"Three build-to-sell situations\"><table><caption>Three build-to-sell situations</caption><thead><tr><th scope=\"col\">Project</th><th scope=\"col\">What to explain</th></tr></thead><tbody><tr><th scope=\"row\">Single spec home</th><td>Why this size, layout and price fit the nearby buyer market.</td></tr><tr><th scope=\"row\">Teardown and rebuild</th><td>How demolition, site conditions and permits affect the budget and schedule.</td></tr><tr><th scope=\"row\">Several spec homes</th><td>How starts, sales and cash requirements overlap across the projects.</td></tr></tbody></table></div>",
       {
         "h": "The first review: six facts that make the project understandable"
@@ -100,6 +101,7 @@
         "h": "¿Qué cambia cuando no hay preventa?"
       },
       "Una venta comparable ayuda a justificar un valor, pero no asegura un comprador. Prepare un plazo realista de comercialización, gastos de mantenimiento y un plan si la vivienda se vende por menos. Pregunte si la propuesta exige preventas, limita las casas sin vender o condiciona el inicio de otra obra.",
+      "Por ejemplo, tres asignaciones de $450,000 sumarían $1.35 millones. Una línea de $1.2 millones para dos casas no cumple ninguna de las dos condiciones. Si la primera venta se demora 60 días, ¿cuándo podrá iniciar la tercera casa? <a href=\"/es/commercial/spec-home-construction-loans#example\">Compare una, dos y tres obras</a>.",
       "<div class=\"construction-table\" role=\"region\" tabindex=\"0\" aria-label=\"Tres situaciones de construcción para venta\"><table><caption>Tres situaciones de construcción para venta</caption><thead><tr><th scope=\"col\">Proyecto</th><th scope=\"col\">Qué explicar</th></tr></thead><tbody><tr><th scope=\"row\">Una vivienda para venta</th><td>Por qué el tamaño, diseño y precio responden a la demanda local.</td></tr><tr><th scope=\"row\">Demolición y reconstrucción</th><td>Cómo afectan demolición, condiciones del sitio y permisos al costo y plazo.</td></tr><tr><th scope=\"row\">Varias viviendas</th><td>Cómo se superponen inicios, ventas y necesidades de efectivo.</td></tr></tbody></table></div>",
       {
         "h": "Seis datos para la revisión inicial"
@@ -146,7 +148,7 @@
     ]
   },
   "contentRevision": {
-    "updated": "2026-11-01",
+    "updated": "2026-12-20",
     "citations": [
       "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf"
     ]

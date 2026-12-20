@@ -36,3 +36,18 @@ test('draw interest uses outstanding balances for each phase and prices a delay 
     assert.equal(C.drawInterest(rate, schedule, delay), null);
   }
 });
+
+test('cash before reimbursement separates costs paid permanently from bills within the funded build', () => {
+  const sizing=C.size({mode:'owned',land:600000,payoff:200000,hard:1400000,soft:0,finance:0,
+    contingency:0,excluded:35000,ltc:80,ltv:65,value:3000000});
+  assert.equal(sizing.loan,1600000);
+  assert.deepEqual(C.beforeDraw(sizing,120000,60000),{gap:35000,advance:120000,base:155000,late:215000});
+  assert.equal(C.beforeDraw(sizing,120000,0).late,155000);
+  assert.equal(C.beforeDraw(sizing,1400000,.01),null);
+  assert.equal(C.beforeDraw(sizing,0.1,.2).late,35000.3);
+  const purchase=C.size({mode:'purchase',land:400000,payoff:500000,hard:800000,soft:0,finance:0,
+    contingency:0,excluded:0,ltc:75,ltv:65,value:1900000});
+  assert.equal(C.beforeDraw(purchase,500000,0).base,800000);
+  assert.equal(C.beforeDraw(purchase,500001,0),null);
+  for(const val of [NaN,-1,Infinity,'',undefined])assert.equal(C.beforeDraw(sizing,val,1),null);
+});

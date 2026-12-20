@@ -581,3 +581,8 @@ body[data-stonehaven-design] .library-archive aside h2 {color: #fff; font-size: 
     body[data-stonehaven-design] .funnel-hero.bridge-cover p.bridge-byline {font-size: 12px;}
   }
 }
+
+.home-review-links {display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:18px}
+.home-review-links a {display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#102e43;font-size:16px;font-weight:600;line-height:1.35;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#a47d3d}
+.home-review-links a:hover {text-decoration-color:currentColor}
+.home-review-links span {color:#805a1f}

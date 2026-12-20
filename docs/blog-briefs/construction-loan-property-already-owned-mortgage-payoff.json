@@ -26,7 +26,7 @@
       {
         "h": "What happens to the existing mortgage?"
       },
-      "Suppose the accepted land basis is $600,000 and the remaining eligible build budget is $1.4 million. An illustrative 80% limit on $2 million of cost gives $1.6 million. Paying off a $200,000 mortgage leaves $1.4 million for the build. A lower appraisal, excluded costs or a delayed first draw can still leave you needing cash.",
+      "Suppose the accepted land basis is $600,000 and the remaining eligible build budget is $1.4 million. An illustrative 80% limit on $2 million of cost gives $1.6 million. Paying off a $200,000 mortgage leaves $1.4 million for the build. A lower appraisal, excluded costs or a delayed first draw can still leave you needing cash. Suppose you also need $35,000 for closing costs outside that budget. Advancing a $120,000 invoice until the first draw takes the cash needed to $155,000. If another $60,000 bill falls due before reimbursement, the figure reaches $215,000. Both invoices are already in the $1.4 million budget.",
       "<div id=\"builder-worksheet\"></div>",
       "<div id=\"builder-review-placement\"></div>",
       "<a href=\"/construction-loan-calculator?example=owned-land#construction-planner\">Open this example in the construction calculator</a>. Change the payoff or build budget to see when you would need to bring cash.",
@@ -96,7 +96,7 @@
       {
         "h": "Ejemplo de un terreno con hipoteca"
       },
-      "Suponga que se reconoce una base de $600,000 para el terreno y que quedan $1.4 millones de obra elegible. Con un límite hipotético del 80% sobre un costo de $2 millones, el monto sería de $1.6 millones. Si el saldo por liquidar es de $200,000, quedarían $1.4 millones para la obra. La tasación, los costos excluidos y el calendario de desembolsos pueden exigir efectivo adicional.",
+      "Suponga que se reconoce una base de $600,000 para el terreno y que quedan $1.4 millones de obra elegible. Con un límite hipotético del 80% sobre un costo de $2 millones, el monto sería de $1.6 millones. Si el saldo por liquidar es de $200,000, quedarían $1.4 millones para la obra. La tasación, los costos excluidos y el calendario de desembolsos pueden exigir efectivo adicional. Suponga que debe aportar otros $35,000 para gastos de cierre fuera del presupuesto. Anticipar una factura de $120,000 eleva el efectivo necesario a $155,000. Si vence otra de $60,000 antes del reembolso, la cifra sube a $215,000. Ambas facturas ya están en el presupuesto de $1.4 millones.",
       "<div id=\"builder-worksheet\"></div>",
       "<div id=\"builder-review-placement\"></div>",
       "<a href=\"/es/construction-loan-calculator?example=owned-land#construction-planner\">Abrir este ejemplo en la calculadora de construcción</a>. Cambie el saldo por liquidar o el presupuesto de obra para ver cuándo tendría que aportar efectivo.",
@@ -144,7 +144,7 @@
     "metaTitle": "Calculadora de capital del terreno para construir"
   },
   "contentRevision": {
-    "updated": "2026-12-08",
+    "updated": "2026-12-20",
     "citations": [
       "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf"
     ]

@@ -339,6 +339,10 @@
     var guide = guideForForm(form);
     if (guide) fields.construction_guide = guide;
     if (guide && guide === editedGuide) fields.construction_tool_used = "yes";
+    if (fields.product && !privateContext() && /^quick-(es-)?construction-loan-calculator$/.test(form.getAttribute('data-sh-form') || '')) {
+      var summary = form.querySelector('[name="estimate_summary"]');
+      if (summary && !summary.disabled && summary.value) fields.estimate_shared = 'yes';
+    }
     var entry = managementEntry();
     if (entry) fields.inquiry_entry = entry;
     var purpose = form.querySelector('[name="inquiry_purpose"]');
@@ -682,6 +686,7 @@
       var placement = cta && cta.getAttribute && cta.getAttribute('data-sh-inquiry-cta');
       if (!privateContext() && ['construction-result', 'construction-article', 'draw-interest-review', 'management-build', 'management-purchase', 'broker-introduction', 'sba-building',
         'home-hero', 'home-proof', 'builder-hero', 'builder-proof', 'builder-example', 'builder-detailed',
+        'review-lot', 'review-land', 'review-starts', 'home-build', 'home-purchase',
         'article-footer', 'calculator-footer', 'product-inquiry'].indexOf(placement) !== -1) {
         analyticsOnly('inquiry_cta_click', { placement: placement, page_path: safePublicPath(window.location.pathname), language: document.documentElement.lang || 'en' });
       }

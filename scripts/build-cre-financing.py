@@ -203,6 +203,11 @@ def build(slug, lang, c):
             if es else
             f'<p>Use the same budget to <a href="{offers}">compare two construction term sheets</a>, then <a href="{draws}">calculate cash needed between draws</a>.</p>'
         )
+    if slug == 'spec-home-construction-loans':
+        presale = prefix + '/blog/spec-home-construction-loans-without-presales'
+        label = '¿Qué cambia si no hay preventa?' if es else 'What changes when you build without a presale?'
+        review = 'Revisar mis próximas tres obras' if es else 'Review my next three starts'
+        scenario = scenario.replace('</div></section>', f'<div class="cre-hero-actions"><a class="btn-primary" data-sh-inquiry-cta="builder-example" href="#quick-inquiry">{review}</a><a class="btn-quiet" href="{presale}">{label}</a></div></div></section>')
     process = f'<section class="cre-section"><div class="wrap"><h2>{e(c["process_title"])}</h2><div class="cre-grid">{cards(c["process"])}</div>{comparison_tools}</div>{balance}</section>'
     documents = f'<section class="cre-section cre-tint"><div class="wrap cre-docs"><div><h2>{e(c["docs_title"])}</h2><ul class="cre-checklist">' + ''.join('<li>' + e(item) + '</li>' for item in c['docs']) + f'</ul></div><aside class="cre-note"><h3>{e(c["exclusions_title"])}</h3><p>{e(c["exclusions"])}</p></aside></div></section>'
     questions = f'<section class="cre-section" id="questions"><div class="wrap"><h2>{"Preguntas antes de comenzar" if es else "Questions before you start"}</h2>' + ''.join(f'<details class="cre-faq"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in c['faqs']) + '</div></section>'

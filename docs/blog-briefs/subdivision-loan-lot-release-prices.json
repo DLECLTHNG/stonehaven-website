@@ -31,7 +31,7 @@
       {
         "h": "A hypothetical sale shows the difference"
       },
-      "Imagine a 20-lot subdivision with a $2,000,000 outstanding development balance. For this simplified example, there are no future loan advances. Equal allocation would suggest $100,000 of debt per lot. Suppose instead the agreement requires $125,000 of principal repayment for each lot sold, subject to the remaining balance and any final payoff requirements. These are invented teaching numbers, not Stonehaven program terms.",
+      "Imagine a 20-lot subdivision with a $2,000,000 outstanding development balance. For this simplified example, there are no future loan advances. Equal allocation would suggest $100,000 of debt per lot. Suppose instead the agreement requires $125,000 of principal repayment for each lot sold, subject to the remaining balance and any final payoff requirements. These are invented teaching numbers, not Stonehaven program terms. A $180,000 sale less $9,000 in costs and $125,000 to release the lot leaves $46,000. That is $14,000 short of a $60,000 start. If you break ground first and the lot closes two months late, $3,000 a month in extra costs means finding $66,000 before the sale. After closing, $20,000 is still uncovered.",
       "<div id=\"builder-worksheet\"></div>",
       "<div id=\"builder-review-placement\"></div>",
       "<table id=\"lot-release-table\"><caption>Illustrative cash movement from one lot sale</caption><thead><tr><th scope=\"col\">Item</th><th scope=\"col\">Amount</th></tr></thead><tbody><tr><td>Gross lot sale proceeds</td><td>$180,000</td></tr><tr><td>Assumed selling and closing costs</td><td>($9,000)</td></tr><tr><td>Required principal release payment</td><td>($125,000)</td></tr><tr><td>Cash remaining before other obligations</td><td>$46,000</td></tr></tbody></table>",
@@ -112,7 +112,7 @@
       {
         "h": "Una venta hipotética muestra la diferencia"
       },
-      "Imagine una subdivisión de 20 lotes con saldo de desarrollo de $2,000,000. Para simplificar, no habrá futuros desembolsos. Una distribución uniforme sugeriría $100,000 de deuda por lote. Sin embargo, suponga que el contrato exige $125,000 de principal por lote vendido, sujeto al saldo restante y los requisitos finales de liquidación. Son cifras didácticas inventadas, no términos de un programa de Stonehaven.",
+      "Imagine una subdivisión de 20 lotes con saldo de desarrollo de $2,000,000. Para simplificar, no habrá futuros desembolsos. Una distribución uniforme sugeriría $100,000 de deuda por lote. Sin embargo, suponga que el contrato exige $125,000 de principal por lote vendido, sujeto al saldo restante y los requisitos finales de liquidación. Son cifras didácticas inventadas, no términos de un programa de Stonehaven. Una venta de $180,000 menos $9,000 en gastos y $125,000 por la liberación deja $46,000. Faltan $14,000 para iniciar una obra de $60,000. Si empieza antes de vender y el cierre tarda dos meses más, con $3,000 mensuales de gastos adicionales necesitará $66,000 antes de vender. Tras el cierre aún faltarán $20,000.",
       "<div id=\"builder-worksheet\"></div>",
       "<div id=\"builder-review-placement\"></div>",
       "<table id=\"lot-release-table\"><caption>Movimiento ilustrativo del efectivo de una venta</caption><thead><tr><th scope=\"col\">Concepto</th><th scope=\"col\">Importe</th></tr></thead><tbody><tr><td>Precio bruto de venta del lote</td><td>$180,000</td></tr><tr><td>Gastos supuestos de venta y cierre</td><td>($9,000)</td></tr><tr><td>Pago exigido a principal para liberación</td><td>($125,000)</td></tr><tr><td>Efectivo antes de otras obligaciones</td><td>$46,000</td></tr></tbody></table>",
@@ -166,7 +166,7 @@
     ]
   },
   "contentRevision": {
-    "updated": "2026-12-08",
+    "updated": "2026-12-20",
     "citations": [
       "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
       "https://www.occ.treas.gov/news-issuances/bulletins/2005/bulletin-2005-32.html"
