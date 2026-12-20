@@ -27,6 +27,7 @@
       {
         "h": "From signing to your first draw"
       },
+      "Working toward a payment deadline? <a href=\"/heloc#callback\" data-sh-inquiry-cta=\"product-inquiry\">Ask about timing for your HELOC</a>. Stonehaven takes inquiries for lines of $50,000 or more with a credit score of at least 640. Have your estimated home value and mortgage balance handy.",
       "<ol><li><strong>Signing.</strong> Confirm when the line opens and keep the notices and disclosures you receive at closing.</li><li><strong>Cancellation.</strong> For a covered transaction, check the deadline in your notice. The example below shows how to count the days.</li><li><strong>Access to funds.</strong> Ask when the lender can release your first draw and when the transfer or check will clear.</li></ol>",
       {
         "h": "Start with the payment deadline, then work backward"
@@ -94,6 +95,7 @@
       {
         "h": "De la firma al primer retiro"
       },
+      "¿Tiene una fecha límite para pagar? <a href=\"/es/heloc#callback\" data-sh-inquiry-cta=\"product-inquiry\">Consulte los plazos de su HELOC</a>. Stonehaven recibe consultas por líneas de $50,000 o más con puntaje de crédito de al menos 640. Tenga a mano el valor estimado de la vivienda y el saldo hipotecario.",
       "<ol><li><strong>Firma.</strong> Confirme la fecha de apertura de la línea y conserve los avisos y documentos del cierre.</li><li><strong>Cancelación.</strong> Si la operación está cubierta, consulte la fecha límite en su aviso. El ejemplo de abajo explica cómo contar los días.</li><li><strong>Disponibilidad.</strong> Pregunte cuándo el prestamista permitirá el primer retiro y cuánto tardará la transferencia o el cheque en estar disponible.</li></ol>",
       {
         "h": "Empiece por la fecha del pago y planifique hacia atrás"
@@ -138,7 +140,7 @@
     ]
   },
   "contentRevision": {
-    "updated": "2026-11-20",
+    "updated": "2026-12-20",
     "citations": [
       "https://www.consumerfinance.gov/rules-policy/regulations/1026/15/",
       "https://www.consumerfinance.gov/rules-policy/regulations/1026/2/",

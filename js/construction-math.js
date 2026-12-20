@@ -43,7 +43,18 @@
     if (!Number.isFinite(scheduled + delay)) return null;
     return {monthly: monthly, scheduled: scheduled, delay: delay, total: scheduled + delay};
   }
-  var api = {size: size, stress: stress, drawInterest: drawInterest};
+  // The gap is already committed. Front only invoices that are part of the
+  // modeled reimbursable build allocation, excluding the site or its payoff.
+  function beforeDraw(result, first, next) {
+    if (!result || ![first, next, result.gap, result.remaining, result.loan, result.need]
+        .every(n => Number.isFinite(n) && n >= 0 && Number.isSafeInteger(Math.round(n * 100)))) return null;
+    const cents = n => Math.round(n * 100);
+    const available = Math.max(0, cents(result.loan) - cents(result.need - result.remaining));
+    const advance = cents(first), delayed = advance + cents(next), gap = cents(result.gap);
+    if (delayed > available || !Number.isSafeInteger(gap + delayed)) return null;
+    return {gap:gap / 100, advance:advance / 100, base:(gap + advance) / 100, late:(gap + delayed) / 100};
+  }
+  var api = {beforeDraw: beforeDraw, size: size, stress: stress, drawInterest: drawInterest};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SH_CONSTRUCTION = api;
 })(typeof window !== 'undefined' ? window : globalThis);

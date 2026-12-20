@@ -24,6 +24,7 @@
     ],
     "body": [
       "To estimate working capital, list each bill on the day you pay it and each net draw on the day you expect the money. The lowest running cash balance shows how much extra cash you may need. Try the same schedule with a delayed inspection.",
+      "Already partway through a build? Keep paid bills separate from the cost to finish. If $420,000 of work remains, $380,000 is still available for that work and a separate $25,000 invoice is unpaid, the shortfall is $65,000. Check whether the prior invoice is in the remaining budget before adding it. A later draw can increase the cash needed temporarily.",
       "<div id=\"builder-worksheet\"></div>",
       "<div id=\"builder-review-placement\"></div>",
       {
@@ -98,6 +99,7 @@
     ],
     "body": [
       "Para calcular el capital de trabajo, anote las facturas el día que las paga y cada desembolso neto el día que espera cobrarlo. El saldo más bajo indica cuánto efectivo adicional podría necesitar. Pruebe el mismo calendario con una inspección tardía.",
+      "¿La obra ya está en marcha? Separe los pagos hechos del costo de terminar. Si quedan $420,000 de trabajo, hay $380,000 disponibles y debe una factura adicional de $25,000, faltan $65,000. Antes de sumar esa factura confirme que no esté incluida en el presupuesto pendiente. Una demora puede elevar temporalmente el efectivo necesario.",
       "<div id=\"builder-worksheet\"></div>",
       "<div id=\"builder-review-placement\"></div>",
       {
@@ -152,7 +154,7 @@
     ]
   },
   "contentRevision": {
-    "updated": "2026-12-08",
+    "updated": "2026-12-20",
     "citations": [
       "https://help.aiacontracts.com/hc/en-us/articles/1500009387461-summary-g702-1992-application-and-certificate-for-payment",
       "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf"

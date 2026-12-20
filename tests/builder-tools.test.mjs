@@ -64,3 +64,15 @@ test('reject impossible reimbursements, bad schedules and invalid assumptions', 
   for (const args of [[0,0,0,[]],[0,0,-1,phases],[0,101,0,phases],[0,0,0,Array(13).fill(phases[0])]])
     assert.equal(workingCapital(...args),null);
 });
+
+test('late sale needs the first allocation before closing, without counting it again after closing', () => {
+  const {lateSale}=createRequire(import.meta.url)('../js/builder-math.js');
+  const first=subdivision(2000000,Array(20).fill(lot)).schedule[0];
+  assert.deepEqual(lateSale(first,2,3000),{before:66000,carry:6000,gap:20000});
+  assert.equal(lateSale(first,0,3000).gap,14000);
+  const changed=subdivision(2000000,[{...lot,start:10000},lot]).schedule[0];
+  assert.equal(lateSale(changed,2,3000).gap,0);
+  assert.equal(lateSale(changed,2,3000).before,16000);
+  for (const [months,bill] of [[-1,0],[2,-1],[0.1,50],[121,200],[NaN,0],[2,Infinity]])
+    assert.equal(lateSale(first,months,bill),null);
+});

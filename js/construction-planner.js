@@ -10,15 +10,33 @@
   var include = document.getElementById('include-estimate');
   var summary = document.getElementById('estimate-summary');
   var preview = document.getElementById('estimate-preview');
+  // Example presets never become applicant data. Restrict the optional
+  // attachment to a changed estimate and clear permission when it changes.
+  function signature() {
+    return JSON.stringify([node('mode').value].concat(fields.map(key => {
+      if (key === 'payoff' && node('mode').value !== 'owned') return 0;
+      return node(key).valueAsNumber;
+    })));
+  }
+  const original = signature();
+  let preset, last;
   function updateShare(result, inputs) {
     if (!include) return;
-    if (!result) include.checked = false;
+    const current = signature();
+    const changed = current !== original && current !== preset;
+    // An explicit attachment is a planning scenario, including any untouched
+    // assumptions. Keep the visible summary within the intake field limit.
+    if (!result || !changed || current !== last) include.checked = false;
+    last = current;
+    include.disabled = !changed;
+    document.getElementById('estimate-help').hidden = changed;
     document.getElementById('estimate-choice').hidden = !result;
     preview.hidden = !include.checked;
     summary.disabled = !include.checked;
     summary.value = '';
     if (!include.checked) return;
     var figures = [
+      [es ? 'Estimación ilustrativa' : 'Planning assumptions', es ? 'por verificar' : 'to verify'],
       [es ? 'Terreno' : 'Land', node('mode').selectedOptions[0].textContent],
       [es ? 'Base del terreno' : 'Land basis', money.format(inputs.land)],
       [es ? 'Deuda existente' : 'Payoff', money.format(inputs.payoff)],
@@ -28,6 +46,10 @@
       [es ? 'Capital faltante' : 'Funding gap', money.format(result.gap)]
     ];
     summary.value = figures.map(function (item) { return item.join(': '); }).join(' · ');
+    if (summary.value.length > 300) {
+      summary.value = (es ? 'Estimación por verificar' : 'Planning assumptions to verify') + ' · ' +
+        figures.slice(-2).map(item => item.join(': ')).join(' · ');
+    }
   }
   function trackEdit(event) {
     if (event && event.isTrusted && !used && typeof window.shTrack === 'function') {
@@ -47,6 +69,14 @@
     node('stress').hidden = !result;
     node('error').hidden = !!result;
     updateShare(result, p);
+    const timingValid = window.shDrawTiming(result);
+    node('timing-link').hidden = !result;
+    show('takeaway', !result ? (es ? 'También puede pedir una revisión sin enviar cifras.' : 'You can request a review without sharing figures.') :
+      (result.gap > 0
+        ? (es ? 'El déficit de ' + money.format(result.gap) + ' no incluye facturas que anticipe antes del reembolso.' :
+          'The ' + money.format(result.gap) + ' gap excludes bills you may have to advance before reimbursement.')
+        : (es ? 'El presupuesto está cubierto en este ejemplo. Quizá deba adelantar la primera factura.' :
+          'The modeled budget is covered. You may still need to pay the first invoice before reimbursement.')));
     if (!result) return;
     ['cost', 'remaining', 'need', 'byCost', 'byValue', 'loan', 'gap', 'landEquity'].forEach(function (key) { show(key, money.format(result[key])); });
     node('land-equity-row').hidden = p.mode !== 'owned';
@@ -59,7 +89,7 @@
     });
     // Only a generic, consent-aware engagement event. No entered amounts,
     // contact data, query strings, storage or automatic lead transmission.
-    trackEdit(event);
+    if (timingValid || !event || !event.target.closest('.cash-timing')) trackEdit(event);
   }
   var drawPanel = document.getElementById('draw-interest');
   if (drawPanel) {
@@ -86,21 +116,30 @@
   panel.querySelectorAll('input,select').forEach(function (input) { input.addEventListener('input', calc); input.addEventListener('change', calc); });
   if (include) include.addEventListener('change', function () { calc(); });
   var example = new URLSearchParams(window.location.search).get('example');
-  if (example === 'owned-land') {
-    var owned = {land:600000, payoff:200000, hard:1050000, soft:200000, contingency:100000,
-      finance:50000, excluded:0, value:3000000, ltc:80, ltv:65};
-    fields.forEach(function (key) { node(key).value = owned[key]; });
-    node('mode').value = 'owned';
-    node('preset').hidden = false;
+  if (example === 'owned-land' || example === 'purchase') {
     document.querySelectorAll('a[hreflang][href*="construction-loan-calculator"], a.lang-opt').forEach(function (link) {
       var destination = new URL(link.href);
-      destination.searchParams.set('example', 'owned-land');
+      destination.searchParams.set('example', example);
       link.href = destination.pathname + destination.search + destination.hash;
     });
+  }
+  if (example === 'purchase') {
+    node('mode').value = 'purchase';
+    preset = signature();
+  }
+  if (example === 'owned-land') {
+    var owned = {land:600000, payoff:200000, hard:1050000, soft:200000, contingency:100000,
+      finance:50000, excluded:35000, value:3000000, ltc:80, ltv:65};
+    fields.forEach(function (key) { node(key).value = owned[key]; });
+    node('mode').value = 'owned';
+    preset = signature();
+    node('preset').hidden = false;
+
     node('defaults').addEventListener('click', function () {
       fields.forEach(function (key) { node(key).value = node(key).defaultValue; });
       node('mode').value = 'owned';
       node('preset').hidden = true;
+      document.querySelectorAll('#first-draw input').forEach(input => { input.value = input.defaultValue; });
       node('mode').focus();
       var url = new URL(window.location.href);
       url.searchParams.delete('example');
@@ -116,4 +155,5 @@
     });
   }
   calc();
+  window.addEventListener('pageshow', () => { if (include) include.checked = false; calc(); });
 })();

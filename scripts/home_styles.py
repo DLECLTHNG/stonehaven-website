@@ -40,7 +40,9 @@ def bundle(text, path, root):
     compact = re.sub(r'\s+', ' ', compact)
     compact = re.sub(r'\s*([{};])\s*', r'\1', compact).strip()
     head = head.replace('<!-- HOME-STYLES -->', '<style id="home-styles" data-version="'+version+'">'+compact+'</style>')
-    body = body.replace('site-config.js?v=6', 'site-config.js?v=7').replace('funnel.js?v=15', 'funnel.js?v=17')
+    funnel_version = hashlib.sha256((root/'js/funnel.js').read_bytes()).hexdigest()[:12]
+    body = body.replace('site-config.js?v=6', 'site-config.js?v=7')
+    body = re.sub(r'funnel\.js\?v=\d+', 'funnel.js?v='+funnel_version, body)
     body = body.replace('<script src="js/site-config', '<script src="/js/home-vendors.js?v=1" defer></script>\n<script src="js/site-config')
     body = body.replace('<script src="../js/site-config', '<script src="/js/home-vendors.js?v=1" defer></script>\n<script src="../js/site-config')
     return head+'</head>'+body

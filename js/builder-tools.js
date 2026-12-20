@@ -28,6 +28,7 @@
     let note = notes[result.binding];
     if (result.loan < p.payoff) note += t(' Cash needed for the payoff alone is ', ' Solo para liquidar la deuda necesitaría ') + format(p.payoff - result.loan) + '.';
     write('le-comment', note);
+    window.shDrawTiming(result);
     return true;
   }
 
@@ -113,6 +114,16 @@
       t('Sale proceeds cover the modeled allocations. ', 'Los ingresos cubren los importes previstos. ');
     const payoff = result.paidOffAt ? t('The loan is paid off at sale ', 'La deuda se liquida en la venta ') + result.paidOffAt + '.' : '';
     write('lr-comment', peak + payoff);
+    const first = result.schedule[0];
+    const timing = window.SH_BUILDER.lateSale(first, read('lr-delay'), read('lr-carry'));
+    el('lr-warning').hidden = !!timing;
+    el('late-sale').querySelectorAll('dl').forEach(row => { row.hidden = !timing; });
+    if (timing) {
+      write('lr-ontime', format(Math.max(0, -first.cash)));
+      write('lr-extra', format(timing.carry));
+      write('lr-before', format(timing.before));
+      write('lr-after', format(timing.gap));
+    }
     const rows = document.createDocumentFragment();
     result.schedule.forEach((sale, index) => {
       const tr = document.createElement('tr');
@@ -165,7 +176,7 @@
         row.disabled = row.hidden = i >= read('wc-count');
       });
     }
-    const inputsValid = Array.from(panel.querySelectorAll('input')).every(input => input.validity.valid);
+    const inputsValid = Array.from(panel.querySelectorAll('input')).every(input => input.closest('.cash-timing') || input.validity.valid);
     if (select) {
       select.disabled = !inputsValid;
       el('lr-up').disabled = !inputsValid || select.selectedIndex <= 0;
@@ -174,7 +185,9 @@
     const valid = inputsValid && calculate();
     results.hidden = !valid;
     error.hidden = valid;
-    if (valid && event && event.isTrusted && event.target !== select) {
+    const timing = event && event.target.closest('.cash-timing');
+    if (valid && event && event.isTrusted && event.target !== select &&
+        (!timing || timing.querySelector('[id$="-warning"]').hidden)) {
       document.dispatchEvent(new CustomEvent('sh-builder-edit'));
     }
   }
@@ -201,6 +214,13 @@
     }
     el('lr-up').addEventListener('click', event => move(-1, event));
     el('lr-down').addEventListener('click', event => move(1, event));
+  }
+  if (el('tc-print')) {
+    el('tc-print').addEventListener('click', () => {
+      document.body.classList.add('print-offers');
+      window.print();
+    });
+    window.addEventListener('afterprint', () => document.body.classList.remove('print-offers'));
   }
   panel.addEventListener('input', update);
   el('bt-reset').addEventListener('click', () => {

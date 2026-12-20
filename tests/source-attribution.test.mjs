@@ -552,3 +552,18 @@ test('same-page worksheet edits are counted once and respect privacy controls',a
     assert.ok(!JSON.stringify(p.meta).includes('construction_tool_used'));
   }
 });
+
+test('only an accepted, opted-in calculator inquiry can flag estimate sharing and no figures reach pixels', async () => {
+  for (const [enabled,gpc] of [[false,false],[true,false],[true,true]]) {
+    const p=page({url:'https://stonehavencre.com/construction-loan-calculator?example=owned-land',gpc,
+      formAttrs:{'data-sh-form':'quick-construction-loan-calculator'},fields:{estimate_summary:'Funding gap $113,123'}});
+    p.fields.estimate_summary.disabled=!enabled;
+    p.start();p.submit();await flush();
+    assert.equal(p.extra().estimate_summary,enabled?'Funding gap $113,123':undefined);
+    const accepted=p.events.find(e=>e[1]==='generate_lead');
+    assert.equal(accepted[2].estimate_shared,enabled&&!gpc?'yes':undefined);
+    assert.doesNotMatch(JSON.stringify(p.events.filter(e=>e[1]==='inquiry_started')),/estimate_shared/);
+    assert.doesNotMatch(JSON.stringify([p.meta,p.ads,p.events]),/113,123/);
+    assert.doesNotMatch(JSON.stringify([p.meta,p.ads]),/estimate_shared/);
+  }
+});

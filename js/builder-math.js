@@ -6,6 +6,16 @@
   }
   function cents(amount) { return Math.round(amount * 100); }
 
+  // Sale proceeds are unavailable until closing. Count the first start once.
+  function lateSale(first, months, monthly) {
+    if (!first || ![first.cash, first.net].every(Number.isFinite) || !dollars(monthly) ||
+        !Number.isInteger(months) || months < 0 || months > 120) return null;
+    const carry = months * cents(monthly);
+    const before = cents(first.net) - cents(first.cash) + carry;
+    if (!Number.isSafeInteger(before) || before < 0) return null;
+    return {before:before / 100, carry:carry / 100, gap:Math.max(0,carry - cents(first.cash)) / 100};
+  }
+
   function subdivision(debt, lots) {
     if (!dollars(debt) || !Array.isArray(lots) || !lots.length || lots.length > 500) return null;
     var outstanding = cents(debt);
@@ -84,7 +94,7 @@
     return {gap:Math.abs(low) / 100, peakDay, held:held / 100, end:balance / 100, schedule};
   }
 
-  var api = {workingCapital: workingCapital, subdivision: subdivision, proposal: proposal};
+  var api = {lateSale: lateSale, workingCapital: workingCapital, subdivision: subdivision, proposal: proposal};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SH_BUILDER = api;
 })(typeof window !== 'undefined' ? window : globalThis);

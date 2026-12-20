@@ -250,16 +250,12 @@
           [
             "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
             "OCC: Commercial Real Estate Lending handbook"
-          ],
-          [
-            "https://occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
-            "OCC, Commercial Real Estate Lending handbook"
           ]
         ],
         "form_title": "Tell us about your construction project",
         "form_prefix": "Construction financing inquiry",
         "default_type": "Ground-up construction",
-        "updated": "2026-12-13",
+        "updated": "2026-12-20",
         "cash_plan": {
           "title": "How much cash do I need if I already own the land?",
           "intro": "Owned land can support the equity contribution, but it does not pay an invoice. Separate the funding gap for the whole project from cash needed at closing and cash needed between draws. This hypothetical example assumes free-and-clear land, no cash out and no other financing.",
@@ -597,17 +593,13 @@
         "sources": [
           [
             "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
-            "OCC: Commercial Real Estate Lending handbook"
-          ],
-          [
-            "https://occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
             "OCC, Manual de supervisión de crédito inmobiliario comercial (en inglés)"
           ]
         ],
         "form_title": "Cuéntenos sobre su proyecto de construcción",
         "form_prefix": "Construction financing inquiry",
         "default_type": "Ground-up construction",
-        "updated": "2026-12-13",
+        "updated": "2026-12-20",
         "cash_plan": {
           "title": "¿Cuánto efectivo necesito si ya tengo el terreno?",
           "intro": "El terreno puede contar como aportación, pero no paga una factura. Separe el faltante total del proyecto, el efectivo al cierre y el efectivo entre desembolsos. Este ejemplo hipotético supone un terreno libre de deuda, sin retiro de efectivo ni otro financiamiento.",
@@ -1403,7 +1395,7 @@
     },
     "land-development-loans": {
       "en": {
-        "updated": "2026-12-08",
+        "updated": "2026-12-20",
         "title": "Subdivision & Horizontal Development Loans | Stonehaven",
         "description": "Plan subdivision financing from land purchase through grading, roads and utilities. Model lot releases and check cash needs before the first home starts.",
         "name": "Subdivision and land development loans",
@@ -1666,7 +1658,7 @@
         "answer_heading": "What does a horizontal development loan cover?"
       },
       "es": {
-        "updated": "2026-12-08",
+        "updated": "2026-12-20",
         "title": "Financiamiento de terrenos y urbanización | Stonehaven",
         "description": "Planifique la compra del terreno, la nivelación, las vías y los servicios. Simule liberaciones de lotes y calcule el efectivo para iniciar las viviendas.",
         "name": "Préstamos de urbanización",
@@ -1931,7 +1923,7 @@
     },
     "spec-home-construction-loans": {
       "en": {
-        "updated": "2026-12-08",
+        "updated": "2026-12-20",
         "default_type": "Multiple spec homes",
         "sources": [
           [
@@ -2037,7 +2029,7 @@
           ]
         ],
         "scenario_analysis": [
-          "Two starts leave $300,000 of costs outside the line, before any credit for land equity. The third allocation exceeds the line limit by $150,000. Increasing the dollar limit alone would still leave the two-home restriction in place.",
+          "One start needs $150,000 beyond its $450,000 allocation. Three would need $450,000 of builder funds even if all three allocations were available. Two starts leave $300,000 of costs outside the line, before any credit for land equity. The third allocation exceeds the line limit by $150,000. Increasing the dollar limit alone would still leave the two-home restriction in place.",
           "If the first closing slips two months and that house costs $4,000 a month to carry, allow another $8,000. Ask whether to delay the third foundation until the payoff clears and the next start is approved."
         ],
         "process_title": "How we review your pipeline",
@@ -2101,7 +2093,7 @@
         "answer_heading": "Can I finance several homes before they sell?"
       },
       "es": {
-        "updated": "2026-12-08",
+        "updated": "2026-12-20",
         "default_type": "Multiple spec homes",
         "sources": [
           [
@@ -2207,7 +2199,7 @@
           ]
         ],
         "scenario_analysis": [
-          "Con dos obras quedan $300,000 de costos fuera de la línea antes de considerar el capital del terreno. La tercera asignación excede el límite en $150,000. Aunque aumente el monto, aún se aplicaría el máximo de dos casas.",
+          "Una obra requiere $150,000 además del crédito de $450,000. Tres necesitarían $450,000 de capital propio incluso si se autorizaran las tres asignaciones. Con dos obras quedan $300,000 de costos fuera de la línea antes de considerar el capital del terreno. La tercera asignación excede el límite en $150,000. Aunque aumente el monto, aún se aplicaría el máximo de dos casas.",
           "Si el primer cierre se retrasa dos meses y mantener la vivienda cuesta $4,000 al mes, reserve otros $8,000. Evalúe aplazar la tercera cimentación hasta liquidar la deuda y recibir autorización."
         ],
         "process_title": "Cómo revisamos su programa de obras",

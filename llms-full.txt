@@ -15,13 +15,15 @@ Stonehaven Lending · Mortgage brokerage
 ## Real estate financing,
 from the ground up.
 
-Financing for builders, property investors and homebuyers. Work with our team from the first site review through closing.
+Financing for builders, property investors and homebuyers. Our commercial team reviews project budgets. Mortgage advisors guide home purchases.
 
 Discuss your project  (https://stonehavencre.com/#inquire) Explore financing  (https://stonehavencre.com/#lines)
 
  Financing
 
 ### What are you financing?
+
+Review my build budget  (https://stonehavencre.com/commercial/construction-loans#quick-inquiry)  Plan a high-value purchase  (https://stonehavencre.com/residential/jumbo-loans#quick-inquiry)
 
 #### Ground-up construction (https://stonehavencre.com/commercial/construction-loans)
 
@@ -469,7 +471,7 @@ Ground-up construction · Teardown and rebuild
 
 Already own the land or buying a lot? We help you work out what you need at closing and before the first draw, from a single spec home to a phased development.
 
-Discuss my ground-up build (https://stonehavencre.com/commercial/construction-loans#quick-inquiry) See the numbers (https://stonehavencre.com/commercial/construction-loans#example)
+Review my build budget (https://stonehavencre.com/commercial/construction-loans#quick-inquiry)
 
 Company-reported transaction
 
@@ -693,9 +695,11 @@ Can a DSCR loan pay off the construction loan?
 
 It may be an exit for an eligible completed rental, but it requires separate underwriting. Check rent, expenses, occupancy, value and net refinance proceeds against the construction payoff.
 
-### Review my construction project
+ Construction cash review
 
-Send your name and email. If you have a site, budget or closing date, you can add those details below.
+### How much cash will you need before the first draw?
+
+Our construction team can map cash due at closing, bills you may have to advance and the effect of a delayed draw. Start with your name and email.
 
 Thank you. Your inquiry was submitted.
 
@@ -703,7 +707,23 @@ Our team will review it and respond by your preferred method. This is not an app
 
 Ready with the numbers? Use the detailed review (https://stonehavencre.com/commercial/construction-loans#inquire)  · Book a conversation (https://stonehavencre.com/book?product=Commercial)
 
-Initial inquiry only. Financing is subject to underwriting, documentation and program availability.
+Stonehaven acts as your mortgage broker. This planning review is an estimate. Financing is subject to documentation, underwriting and availability.
+
+ Sample cash review
+
+#### The build is covered. Can you pay the crew?
+
+In this hypothetical build, a $1.6 million loan pays off $200,000 on the land. The remaining $1.4 million covers the build, but the contractor needs payment before reimbursement.
+
+Unfinanced closing costs | $35,000
+
+First invoice advanced | $120,000
+
+Cash before the first draw | $155,000
+
+If another $60,000 invoice falls due first, you need $215,000  until reimbursement. Both invoices are in the build budget. Any required reserves are extra.
+
+ Change the numbers  (https://stonehavencre.com/construction-loan-calculator?example=owned-land#construction-planner)
 
  Project review
 
@@ -768,9 +788,8 @@ Explore →  (https://stonehavencre.com/blog/lot-release-first-construction-draw
 The OCC CRE handbook provides background on budgets, equity, construction controls and repayment. It is bank supervisory guidance, not a Stonehaven program sheet. Examples are illustrative and terms require a project-specific review.
 
 - OCC: Commercial Real Estate Lending handbook (https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf)
-- OCC, Commercial Real Estate Lending handbook (https://occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf)
 
-Updated December 13, 2026. Editorial standards (https://stonehavencre.com/editorial-policy)  · Meet the team (https://stonehavencre.com/management)
+Updated December 20, 2026. Editorial standards (https://stonehavencre.com/editorial-policy)  · Meet the team (https://stonehavencre.com/management)
 
 ### Prepare the next decision
 
@@ -1689,9 +1708,11 @@ How quickly will I hear back?
 
 We aim to provide initial deal feedback in under one hour and follow up by text. Initial feedback is a first look at the scenario, not a lender approval or a commitment to close on a particular date. Include your target closing date so timing is part of the review.
 
-### Discuss my subdivision
+ Construction cash review
 
-Send your name and email. If you have a site, budget or closing date, you can add those details below.
+### Will the next lot sale cover site work?
+
+We can map upcoming site costs against release payments and your next lot closing.
 
 Thank you. Your inquiry was submitted.
 
@@ -1699,7 +1720,7 @@ Our team will review it and respond by your preferred method. This is not an app
 
 Ready with the numbers? Use the detailed review (https://stonehavencre.com/commercial/land-development-loans#inquire)  · Book a conversation (https://stonehavencre.com/book?product=Commercial)
 
-Initial inquiry only. Financing is subject to underwriting, documentation and program availability.
+Stonehaven acts as your mortgage broker. This planning review is an estimate. Financing is subject to documentation, underwriting and availability.
 
  Project review
 
@@ -1750,7 +1771,7 @@ The OCC materials below provide background on bank development-loan review, valu
 - OCC: Commercial Real Estate Lending handbook (https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf)
 - OCC: Residential Tract Development Lending FAQs (https://www.occ.treas.gov/news-issuances/bulletins/2005/bulletin-2005-32.html)
 
-Updated December 8, 2026. Editorial standards (https://stonehavencre.com/editorial-policy)  · Meet the team (https://stonehavencre.com/management)
+Updated December 20, 2026. Editorial standards (https://stonehavencre.com/editorial-policy)  · Meet the team (https://stonehavencre.com/management)
 
 ### Prepare the next decision
 
@@ -1837,9 +1858,11 @@ Unused line capacity | $300,000
 
 Three allocations | $1,350,000
 
-Two starts leave $300,000 of costs outside the line, before any credit for land equity. The third allocation exceeds the line limit by $150,000. Increasing the dollar limit alone would still leave the two-home restriction in place.
+One start needs $150,000 beyond its $450,000 allocation. Three would need $450,000 of builder funds even if all three allocations were available. Two starts leave $300,000 of costs outside the line, before any credit for land equity. The third allocation exceeds the line limit by $150,000. Increasing the dollar limit alone would still leave the two-home restriction in place.
 
 If the first closing slips two months and that house costs $4,000 a month to carry, allow another $8,000. Ask whether to delay the third foundation until the payoff clears and the next start is approved.
+
+Review my next three starts (https://stonehavencre.com/commercial/spec-home-construction-loans#quick-inquiry) What changes when you build without a presale? (https://stonehavencre.com/blog/spec-home-construction-loans-without-presales)
 
 ### How we review your pipeline
 
@@ -1880,9 +1903,11 @@ Can I use equity in my lots?
 
 Ask which land basis is recognized, how existing debt affects it and whether the equity can be applied across lots. You may still need cash between draws.
 
-### Review my next spec builds
+ Construction cash review
 
-Send your name and email. If you have a site, budget or closing date, you can add those details below.
+### Can you start the next home before the first sale?
+
+We can compare one start with several and check what happens if your first sale closes 60 days late.
 
 Thank you. Your inquiry was submitted.
 
@@ -1890,7 +1915,7 @@ Our team will review it and respond by your preferred method. This is not an app
 
 Ready with the numbers? Use the detailed review (https://stonehavencre.com/commercial/spec-home-construction-loans#inquire)  · Book a conversation (https://stonehavencre.com/book?product=Commercial)
 
-Initial inquiry only. Financing is subject to underwriting, documentation and program availability.
+Stonehaven acts as your mortgage broker. This planning review is an estimate. Financing is subject to documentation, underwriting and availability.
 
  Project review
 
@@ -1927,7 +1952,7 @@ These references explain bank review of development and construction risk. The f
 - OCC: Commercial Real Estate Lending handbook (https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf)
 - OCC: Residential Tract Development Lending FAQs (https://www.occ.treas.gov/news-issuances/bulletins/2005/bulletin-2005-32.html)
 
-Updated December 8, 2026. Editorial standards (https://stonehavencre.com/editorial-policy)  · Meet the team (https://stonehavencre.com/management)
+Updated December 20, 2026. Editorial standards (https://stonehavencre.com/editorial-policy)  · Meet the team (https://stonehavencre.com/management)
 
 ### Plan your next ground-up build
 

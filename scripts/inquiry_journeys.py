@@ -1,6 +1,7 @@
 """Short, optional first-contact paths and reported-deal context on existing pages."""
 from html import escape
 from builder_tools import GUIDES as TOOL_GUIDES
+from construction_review import review_routes, review_example
 import re
 
 RESERVE_GUIDE = '/blog/construction-loan-interest-reserve-vs-contingency'
@@ -40,32 +41,52 @@ def quick_form(product,purpose,es,path,full):
  if guide:
   source = 'quick-' + ('es-' if es else '') + 'construction-' + guide
  builder = calculator or guide is not None or path.endswith(('/commercial/construction-loans','/commercial/spec-home-construction-loans','/commercial/land-development-loans'))
- heading = t('Review my construction project','Revisar mi proyecto de construcción') if builder else t('Discuss your financing','Hablemos de su financiamiento')
- intro = (t('Send your name and email. If you have a site, budget or closing date, you can add those details below.',
-            'Envíe su nombre y correo. Si ya tiene un terreno, un presupuesto o una fecha de cierre, puede añadir esos detalles abajo.') if builder else
-          escape(purpose) + '. ' + t('Start with your name and email. Deal details are optional; we will review your inquiry and explain the next step.','Empiece con su nombre y correo. Los detalles son opcionales; revisaremos su consulta y explicaremos el siguiente paso.'))
+ service = path.endswith('/commercial/construction-loans')
+ submit = t('Send my inquiry','Enviar mi consulta')
+ heading = t('Discuss your financing','Hablemos de su financiamiento')
+ intro = escape(purpose) + '. ' + t('Start with your name and email. Deal details are optional; we will review your inquiry and explain the next step.','Empiece con su nombre y correo. Los detalles son opcionales; revisaremos su consulta y explicaremos el siguiente paso.')
  about_label = t('What would you like to finance?','¿Qué desea financiar?')
+ if builder:
+  submit = t('Review my build budget', 'Revisar mi presupuesto')
+  heading = t('How much cash will you need before the first draw?', '¿Cuánto efectivo necesitará antes del primer desembolso?')
+  intro = t('Our construction team can map cash due at closing, bills you may have to advance and the effect of a delayed draw. Start with your name and email.',
+            'Nuestro equipo puede estimar cuánto necesitará al cierre, qué pagos deberá adelantar y cómo le afectaría una demora. Empiece con su nombre y correo.')
+  note = t('Stonehaven acts as your mortgage broker. This planning review is an estimate. Financing is subject to documentation, underwriting and availability.',
+           'Stonehaven actúa como intermediario hipotecario. La revisión es una estimación. El financiamiento depende de la documentación, la evaluación y la disponibilidad.')
+  about_label = t('Where are you building? Tell us about the lot, rough budget and target start date.', '¿Dónde va a construir? Cuéntenos sobre el terreno, el presupuesto y la fecha de inicio.')
+ if calculator:
+  heading = t('Check my cash before the first draw', 'Revisar mi efectivo antes del primer desembolso')
+  intro = t('We can check your funding gap against the first contractor payment and an inspection delay. You can request a review without sharing your figures.',
+            'Podemos comparar el déficit con la primera factura y una demora en la inspección. Puede pedir la revisión sin enviar sus cifras.')
  if guide == 'draw-gap':
-  heading = t('Review my draw schedule', 'Revisar mi calendario de desembolsos')
-  intro = t('We can help you check which bills come due before the next draw and how to plan for a delay.', 'Le ayudamos a revisar qué facturas vencen antes del próximo desembolso y cómo prever una demora.')
+  heading = t('Which bills come due first?', '¿Qué facturas vencen primero?')
+  submit = t('Review my draw schedule', 'Revisar mis desembolsos')
+  intro = t('We can check your invoice dates against inspections, holdbacks and expected reimbursements.', 'Podemos comparar las fechas de pago con las inspecciones, las retenciones y los reembolsos previstos.')
   about_label = t('Where is the build and when do you expect the next payment and draw?', '¿Dónde está la obra y cuándo prevé el próximo pago y desembolso?')
  if path.endswith('/commercial/spec-home-construction-loans'):
-  heading = t('Review my next spec builds', 'Revisar mis próximas obras sin preventa')
+  heading = t('Can you start the next home before the first sale?', '¿Puede empezar la próxima casa antes de la primera venta?')
+  submit = t('Review my next three starts', 'Revisar mis próximas tres obras')
+  intro = t('We can compare one start with several and check what happens if your first sale closes 60 days late.', 'Podemos comparar una sola obra con varias y revisar qué pasa si la primera venta se retrasa 60 días.')
   about_label = t('Where are the lots, how many homes will overlap and when do you want to start?', '¿Dónde están los lotes, cuántas obras coincidirán y cuándo quiere empezar?')
  if path.endswith('/commercial/land-development-loans'):
-  heading = t('Discuss my subdivision', 'Consultar sobre mi subdivisión')
+  heading = t('Will the next lot sale cover site work?', '¿La próxima venta cubrirá la urbanización?')
+  submit = t('Review my subdivision', 'Revisar mi subdivisión')
+  intro = t('We can map upcoming site costs against release payments and your next lot closing.', 'Podemos comparar los costos de urbanización con los pagos de liberación y la próxima venta de lotes.')
   about_label = t('Where is the site, how many lots are planned and which approvals are in hand?', '¿Dónde está el terreno, cuántos lotes prevé y qué autorizaciones tiene?')
  if guide == 'lot-release':
-  heading = t('Review my subdivision financing', 'Revisar el financiamiento de mi subdivisión')
-  intro = t('We can review your release payments and the cash you need to start the next homes.', 'Podemos revisar los pagos de liberación y el efectivo que necesita para iniciar las próximas viviendas.')
+  heading = t('Plan the next start around your lot sales', 'Planifique la obra según sus ventas de lotes')
+  submit = t('Review my release schedule', 'Revisar mi calendario de liberaciones')
+  intro = t('We can check what each closing leaves for construction and how a delayed sale affects your next start.', 'Podemos revisar cuánto queda para construir tras cada cierre y cómo afectaría una demora a la siguiente obra.')
   about_label = t('Where is the project, how many lots are left and when is the next sale?', '¿Dónde está el proyecto, cuántos lotes quedan y cuándo es la próxima venta?')
  if guide == 'owned-land':
-  heading = t('Review my land equity and build budget', 'Revisar mi terreno y el presupuesto de obra')
-  intro = t('Ask us how the land payoff could affect the cash you need to break ground.', 'Consúltenos cómo influye la deuda del terreno en el efectivo para iniciar la obra.')
-  about_label = t('Where are you building, what do you owe on the land and when do you plan to start?', '¿Dónde construirá, cuánto debe por el terreno y cuándo piensa empezar?')
+  heading = t('How far will your land equity go?', '¿Cuánto cubrirá el capital de su terreno?')
+  submit = t('Review my land equity and payoff', 'Revisar mi terreno y la deuda')
+  intro = t('We can separate the payoff due at closing from the cash you may need to advance for the first contractor invoice.', 'Podemos separar la deuda que debe liquidar al cierre del efectivo que necesitará adelantar para la primera factura.')
+  about_label = t('Where are you building, what must be paid off before demolition or site work, and when do you start?', '¿Dónde construirá, qué deuda debe liquidar antes de la demolición o preparación del terreno y cuándo empieza?')
  if guide == 'term-sheet':
-  heading = t('Review my construction loan offers', 'Revisar mis ofertas de financiamiento')
-  intro = t('We can compare the first advance, draw requirements and financing costs against your schedule.', 'Podemos comparar el anticipo inicial, los requisitos de desembolso y los costos según su calendario.')
+  heading = t('Which offer fits your payment schedule?', '¿Qué oferta se ajusta a sus pagos?')
+  submit = t('Compare my loan offers', 'Comparar mis ofertas')
+  intro = t('Compare the first advance, reserve, fees, draw delays and cost of extending both offers on one calendar. Ask us for a secure way to share documents.', 'Compare el anticipo, la reserva, los cargos, las demoras y el costo de prórroga en un solo calendario. Pídanos un medio seguro para enviar documentos.')
   about_label = t('Where is the project, when do you need to close and which terms are you weighing?', '¿Dónde está el proyecto, cuándo necesita cerrar y qué condiciones está comparando?')
  if guide == 'builder-cash':
   heading = t('How much cash will your build need?', '¿Cuánto efectivo necesitará para su obra?')
@@ -75,6 +96,7 @@ def quick_form(product,purpose,es,path,full):
   about_label = t('Where are you building? Include your estimated build cost and whether you own the lot or plan to buy it.',
                   '¿Dónde va a construir? Indique el costo estimado de la obra y si ya tiene el terreno o piensa comprarlo.')
  if guide == 'interest-reserve':
+  submit = t('Check my interest reserve', 'Revisar mi reserva de intereses')
   heading = t('Review the reserve for my build','Revisar la reserva de mi obra')
   intro = t('Share your name and email. We can review how a later sale or refinance would change your cash needs.',
             'Comparta su nombre y correo. Podemos revisar cuánto efectivo necesitaría si se retrasa la venta o el refinanciamiento.')
@@ -83,12 +105,17 @@ def quick_form(product,purpose,es,path,full):
  estimate = ''
  if calculator:
   estimate = f'''<div id="estimate-choice" class="lf-field full" hidden>
-  <label class="estimate-opt-in"><input type="checkbox" id="include-estimate"/> {t('Include my planning estimate','Incluir mi estimación en la consulta')}</label>
+  <label class="estimate-opt-in"><input type="checkbox" id="include-estimate" autocomplete="off" disabled/> {t('Include my planning estimate','Incluir mi estimación en la consulta')}</label>
+  <small id="estimate-help">{t('Change a project figure to share a sizing estimate. The example and the separate invoice and interest checks stay private.', 'Cambie una cifra del proyecto para compartir la estimación. El ejemplo y los cálculos de facturas e intereses quedan privados.')}</small>
   <div id="estimate-preview" hidden><label for="estimate-summary">{t('Figures included with this inquiry','Cifras que se enviarán con esta consulta')}</label>
   <textarea id="estimate-summary" name="estimate_summary" rows="3" readonly disabled></textarea>
   <a href="#construction-planner">{t('Edit calculator inputs','Editar los datos de la calculadora')}</a></div></div>'''
  booking = '' if guide else f' · <a href="{prefix}/book?product={product}">{t("Book a conversation","Reserve una conversación")}</a>'
- markup = f'''<section class="lead inquiry-quick" id="quick-inquiry"><div class="wrap"><div class="lead-card">
+ example = review_example(t, prefix) if service else ''
+ layout = ' review-pair' if service else ''
+ if builder:
+  eyebrow = '<span class="review-kicker">'+t('Construction cash review','Revisión del efectivo para la obra')+'</span>'
+ markup = f'''<section class="lead inquiry-quick" id="quick-inquiry"><div class="wrap{layout}"><div class="lead-card">
  {eyebrow}<h2>{heading}</h2>
  <p class="sub">{intro}</p>
  <form class="lead-form" data-sh-form="{source}" data-sh-product="{product}" data-sh-event="lead" data-sh-lang="{t('en','es')}" data-sh-about-prefix="{escape(purpose,quote=True)}" method="POST" action="{prefix}/thanks-quote" data-netlify="true" netlify-honeypot="company_website" novalidate>
@@ -99,11 +126,11 @@ def quick_form(product,purpose,es,path,full):
  <div class="lf-field"><label for="quick-contact">{t('How should we reply?','¿Cómo prefiere la respuesta?')}</label><select id="quick-contact" name="contact_preference"><option value="Email">{t('Email','Correo electrónico')}</option><option value="Text">{t('Text message','Mensaje de texto')}</option></select></div>
  <div class="lf-field"{" data-text-contact" if builder else ""}><label for="quick-phone">{t('Mobile number (needed for text)','Celular (necesario para texto)')}</label><input id="quick-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="quick-phone-help"/><small id="quick-phone-help">{t('Optional if you prefer email.','Opcional si prefiere correo.')}</small></div>
  {estimate}<details class="quick-details"><summary>{details}</summary><div class="lf-field"><label for="quick-about">{about_label}</label><textarea id="quick-about" name="about" rows="3" maxlength="1000" aria-describedby="quick-privacy"></textarea><small id="quick-privacy">{t('A location, financing goal or timing is enough. No SSNs, account numbers or private documents.','Basta con ubicación, objetivo o plazo. No incluya SSN, números de cuenta ni documentos privados.')}</small></div></details>
- <div class="lead-actions"><span class="note">{consent} <a href="{prefix}/privacy">{t('Privacy policy','Privacidad')}</a>.</span><button class="lead-submit" type="submit">{t('Request my project review','Solicitar la revisión de mi proyecto') if builder else t('Send my inquiry','Enviar mi consulta')}</button></div>
+ <div class="lead-actions"><span class="note">{consent} <a href="{prefix}/privacy">{t('Privacy policy','Privacidad')}</a>.</span><button class="lead-submit" type="submit">{submit}</button></div>
  </form><div class="lead-success" role="status" aria-live="polite"><div class="ok">{t('Thank you. Your inquiry was submitted.','Gracias. Su consulta fue enviada.')}</div><p>{t('Our team will review it and respond by your preferred method. This is not an approval or a rate quote.','Nuestro equipo la revisará y responderá por el medio elegido. No es una aprobación ni una cotización.')}</p></div>
  <p class="quick-alternatives"><a href="{full}">{t('Ready with the numbers? Use the detailed review','¿Tiene las cifras? Use la revisión detallada')}</a>{booking}</p>
  <p class="quick-note">{note}</p>
- </div></div></section>'''
+ </div>{example}</div></section>'''
  return markup if calculator else block('QUICK',markup)
 
 def evidence(kind,es,cta,level=3):
@@ -163,18 +190,23 @@ def transform(text,path):
   # Primary hero links jump to the short path; detailed tools remain available.
   start=text.index('<main>');end=text.index('</section>',start)
   hero=text[start:end]
-  action_label=('Hablemos de su obra nueva' if es else 'Discuss my ground-up build') if local=='/commercial/construction-loans' else ('Hablemos de su financiamiento' if es else 'Discuss your financing')
+  action_label=('Revisar mi presupuesto' if es else 'Review my build budget') if local=='/commercial/construction-loans' else ('Hablemos de su financiamiento' if es else 'Discuss your financing')
   if local=='/commercial/spec-home-construction-loans':
    action_label='Revisar mis obras' if es else 'Review my spec builds'
   if local=='/commercial/land-development-loans':
    action_label='Revisar mi subdivisión' if es else 'Review my subdivision'
   hero=re.sub(r'(<a class="btn-primary" href=")[^"]+(">).*?(</a>)',lambda m:m[1]+'#quick-inquiry'+m[2]+action_label+m[3],hero,count=1,flags=re.S)
+  if local=='/commercial/construction-loans':
+   hero = re.sub(r'<a class="btn-quiet" href="#example">.*?</a>', '', hero)
   text=text[:start]+hero+text[end:]
   if local in ['/dscr','/dscr/cash-out-refinance','/dscr/bridge-loan-refinance','/commercial/construction-loans']:
    kind='construction' if product=='Commercial' else 'dscr'
    anchor=text.find('id="answer"');anchor=anchor if anchor>=0 else text.index('<main>')
    pos=text.index('</section>',anchor)+len('</section>')
    text=text[:pos]+block('PROOF','<section class="wrap inquiry-proof">'+evidence(kind,es,'#quick-inquiry',level=2)+'</section>')+text[pos:]
+  if local=='/commercial/construction-loans':
+   pos=text.index('</section>',start)+len('</section>')
+   text=text[:pos]+block('ROUTES',review_routes(es))+text[pos:]
   # Insert above the existing detailed form/review, or at the end of main.
   match=re.search(r'<section\b[^>]*id="(?:inquire|enquire|review)"',text)
   pos=match.start() if match else text.index('</main>')

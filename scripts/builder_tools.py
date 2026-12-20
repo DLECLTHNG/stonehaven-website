@@ -1,6 +1,7 @@
 """Render the bilingual worksheets in their existing construction guides."""
 from html import escape
 import re
+from construction_review import timing_fields, offer_sheet
 
 GUIDES = {
     '/blog/ground-up-construction-draw-schedule-cash-flow': 'draw-gap',
@@ -50,6 +51,20 @@ def lot_editor(t):
     <div class="bt-controls"><button type="button" id="lr-up">{t('Sell earlier', 'Vender antes')}</button>
     <button type="button" id="lr-down">{t('Sell later', 'Vender después')}</button></div></details>''', f'''
     {summary}<p id="lr-comment" role="status"></p>
+    <div class="cash-timing" id="late-sale">
+    <h3>{t('Will the first sale fund the next house?', '¿Alcanzará la primera venta para la próxima casa?')}</h3>
+    <p>{t('Test starting before that sale closes. Keep the same first build allocation and add only the extra cost of waiting. This check leaves the sale schedule above unchanged.', 'Pruebe iniciar la obra antes de cerrar la venta. Mantenga el primer aporte y añada solo el costo adicional de la espera. El calendario anterior no cambia.')}</p>
+    <div class="timing-fields">
+    {number('lr-delay', t('Months late', 'Meses de demora'), 2, maximum=120, integer=True)}
+    {number('lr-carry', t('Extra monthly cost ($)', 'Costo mensual adicional ($)'), 3000)}
+    </div>
+    <div class="cash-band" role="status" aria-atomic="true">
+    <dl><div><dt>{t('Shortfall if sold on time', 'Faltante sin demora')}</dt><dd id="lr-ontime"></dd></div>
+    <div><dt>{t('Extra cost of waiting', 'Costo de la espera')}</dt><dd id="lr-extra"></dd></div></dl>
+    <dl class="cash-totals"><div><dt>{t('Needed before late sale','Antes de la venta tardía')}</dt><dd id="lr-before"></dd></div>
+    <div><dt>{t('Shortfall after late sale','Faltante después de vender')}</dt><dd id="lr-after"></dd></div></dl>
+    <p id="lr-warning" hidden>{t('Use 0 to 120 whole months and a nonnegative monthly cost.', 'Use entre 0 y 120 meses enteros y un costo mensual no negativo.')}</p></div>
+    <p class="timing-limit">{t('Assumes the first build allocation is due before the delayed sale, with no new advances. A zero shortfall means the sale covers the modeled costs.', 'El primer aporte vence antes de la venta tardía y no hay nuevos desembolsos. Un faltante de cero significa que la venta cubre los costos previstos.')}</p></div>
     <details><summary>{t('See the sale-by-sale schedule', 'Ver el calendario de ventas')}</summary>
     <div class="bt-scroll" role="region" tabindex="0" aria-label="{t('Lot sales', 'Ventas de lotes')}">
     <table><thead><tr>{''.join('<th scope="col">'+h+'</th>' for h in heads)}</tr></thead><tbody id="lr-sales"></tbody></table></div></details>'''
@@ -60,7 +75,7 @@ def land_editor(t):
         number('le-land', t('Recognized land basis ($)', 'Valor del terreno aceptado ($)'), 600000),
         number('le-payoff', t('Debt to pay off ($)', 'Deuda por liquidar ($)'), 200000),
         number('le-hard', t('Remaining eligible budget ($)', 'Presupuesto elegible pendiente ($)'), 1400000),
-        number('le-excluded', t('Other unfunded costs ($)', 'Otros costos sin financiar ($)'), 0),
+        number('le-excluded', t('Other unfunded costs ($)', 'Otros costos sin financiar ($)'), 35000),
         number('le-value', t('Completed value ($)', 'Valor al terminar ($)'), 3000000, minimum=1),
         number('le-ltc', t('Loan-to-cost limit (%)', 'Límite sobre costo (%)'), 80, minimum=0.1, maximum=100),
         number('le-ltv', t('Completed-value limit (%)', 'Límite sobre valor final (%)'), 65, minimum=0.1, maximum=100),
@@ -71,9 +86,9 @@ def land_editor(t):
         ('byCost', t('Cost ceiling', 'Límite según costo')),
         ('byValue', t('Value ceiling', 'Límite según valor')),
         ('available', t('Loan left for construction', 'Préstamo disponible para la obra')),
-        ('gap', t('Additional cash needed', 'Efectivo adicional necesario')),
+        ('gap', t('Funding gap including other costs', 'Déficit con otros gastos')),
     ])
-    return '<div class="bt-grid">' + ''.join(fields) + '</div>', summary + '<p id="le-comment" role="status"></p>'
+    return '<div class="bt-grid">' + ''.join(fields) + '</div>', summary + '<p id="le-comment" role="status"></p>' + timing_fields(t)
 
 
 def term_editor(t):
@@ -194,6 +209,12 @@ def add_tools(html, path):
                  'El déficit compara los gastos pendientes con cada préstamo. Ajuste la provisión a los cargos reales. Los intereses usan el saldo promedio y los meses divididos entre 12. Los puntos se calculan sobre el préstamo. La reserva dentro del préstamo cubre intereses y no suma otro cargo.')
         error = t('Check both offers. Average balance and reserve cannot exceed the loan. Use positive costs, value and loans, 1 to 600 whole months, and rates and points from 0% to 100%.',
                   'Revise las dos ofertas. El saldo promedio y la reserva no pueden superar el préstamo. Use costos, valor y préstamos positivos, de 1 a 600 meses enteros y tasas y puntos del 0% al 100%.')
+    actions = {
+        'owned-land': t('Review my land equity and payoff', 'Revisar mi terreno y la deuda'),
+        'lot-release': t('Review my release schedule', 'Revisar mi calendario de liberaciones'),
+        'term-sheet': t('Compare my loan offers', 'Comparar mis ofertas'),
+        'draw-gap': t('Review my draw schedule', 'Revisar mis desembolsos'),
+    }
     marker = '<div id="builder-worksheet"></div>'
     if html.count(marker) != 1:
         raise ValueError('Missing worksheet location: ' + path)
@@ -203,20 +224,25 @@ def add_tools(html, path):
     <h2 id="bt-heading">{heading}</h2><p>{intro}</p>
     {inputs.strip()}
     <p class="bt-error" role="alert" hidden>{error}</p>
-    <div class="bt-results">{outputs}</div>
+    <div class="bt-results">{outputs}
+    <a class="btn-primary cash-cta" data-sh-inquiry-cta="construction-result" href="#quick-inquiry">{actions[guide]}</a></div>
     <p class="bt-note">{note}</p>
     <p class="bt-note">{t('These examples use hypothetical terms. Calculator amounts stay in your browser.', 'Los ejemplos usan condiciones hipotéticas. Las cifras de la calculadora se quedan en su navegador.')}</p>
-    <button type="button" id="bt-reset">{t('Reset example', 'Restablecer el ejemplo')}</button></section></div>'''
-    assets = '<link rel="stylesheet" href="/builder-tools.css?v=1"/><script src="/js/builder-math.js?v=1" defer></script>'
+    {offer_sheet(t) if guide == "term-sheet" else ""}<button type="button" id="bt-reset">{t('Reset example', 'Restablecer el ejemplo')}</button></section></div>'''
+    assets = '<link rel="stylesheet" href="/builder-tools.css?v=2"/><script src="/js/builder-math.js?v=2" defer></script>'
     if guide == 'owned-land':
-        assets += '<script src="/js/construction-math.js?v=2" defer></script>'
-    assets += '<script src="/js/builder-tools.js?v=1" defer></script>'
-    html = html.replace(assets, '').replace('</head>', assets + '</head>')
+        assets += '<script src="/js/construction-math.js?v=3" defer></script><script src="/js/construction-timing.js?v=1" defer></script>'
+    assets += '<script src="/js/builder-tools.js?v=2" defer></script>'
+    if guide in ('owned-land', 'lot-release'):
+        assets += '<link rel="stylesheet" href="/construction-review.css?v=1"/>'
+    # Existing generated articles can contain older cache versions.
+    html = re.sub(r'<link rel="stylesheet" href="/(?:builder-tools|construction-review)\.css\?v=\d+"/>|<script src="/js/(?:builder-math|builder-tools|construction-math|construction-timing)\.js\?v=\d+" defer></script>', '', html)
+    html = html.replace('</head>', assets + '</head>')
     html = re.sub(r'<!-- TOOL-ENTRY -->.*?<!-- /TOOL-ENTRY -->', '', html, flags=re.S)
     html = re.sub(r' · ((?:Updated|Actualizado) <time[^>]*>[^<]+</time>)',
                   lambda m: ' <span class="bt-updated">' + m[1] + '</span>', html, count=1)
     links = f'''<!-- TOOL-ENTRY --><div class="inquiry-hero-actions bt-entry">
     <a class="btn-primary" id="bt-open" hidden href="#{anchor}">{t('Use the calculator', 'Usar la calculadora')}</a>
-    <a data-sh-inquiry-cta="construction-article" href="#quick-inquiry">{t('Request a project review', 'Solicitar una revisión')}</a></div><!-- /TOOL-ENTRY -->'''
+    <a data-sh-inquiry-cta="construction-article" href="#quick-inquiry">{actions[guide]}</a></div><!-- /TOOL-ENTRY -->'''
     html = html.replace('</section>', links + '</section>', 1)
     return html.replace(marker, section)

@@ -3,6 +3,7 @@
 from pathlib import Path
 from html import escape as e
 from inquiry_journeys import quick_form
+from construction_review import timing_fields
 from site_presentation import preserve_native_lead_validation
 import json,re
 R=Path(__file__).resolve().parent.parent
@@ -38,6 +39,7 @@ def draw_worksheet(c, prefix):
  <p>{e(d['ask'])}</p><a class="btn-primary" data-sh-inquiry-cta="draw-interest-review" href="#quick-inquiry">{e(d['cta'])}</a></section>'''
 
 for lang,c in DATA.items():
+ t=lambda en,sp:sp if lang=='es' else en
  es=lang=='es';prefix='/es' if es else '';route=prefix+'/construction-loan-calculator'; url='https://stonehavencre.com'+route
  shell=(R/'commercial-loan-calculator.html').read_text()
  shared=(R/('es/commercial.html' if es else 'commercial.html')).read_text()
@@ -52,21 +54,21 @@ for lang,c in DATA.items():
   head=re.sub(r'(<meta (?:name|property)="'+name+r'" content=")[^"]*("\s*/?>)',lambda m:m[1]+e(value)+m[2],head)
  head=re.sub(r'<link rel="canonical"[^>]+>',f'<link rel="canonical" href="{url}"/>',head)
  head=re.sub(r'<link rel="alternate"[^>]+>','',head)
- head=head.replace('js/commercial-calc.js?v=1','/js/construction-math.js?v=2')
+ head=head.replace('js/commercial-calc.js?v=1','/js/construction-math.js?v=3')
  # Root-relative assets work on both language paths.
  head=re.sub(r'((?:href|src)=")(?:\.\./)*(styles\.css|funnel\.css|js/)',r'\1/\2',head)
  head=head.replace('src="//js/','src="/js/')
  def language_link(m):
   return re.sub(r'href="[^"]*"', 'href="'+('/es' if m[2]=='ES' else '')+'/construction-loan-calculator"',m[0])
  head=re.sub(r'<a\b([^>]*class="lang-opt[^>]*)>(EN|ES)</a>',language_link,head)
- schema={'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage','url':url,'name':c['heading'],'description':c['desc'],'inLanguage':lang,'datePublished':'2026-10-28','dateModified':'2026-12-08','author':{'@type':'Organization','name':'Stonehaven Lending','url':'https://stonehavencre.com/management'},'citation':SOURCE}
+ schema={'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage','url':url,'name':c['heading'],'description':c['desc'],'inLanguage':lang,'datePublished':'2026-10-28','dateModified':'2026-12-20','author':{'@type':'Organization','name':'Stonehaven Lending','url':'https://stonehavencre.com/management'},'citation':SOURCE}
  extras=''.join(f'<link rel="alternate" hreflang="{l}" href="https://stonehavencre.com{p}/construction-loan-calculator"/>' for l,p in [('en',''),('es','/es'),('x-default','')])
- extras+='<link rel="stylesheet" href="/inquiry-journeys.css?v=1"/><link rel="stylesheet" href="/construction-planner.css?v=3"/><script src="/js/construction-planner.js?v=4" defer></script><script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>'
+ extras+='<link rel="stylesheet" href="/inquiry-journeys.css?v=1"/><link rel="stylesheet" href="/construction-planner.css?v=3"/><link rel="stylesheet" href="/construction-review.css?v=1"/><script src="/js/construction-timing.js?v=1" defer></script><script src="/js/construction-planner.js?v=5" defer></script><script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>'
  head=head.replace('</head>',extras+'</head>')
  footer=re.search(r'<footer\b.*?</footer>',shell,re.S)[0]
  mode=f'<div class="planner-field full"><label for="cp-mode">{e(c["mode"])}</label><select id="cp-mode"><option value="owned">{e(c["modes"][0])}</option><option value="purchase">{e(c["modes"][1])}</option></select></div>'
  preset_title = 'Ejemplo de terreno propio' if es else 'Owned-land example'
- preset_text = ('Partimos de un terreno de $600,000, una deuda de $200,000 y un presupuesto de obra de $1.4 millones. Para probar el límite del 80% sobre costo, suponemos un valor terminado de $3 millones y un límite del 65% sobre ese valor. El desglose del presupuesto es ilustrativo. Puede cambiar cada cifra.' if es else 'The guide starts with a $600,000 land basis, a $200,000 payoff and $1.4 million left to build. To test its 80% cost limit, this worksheet assumes a $3 million completed value and a 65% value limit. The budget breakdown is illustrative. Change any figure to model your project.')
+ preset_text = ('Partimos de un terreno de $600,000, una deuda de $200,000 y un presupuesto de obra de $1.4 millones. Para probar el límite del 80% sobre costo, suponemos un valor terminado de $3 millones y un límite del 65% sobre ese valor. Añadimos $35,000 de gastos de cierre sin financiar. Puede cambiar cada cifra.' if es else 'The guide starts with a $600,000 land basis, a $200,000 payoff and $1.4 million left to build. To test its 80% cost limit, this worksheet assumes a $3 million completed value and a 65% value limit. We added $35,000 in unfunded closing costs. Change any figure to model your project.')
  preset = f'<aside class="planner-preset" id="cp-preset" hidden><h2>{preset_title}</h2><p>{preset_text}</p><button type="button" id="cp-defaults">{"Usar los valores iniciales de la calculadora" if es else "Use standard calculator defaults"}</button></aside>'
  inputs=''
  for i,keys in enumerate([['land','payoff'],['hard','soft','contingency','finance','excluded'],['value','ltc','ltv']]):
@@ -78,7 +80,8 @@ for lang,c in DATA.items():
  review = quick_form('Commercial', 'Financiamiento de construcción' if es else 'Construction financing', es, route, prefix+'/commercial/construction-loans#inquire')
  main=f'''<main class="construction-planner-page"><section class="funnel-hero"><span class="eyebrow">{'Planificación de obra nueva' if es else 'Ground-up construction planning'}</span><h1>{e(c['heading'])}</h1><p>{e(c['desc'])}</p></section>
  <div class="wrap"><div class="planner-intro"><p>{e(c['intro'])}</p><p class="planner-note">{e(c['scope'])}</p><a class="planner-result-link" href="#draw-interest">{e(c['draw']['jump'])}</a></div>
- <div id="construction-planner">{preset}<div class="planner-layout"><div class="planner-inputs">{inputs}<a class="planner-result-link" href="#cp-summary">{e("Ver mi resultado" if es else "See my result")}</a></div><aside id="cp-summary"><div id="cp-error" class="planner-error" role="status" hidden>{e(c['error'])}</div><div id="cp-results" class="planner-results" aria-live="polite" aria-atomic="true"><h2>{e(c['result'])}</h2><h3>{e(c['loan_label'])}</h3><p class="planner-result-number" id="cp-loan">-</p><p id="cp-binding"></p><h3>{e(c['gap_label'])}</h3><p class="planner-result-number" id="cp-gap">-</p><p class="planner-note">{e(c['result_note'])}</p><dl>{rows}</dl><p id="cp-actual-ratios"></p></div><div class="planner-next-step"><p><strong>{e("¿Desea revisar su proyecto?" if es else "Ready to review your project?")}</strong></p><p>{e("Empiece con su nombre y correo. Los detalles del proyecto son opcionales." if es else "Start with your name and email. Project details are optional.")}</p><a class="btn-primary" data-sh-inquiry-cta="construction-result" href="#quick-inquiry">{e(c['cta'])}</a></div><p class="planner-note">{e(c['privacy'])}</p></aside></div></div>
+ <div id="construction-planner">{preset}<div class="planner-layout"><div class="planner-inputs">{inputs}<a class="planner-result-link" href="#cp-summary">{e("Ver mi resultado" if es else "See my result")}</a></div><aside id="cp-summary"><div id="cp-error" class="planner-error" role="status" hidden>{e(c['error'])}</div><div id="cp-results" class="planner-results" aria-live="polite" aria-atomic="true"><h2>{e(c['result'])}</h2><h3>{e(c['loan_label'])}</h3><p class="planner-result-number" id="cp-loan">-</p><p id="cp-binding"></p><h3>{e(c['gap_label'])}</h3><p class="planner-result-number" id="cp-gap">-</p><p class="planner-note">{e(c['result_note'])}</p><dl>{rows}</dl><p id="cp-actual-ratios"></p></div><div class="planner-next-step"><p id="cp-takeaway"></p><a class="planner-result-link" id="cp-timing-link" href="#first-draw" hidden>{t("Test a delayed draw","Simular un desembolso tardío")}</a><a class="btn-primary" data-sh-inquiry-cta="construction-result" href="#quick-inquiry">{e(c['cta'])}</a></div><p class="planner-note">{e(c['privacy'])}</p></aside></div>
+ {timing_fields(t)}</div>
  {review}
  {draw_worksheet(c, prefix)}
  <noscript><p class="planner-error">{'Active JavaScript para cambiar los supuestos. El ejemplo y las fórmulas siguen disponibles abajo.' if es else 'Enable JavaScript to change assumptions. The worked example and formulas remain available below.'}</p></noscript>
