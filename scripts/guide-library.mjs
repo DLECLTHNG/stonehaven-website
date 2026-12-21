@@ -3,7 +3,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 
 const topics = [
-  ['building', 'Construction loans for builders', 'Préstamos para construcción', /construction|builder|teardown|lot-|spec-home|development-financing|land-development|change-order|fix-and-flip|build-to-rent|rehab/],
+  ['building', 'Construction loans for builders', 'Préstamos para construcción', /construction|builder|teardown|lot-|spec-home|subdivision-financing|development-financing|land-development|change-order|fix-and-flip|build-to-rent|rehab/],
   ['apartments', 'Commercial and multifamily loans', 'Crédito comercial y multifamiliar', /hud|multifamily|commercial|apartment|cre-/],
   ['rental', 'DSCR loans for rental properties', 'Préstamos DSCR para alquileres', /dscr|rental|brrrr|investment-property/],
   ['equity', 'HELOC and refinancing', 'HELOC y refinanciamiento', /heloc|cash-out|home-equity/],
