@@ -1,0 +1,102 @@
+{
+  "slug": "construction-loan-after-bank-decline",
+  "date": "2026-12-21",
+  "type": "guide",
+  "product": "Commercial",
+  "inquiry": "Construction",
+  "en": {
+    "title": "What can a builder do after a bank declines a construction loan?",
+    "metaTitle": "Construction Loan Declined? A Builder’s Guide · Stonehaven",
+    "desc": "Find the reason a construction loan fell short. Compare a value cap, early cash shortage and overlapping spec starts before revising the request.",
+    "eyebrow": "Builder financing · Revising a request",
+    "terms": [
+      [
+        "Example budget",
+        "$2,400,000 for land and construction"
+      ],
+      [
+        "Cash in plan",
+        "$300,000 available for the project"
+      ],
+      [
+        "Loan requested",
+        "$2,100,000 before any revisions"
+      ]
+    ],
+    "body": [
+      "<strong>Get the reason for the decision before changing the deal.</strong> A bank that will not finance an unsold home is giving you different information from one that would consider the project at a smaller amount. Ask what would have to change for the bank to reconsider.",
+      {
+        "h": "Was the issue the finished value?"
+      },
+      "Take a builder asking for $2.1 million on a $2.4 million project. Suppose the bank says the completed value supports only $1.95 million. The builder needs $450,000 in total for the budget, or $150,000 beyond the $300,000 already planned. This assumes all proceeds can go toward that budget.",
+      "If you revise the finish package, price the savings and ask whether the expected sale value changes too. A $100,000 cost cut that also reduces available financing by $60,000 improves the gap by only $40,000. Use the <a href=\"/construction-loan-calculator\">construction calculator</a> to change both assumptions.",
+      {
+        "h": "Was it the first draw or a limit on starts?"
+      },
+      "If the total budget works but $90,000 in deposits comes due before reimbursement, map the invoice dates against the <a href=\"/blog/ground-up-construction-draw-schedule-cash-flow\">draw schedule</a>. Establish which deposits are eligible and who pays them while inspections are pending. A larger total commitment can still leave the same early bill unpaid.",
+      "If two other homes are under construction, show what happens when each closes a month late. A proposed start after an actual sale has a different cash requirement from <a href=\"/blog/financing-multiple-spec-homes-builder-exposure\">three starts running together</a>. Ask whether an extension or change in sequence is possible before committing to a new date.",
+      {
+        "h": "Should you submit the same file again?",
+        "level": 3
+      },
+      "Write down the constraint, the revised figure and the evidence for it. A revised bid addresses a cost assumption. A signed purchase contract addresses a different question. If the problem is a policy on <a href=\"/blog/spec-home-construction-loans-without-presales\">building without a buyer</a>, ask about that policy first.",
+      "Stonehaven can <a data-sh-inquiry-cta=\"construction-article\" href=\"/commercial/construction-loans#quick-inquiry\">review your revised build budget</a> as a mortgage broker. Include the project stage, estimated shortfall and deadline. Leave personal financial details and the decision letter out of the public inquiry. A review does not guarantee a different decision.",
+      {
+        "h": "Sources and assumptions"
+      },
+      "The figures are hypothetical. These supervisory references explain the underlying risks. Actual terms depend on the project and the written proposal.",
+      "<ul><li><a href=\"https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf\">OCC handbook on commercial real estate lending</a></li><li><a href=\"https://publishedguides.ncua.gov/examiner/Content/ExaminersGuide/Commercial%26MBL/CandD_Loans.htm\">NCUA guidance on construction budgets and disbursements</a></li></ul>"
+    ]
+  },
+  "es": {
+    "title": "¿Qué puede hacer un constructor si el banco rechaza el préstamo de obra?",
+    "metaTitle": "Préstamo de obra rechazado · guía para constructores",
+    "desc": "Identifique si el problema fue el valor, la falta de efectivo inicial o varias obras simultáneas antes de revisar la solicitud de financiamiento.",
+    "eyebrow": "Financiamiento de obra · Revisión de la solicitud",
+    "terms": [
+      [
+        "Presupuesto",
+        "$2,400,000 para terreno y obra"
+      ],
+      [
+        "Efectivo",
+        "$300,000 disponibles para el proyecto"
+      ],
+      [
+        "Solicitud",
+        "$2,100,000 antes de cualquier cambio"
+      ]
+    ],
+    "body": [
+      "<strong>Averigüe el motivo de la decisión antes de cambiar la operación.</strong> Que un banco no financie una vivienda sin preventa es distinto a que considere el proyecto por un monto menor. Pregunte qué tendría que cambiar para que lo reconsidere.",
+      {
+        "h": "¿El problema fue el valor final?"
+      },
+      "Un constructor solicita $2.1 millones para un proyecto de $2.4 millones. Suponga que el banco indica que el valor final solo permite financiar $1.95 millones. El constructor necesitaría $450,000 en total, es decir, $150,000 más de los $300,000 previstos. Se supone que todo el préstamo puede destinarse al presupuesto.",
+      "Si modifica los acabados, calcule el ahorro y pregunte si cambiaría el valor de venta previsto. Reducir el costo en $100,000 y el financiamiento disponible en $60,000 solo mejora el faltante en $40,000. Cambie ambos supuestos en la <a href=\"/es/construction-loan-calculator\">calculadora de construcción</a>.",
+      {
+        "h": "¿Fue el primer desembolso o el límite de obras simultáneas?"
+      },
+      "Si el presupuesto total cuadra pero vencen $90,000 en anticipos antes del reembolso, compare las facturas con el <a href=\"/es/blog/ground-up-construction-draw-schedule-cash-flow\">calendario de desembolsos</a>. Averigüe qué anticipos son elegibles y quién los paga mientras espera las inspecciones. Aumentar el préstamo total podría dejar pendiente la misma factura inicial.",
+      "Si hay otras dos viviendas en obra, muestre qué ocurriría si cada venta se retrasara un mes. Iniciar después de una venta efectiva requiere un efectivo distinto al de <a href=\"/es/blog/financing-multiple-spec-homes-builder-exposure\">tres obras simultáneas</a>. Confirme si puede cambiar el plazo o el orden antes de comprometerse.",
+      {
+        "h": "¿Conviene volver a presentar la misma solicitud?",
+        "level": 3
+      },
+      "Anote la limitación, la cifra revisada y el respaldo. Una cotización actualizada aclara el costo. Un contrato de compraventa firmado responde a otra pregunta. Si el problema es una política sobre <a href=\"/es/blog/spec-home-construction-loans-without-presales\">construcción sin comprador</a>, aclare esa política primero.",
+      "Como intermediario hipotecario, Stonehaven puede <a data-sh-inquiry-cta=\"construction-article\" href=\"/es/commercial/construction-loans#quick-inquiry\">revisar el nuevo presupuesto</a>. Indique la etapa del proyecto, el faltante estimado y la fecha límite. No incluya datos financieros personales ni la carta de rechazo en la consulta pública. La revisión no garantiza otra decisión.",
+      {
+        "h": "Fuentes y supuestos"
+      },
+      "Las cifras son hipotéticas. Estas referencias de supervisión explican los riesgos. Las condiciones dependen del proyecto y de la propuesta por escrito.",
+      "<ul><li><a href=\"https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf\">Manual de la OCC sobre crédito inmobiliario comercial</a></li><li><a href=\"https://publishedguides.ncua.gov/examiner/Content/ExaminersGuide/Commercial%26MBL/CandD_Loans.htm\">Guía de la NCUA sobre presupuestos y desembolsos de construcción</a></li></ul>"
+    ]
+  },
+  "contentRevision": {
+    "updated": "2026-12-21",
+    "citations": [
+      "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
+      "https://publishedguides.ncua.gov/examiner/Content/ExaminersGuide/Commercial%26MBL/CandD_Loans.htm"
+    ]
+  }
+}

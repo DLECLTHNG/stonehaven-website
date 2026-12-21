@@ -33,6 +33,11 @@
       "Suppose you start with $100,000, pay $90,000 on day 1 and another $70,000 on day 15. A $90,000 draw less 10% retainage puts $81,000 back on day 10. That leaves $21,000 after the second payment. If the draw slips to day 24, you are $60,000 short on day 15. The same bills and reimbursements can require very different amounts of working capital.",
       "Stonehaven helps builders review that structure as a mortgage broker. A proposal that finances a large share of the budget still needs a workable first-draw plan and enough liquidity for the next stage.",
       {
+        "h": "Can two active builds leave enough cash for a third?"
+      },
+      "Start with $155,000 of unrestricted cash. A framing invoice on project A uses $65,000 on Monday. Project B needs $50,000 for windows on Wednesday. A $55,000 site deposit for project C on Friday would put the week $15,000 short, even if a $65,000 reimbursement is expected the following Tuesday.",
+      "Ask whether the deposit can move behind the actual receipt. With the reimbursement in hand, the same payment leaves $50,000. Check <a href=\"/blog/financing-multiple-spec-homes-builder-exposure\">the limit on simultaneous builds</a> separately before signing for the new lot.",
+      {
         "h": "Separate four numbers on every draw"
       },
       "<ul><li><strong>Budget:</strong> the approved allowance for the trade or work item.</li><li><strong>Earned work:</strong> progress accepted for the payment application, including any eligible stored materials.</li><li><strong>Payment due:</strong> the amount after contractual retainage and prior payments.</li><li><strong>Loan disbursement:</strong> what the financing actually releases after its own conditions.</li></ul>",
@@ -108,6 +113,11 @@
       "Suponga que dispone de $100,000, paga $90,000 el día 1 y otros $70,000 el día 15. Con una retención del 10%, el primer desembolso de $90,000 aporta $81,000 el día 10. Le quedan $21,000 después del segundo pago. Si cobra el día 24, le faltarán $60,000 el día 15. Los mismos gastos y reembolsos pueden exigir distintas cantidades de capital de trabajo.",
       "Stonehaven ayuda a revisar esa estructura como intermediario hipotecario. Financiar gran parte del presupuesto no elimina la necesidad de planificar el primer desembolso y disponer de liquidez para la siguiente etapa.",
       {
+        "h": "¿Dejan dos obras activas efectivo suficiente para una tercera?"
+      },
+      "Empiece con $155,000 de libre disposición. La estructura de la obra A cuesta $65,000 el lunes. Las ventanas de la obra B requieren $50,000 el miércoles. Un anticipo de $55,000 para la obra C el viernes dejaría un faltante de $15,000, aunque espere recuperar $65,000 el martes siguiente.",
+      "Confirme si el anticipo puede esperar hasta que reciba el dinero. Con el reembolso en cuenta, ese mismo pago deja $50,000. Revise por separado el <a href=\"/es/blog/financing-multiple-spec-homes-builder-exposure\">límite de obras simultáneas</a> antes de firmar la compra del nuevo lote.",
+      {
         "h": "Separe cuatro cifras en cada solicitud"
       },
       "<ul><li><strong>Presupuesto:</strong> importe aprobado para cada partida.</li><li><strong>Obra reconocida:</strong> avance aceptado, incluidos materiales almacenados que sean admisibles.</li><li><strong>Pago exigible:</strong> importe después de retenciones y pagos anteriores.</li><li><strong>Desembolso del préstamo:</strong> fondos que se entregan tras cumplir las condiciones financieras.</li></ul>",
@@ -154,7 +164,7 @@
     ]
   },
   "contentRevision": {
-    "updated": "2026-12-20",
+    "updated": "2026-12-21",
     "citations": [
       "https://help.aiacontracts.com/hc/en-us/articles/1500009387461-summary-g702-1992-application-and-certificate-for-payment",
       "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf"

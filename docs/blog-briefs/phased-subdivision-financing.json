@@ -1,0 +1,110 @@
+{
+  "slug": "phased-subdivision-financing",
+  "date": "2026-12-21",
+  "type": "guide",
+  "product": "Commercial",
+  "inquiry": "Construction",
+  "en": {
+    "title": "How do you finance the second phase of a subdivision?",
+    "metaTitle": "Phased Subdivision Financing and Lot Releases · Stonehaven",
+    "desc": "Calculate how much cash the first lot sales can put toward phase two after release payments, selling costs and unfinished site work.",
+    "eyebrow": "Land development · Phased construction",
+    "terms": [
+      [
+        "First phase",
+        "8 lots sold at $150,000 each"
+      ],
+      [
+        "Net per lot",
+        "$38,000 after an assumed release and sale costs"
+      ],
+      [
+        "Next phase",
+        "$340,000 in early work before the next advance"
+      ]
+    ],
+    "body": [
+      "<strong>Start with the cash the first phase can actually release by the day the next contractor needs payment.</strong> A subdivision can show a profit at sellout and still lack the cash to put the next road in. Ask whether you may reuse net proceeds and what must be finished first.",
+      {
+        "h": "How much of the first eight sales can fund the next road?"
+      },
+      "Suppose the buyer pays $150,000 per lot. The loan agreement requires $105,000 per lot to release the lien and the seller spends another $7,000 per closing. That leaves $38,000 per lot, or $304,000 after eight sales, if the balance is available to the developer.",
+      "Now hold back $64,000 for remaining sidewalks and drainage in phase one. The next phase has $240,000 available against a $340,000 mobilization and utility bill. The cash gap is $100,000. Run a different release amount in the <a href=\"/blog/subdivision-loan-lot-release-prices\">lot release worksheet</a>.",
+      {
+        "h": "What if only five lots close on time?"
+      },
+      "Five closings produce $190,000 before the $64,000 holdback. Just $126,000 remains for the next invoice. The gap jumps to $214,000. The missing three closings explain the entire $114,000 change. A signed takedown schedule alone cannot pay that invoice.",
+      {
+        "h": "Who pays for shared infrastructure?",
+        "level": 3
+      },
+      "Mark the water main, entrance, stormwater facilities and off-site work on the phase plan. Ask the civil engineer which items must be built in full before the first lot can close. Assign each bill to one budget and identify the inspection that makes it eligible for a <a href=\"/blog/ground-up-construction-draw-schedule-cash-flow\">draw</a>.",
+      {
+        "h": "Can phase two use the same financing?",
+        "level": 3
+      },
+      "Check whether phase two is already included in a signed commitment or needs another decision. Confirm any sales threshold, release formula, restrictions on proceeds and remaining loan term. Review those points before accepting an early-start discount from the grading contractor.",
+      "For a <a data-sh-inquiry-cta=\"construction-article\" href=\"/commercial/construction-loans#quick-inquiry\">construction cash review</a>, share the location, lot count by phase, next major bill and expected closing dates. Stonehaven can map the shortfall under both schedules before a financing request goes out.",
+      {
+        "h": "Sources and assumptions"
+      },
+      "The figures are hypothetical. These supervisory references explain the underlying risks. Actual terms depend on the project and the written proposal.",
+      "<ul><li><a href=\"https://www.occ.gov/news-issuances/bulletins/2005/bulletin-2005-32.html\">Interagency guidance on residential tract development</a></li><li><a href=\"https://publishedguides.ncua.gov/examiner/Content/ExaminersGuide/Commercial%26MBL/CandD_Loans.htm\">NCUA guidance on construction budgets and disbursements</a></li></ul>"
+    ]
+  },
+  "es": {
+    "title": "¿Cómo se financia la segunda fase de una urbanización?",
+    "metaTitle": "Financiamiento por fases y liberación de lotes · Stonehaven",
+    "desc": "Calcule cuánto pueden aportar las primeras ventas a la segunda fase tras los pagos de liberación, gastos de venta y trabajos pendientes.",
+    "eyebrow": "Desarrollo de terrenos · Construcción por fases",
+    "terms": [
+      [
+        "Primera fase",
+        "8 lotes vendidos a $150,000 cada uno"
+      ],
+      [
+        "Neto por lote",
+        "$38,000 después de la liberación y los gastos supuestos"
+      ],
+      [
+        "Siguiente fase",
+        "$340,000 de obra inicial antes del próximo desembolso"
+      ]
+    ],
+    "body": [
+      "<strong>Empiece por el efectivo que la primera fase puede liberar para la fecha en que debe pagar al siguiente contratista.</strong> Una urbanización puede ser rentable al final y aun así carecer de dinero para la siguiente vía. Confirme si puede reutilizar los ingresos netos y qué debe terminar antes.",
+      {
+        "h": "¿Cuánto pueden aportar las primeras ocho ventas a la nueva vía?"
+      },
+      "Suponga que el comprador paga $150,000 por lote. El contrato exige $105,000 por lote para liberar el gravamen y el vendedor gasta otros $7,000 por cierre. Quedarían $38,000 por lote, o $304,000 tras ocho ventas, si el promotor puede disponer de ese saldo.",
+      "Reserve $64,000 para aceras y drenaje pendientes de la primera fase. Quedan $240,000 frente a una factura de $340,000 por movilización y servicios de la segunda fase. Faltan $100,000. Pruebe otro importe en la <a href=\"/es/blog/subdivision-loan-lot-release-prices\">hoja de liberación de lotes</a>.",
+      {
+        "h": "¿Qué pasa si solo se cierran cinco ventas a tiempo?"
+      },
+      "Cinco cierres dejan $190,000 antes de reservar los $64,000. Solo quedan $126,000 para la siguiente factura. El faltante sube a $214,000. Los tres cierres pendientes explican toda la diferencia de $114,000. Un calendario de compras firmado por sí solo no paga la factura.",
+      {
+        "h": "¿Quién paga la infraestructura compartida?",
+        "level": 3
+      },
+      "Marque la tubería principal, el acceso, el drenaje pluvial y las obras externas en el plano. Pregunte al ingeniero civil qué partidas deben terminarse antes de vender el primer lote. Asigne cada factura a un solo presupuesto e identifique la inspección necesaria para el <a href=\"/es/blog/ground-up-construction-draw-schedule-cash-flow\">desembolso</a>.",
+      {
+        "h": "¿Puede la segunda fase usar el mismo financiamiento?",
+        "level": 3
+      },
+      "Confirme si la segunda fase figura en un compromiso firmado o requiere otra decisión. Revise las ventas mínimas, la fórmula de liberación, las restricciones sobre los fondos y el plazo restante. Aclare esos puntos antes de aceptar un descuento por iniciar pronto la nivelación.",
+      "Para una <a data-sh-inquiry-cta=\"construction-article\" href=\"/es/commercial/construction-loans#quick-inquiry\">revisión del efectivo de la obra</a>, indique la ubicación, los lotes por fase, la próxima factura importante y las fechas previstas de cierre. Stonehaven puede calcular el faltante de ambos calendarios antes de tramitar el financiamiento.",
+      {
+        "h": "Fuentes y supuestos"
+      },
+      "Las cifras son hipotéticas. Estas referencias de supervisión explican los riesgos. Las condiciones dependen del proyecto y de la propuesta por escrito.",
+      "<ul><li><a href=\"https://www.occ.gov/news-issuances/bulletins/2005/bulletin-2005-32.html\">Guía interinstitucional sobre urbanizaciones residenciales</a></li><li><a href=\"https://publishedguides.ncua.gov/examiner/Content/ExaminersGuide/Commercial%26MBL/CandD_Loans.htm\">Guía de la NCUA sobre presupuestos y desembolsos de construcción</a></li></ul>"
+    ]
+  },
+  "contentRevision": {
+    "updated": "2026-12-21",
+    "citations": [
+      "https://www.occ.gov/news-issuances/bulletins/2005/bulletin-2005-32.html",
+      "https://publishedguides.ncua.gov/examiner/Content/ExaminersGuide/Commercial%26MBL/CandD_Loans.htm"
+    ]
+  }
+}

@@ -31,6 +31,11 @@
       "The denominator matters as much as the percentage. One proposal may include acquisition, construction and selected soft costs. Another may describe financing for the construction budget only, with land equity supplied separately. Ask for the actual dollar cost basis behind the quoted LTC. Do not compare two percentages until both proposals use the same costs.",
       "The <a href=\"https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf\">OCC's Commercial Real Estate Lending handbook</a> discusses feasibility, borrower capacity, valuation and construction administration. These are useful underwriting concepts, not an endorsement of a 100% LTC product or a universal rule for private construction financing.",
       {
+        "h": "Can I get a ground-up construction loan with no money down?"
+      },
+      "A builder may have enough recognized land equity to meet a contribution requirement and still need a checkbook on day one. Ask for two figures in writing, the amount you must bring to closing and the first date the loan can reimburse an expense.",
+      "Suppose no additional equity is due at closing, but the supplier needs a $42,000 deposit and the excavation crew needs $28,000 before inspection. You need $70,000 before the first draw if both bills come due together. If the supplier deposit is excluded from reimbursement, $42,000 stays in the project. <a href=\"/blog/another-property-as-construction-loan-collateral\">Pledging another property</a> changes that result only if the cash available or the payment terms change.",
+      {
         "h": "LTC, completed value and loan proceeds are different figures"
       },
       "A construction proposal may be constrained by both eligible cost and completed value. Calculate each limit separately, then identify which one controls. A favorable cost ratio cannot overcome a lower valuation limit unless the actual program allows a different structure.",
@@ -151,6 +156,11 @@
       "El denominador importa tanto como el porcentaje. Una propuesta puede incluir adquisición, construcción y ciertos costos indirectos. Otra puede financiar únicamente el presupuesto de obra, con capital del terreno aportado por separado. Solicite la base de costos expresada en dólares. No compare dos porcentajes hasta confirmar que incluyen los mismos conceptos.",
       "El <a href=\"https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf\">manual de préstamos inmobiliarios comerciales de la OCC (en inglés)</a> trata la viabilidad, capacidad del prestatario, valoración y administración de la construcción. Son conceptos útiles de evaluación, no un respaldo a productos del 100% LTC ni reglas universales del financiamiento privado.",
       {
+        "h": "¿Puedo financiar una obra nueva sin pago inicial?"
+      },
+      "El capital reconocido en el terreno puede cubrir el aporte exigido y aun así hacer falta efectivo al inicio. Pida dos datos por escrito, el monto que deberá aportar al cierre y la primera fecha en que podrá recuperar un gasto.",
+      "Suponga que no se exige capital adicional al cierre, pero el proveedor pide $42,000 de anticipo y el equipo de excavación cobra $28,000 antes de la inspección. Si ambas facturas vencen juntas, necesita $70,000. Si el anticipo no es reembolsable, $42,000 se quedan en la obra. <a href=\"/es/blog/another-property-as-construction-loan-collateral\">Dar otro inmueble en garantía</a> solo cambia el resultado si modifica el efectivo disponible o los plazos de pago.",
+      {
         "h": "LTC, valor terminado y fondos disponibles son cifras distintas"
       },
       "Una propuesta puede estar limitada tanto por el costo elegible como por el valor terminado. Calcule cada límite por separado e identifique cuál controla el monto. Una relación favorable con el costo no elimina un límite menor por valoración, salvo que el programa permita otra estructura.",
@@ -244,7 +254,7 @@
     "metaTitle": "Construcción al 100% LTC: efectivo | Stonehaven"
   },
   "contentRevision": {
-    "updated": "2026-12-03",
+    "updated": "2026-12-21",
     "citations": [
       "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
       "https://publishedguides.ncua.gov/examiner/Content/ExaminersGuide/Commercial%26MBL/CandD_Loans.htm"

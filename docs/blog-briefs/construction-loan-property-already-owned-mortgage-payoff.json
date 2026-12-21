@@ -31,6 +31,11 @@
       "<div id=\"builder-review-placement\"></div>",
       "<a href=\"/construction-loan-calculator?example=owned-land#construction-planner\">Open this example in the construction calculator</a>. Change the payoff or build budget to see when you would need to bring cash.",
       {
+        "h": "How do you roll a land loan into a construction loan?"
+      },
+      "Put the land payoff on the closing statement and the remaining construction money on a separate draw schedule. With a proposed $1.4 million loan, a $360,000 land payoff and $40,000 set aside for interest, up to $1 million remains for construction before any other deductions.",
+      "A separate cap of $320,000 on the closing advance leaves $40,000 of the payoff to resolve before the lien can be cleared. Ask whether paying that difference changes later draws. <a href=\"/blog/another-property-as-construction-loan-collateral\">Equity in another property</a> needs its own treatment and should not be added to the site value.",
+      {
         "h": "Turn owned land into a sources-and-uses schedule"
       },
       "Separate three figures: what you paid, what the property may be worth today and the equity basis recognized for this financing. Then show the existing payoff as a use of loan proceeds. An appraisal above your purchase price does not mean the difference will be paid to you at closing.",
@@ -101,6 +106,11 @@
       "<div id=\"builder-review-placement\"></div>",
       "<a href=\"/es/construction-loan-calculator?example=owned-land#construction-planner\">Abrir este ejemplo en la calculadora de construcción</a>. Cambie el saldo por liquidar o el presupuesto de obra para ver cuándo tendría que aportar efectivo.",
       {
+        "h": "¿Cómo integrar el préstamo del terreno en el de construcción?"
+      },
+      "Anote la liquidación del terreno en el estado de cierre y los fondos restantes en un calendario de desembolsos. De un préstamo propuesto de $1.4 millones, tras liquidar $360,000 del terreno y reservar $40,000 para intereses, quedaría hasta $1 millón para construir antes de otras deducciones.",
+      "Si el desembolso al cierre tiene un límite de $320,000, quedan $40,000 por resolver antes de liberar el gravamen. Pregunte si aportar esa diferencia cambia los desembolsos futuros. El <a href=\"/es/blog/another-property-as-construction-loan-collateral\">capital de otro inmueble</a> requiere un análisis aparte y no se suma al valor del terreno.",
+      {
         "h": "Convierta el terreno propio en un cuadro de fuentes y usos"
       },
       "Separe tres cifras: el precio que pagó, el posible valor actual y la base patrimonial reconocida para este financiamiento. Después incluya la liquidación hipotecaria como uso de fondos. Una tasación superior al precio original no significa que recibirá la diferencia en efectivo al cierre.",
@@ -144,7 +154,7 @@
     "metaTitle": "Calculadora de capital del terreno para construir"
   },
   "contentRevision": {
-    "updated": "2026-12-20",
+    "updated": "2026-12-21",
     "citations": [
       "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf"
     ]

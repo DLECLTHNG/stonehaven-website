@@ -29,6 +29,11 @@
       "Explain whether the plan is a full teardown, a substantial renovation or an addition. Identify what will remain, when demolition is expected and whether the property will be sold or held as a rental. A home being built for the borrower to occupy needs a different review from a business-purpose spec build.",
       "Your first project summary should show purchase price or existing payoff, demolition and site work, vertical construction, soft costs, estimated completed value and requested closing date. Keep acquisition and build costs separate so the reviewer can see how the commitment would be used. Label the completed value as an estimate until supported by the lender’s appraisal.",
       {
+        "h": "Can a luxury teardown budget absorb custom orders before demolition?"
+      },
+      "Consider an Atlanta spec build with a $160,000 custom window package inside the signed budget. The fabricator needs 40% to start production. That moves $64,000 forward on the calendar. Adding the deposit to the entire window contract would count it twice. The remaining balance is $96,000.",
+      "Have the architect confirm the final dimensions and the builder confirm when the order becomes nonrefundable. Ask whether a deposit, stored materials or installation triggers reimbursement. If the order competes with the demolition bill, put both dates into the <a href=\"/blog/ground-up-construction-draw-schedule-cash-flow\">construction cash schedule</a> before signing.",
+      {
         "h": "Separate the closing advance from the construction commitment"
       },
       "A total loan amount is not the same as money delivered at acquisition. Ask for a sources-and-uses schedule showing the amount available to buy the property, the construction funds held back and the cash needed from the builder. Confirm whether demolition is an eligible budget item and when it can be funded.",
@@ -90,6 +95,11 @@
       "Indique si habrá demolición total, renovación importante o ampliación, qué partes se conservarán y si venderá o alquilará el inmueble. Construir la vivienda que ocupará el prestatario requiere una revisión distinta de una obra especulativa con fines de negocio.",
       "Presente por separado precio de compra o saldo por liquidar, demolición, preparación del terreno, construcción, costos indirectos, valor terminado estimado y fecha de cierre solicitada. El valor terminado sigue siendo una estimación hasta contar con la evaluación que acepte el prestamista.",
       {
+        "h": "¿Puede el presupuesto de una reconstrucción de lujo cubrir pedidos antes de demoler?"
+      },
+      "Piense en una vivienda de lujo para la venta en Atlanta con $160,000 para ventanas a medida en el presupuesto firmado. El fabricante exige un 40% para iniciar la producción. Eso adelanta $64,000 en el calendario. Sumar el anticipo al contrato completo sería contarlo dos veces. El saldo pendiente es de $96,000.",
+      "Pida al arquitecto que confirme las medidas y al constructor que indique desde cuándo el pedido deja de ser reembolsable. Aclare si se reconoce el anticipo, el material almacenado o la instalación. Si coincide con la factura de demolición, incluya ambas fechas en el <a href=\"/es/blog/ground-up-construction-draw-schedule-cash-flow\">calendario de efectivo de la obra</a> antes de firmar.",
+      {
         "h": "El compromiso total no es el anticipo al cierre"
       },
       "Solicite un cuadro de fuentes y usos: fondos para adquirir, reserva de construcción y efectivo del constructor. Confirme si la demolición es un gasto elegible y cuándo puede financiarse. Los desembolsos posteriores necesitan un calendario que funcione con los pagos a contratistas.",
@@ -126,7 +136,7 @@
     "metaTitle": "Préstamos para demolición y construcción en Atlanta | Stonehaven"
   },
   "contentRevision": {
-    "updated": "2026-11-01",
+    "updated": "2026-12-21",
     "citations": [
       "https://www.brookhavenga.gov/295/Demolition",
       "https://www.brookhavenga.gov/291/New-Single-Family-Home---Residential"
