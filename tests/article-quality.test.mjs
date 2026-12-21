@@ -28,6 +28,14 @@ test('article refresh preserves inquiry, tracking, author and publication date w
   assert.equal(run('transform',[output,path,revisions]),output);
 });
 
+test('an initial render shows one visible publication date', () => {
+  const first = {...brief, date: brief.contentRevision.updated};
+  const output = run('transform',[input,path,{[path]:[first,'en']}]);
+  const hero = output.match(/<section class="funnel-hero">([\s\S]*?)<\/section>/)[1];
+  assert.ok(hero.includes('<time datetime="2026-11-01">2026-11-01</time>'));
+  assert.doesNotMatch(hero, /Updated|2026-11-01 ·/);
+});
+
 test('article refresh cannot alter a page that has not opted into revision', () => {
   assert.equal(run('transform',[input,'/heloc-application',revisions]),input);
   assert.equal(run('transform',[input,'/blog/family-guide',revisions]),input);

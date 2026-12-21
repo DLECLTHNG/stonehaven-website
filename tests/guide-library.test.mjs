@@ -27,6 +27,7 @@ test('topic archives preserve every article exactly once per language and pair e
     assert.ok(blog.blogPost.length > 0 && blog.blogPost.length < originals.length);
     for (const p of blog.blogPost) assert.ok(index.includes('href="'+new URL(p.url).pathname+'"'));
     const articles = [];
+    const building = new Set();
     for (const file of readdirSync(join(out, prefix, 'resources'))) {
       const route = '/' + prefix + 'resources/' + file.replace(/\.html$/, '');
       const archive = readFileSync(join(out, prefix, 'resources', file), 'utf8');
@@ -37,12 +38,20 @@ test('topic archives preserve every article exactly once per language and pair e
       const entry = sitemap.split('<loc>https://stonehavencre.com'+route+'</loc>')[1].split('</url>')[0];
       assert.ok(entry.includes('hreflang="'+(prefix?'en':'es')+'" href="https://stonehavencre.com'+counterpart+'"'));
       const collection = getSchema(archive).find(x=>x['@type']==='CollectionPage');
+      if (file.startsWith('guides-building')) {
+        for (const card of collection.mainEntity.itemListElement) building.add(new URL(card.item).pathname);
+      }
       assert.equal(collection.breadcrumb.itemListElement.at(-1).item,collection.url);
       assert.deepEqual(collection.mainEntity.itemListElement.map(x=>new URL(x.item).pathname),
         [...archive.matchAll(/<article><h2><a href="([^"]+)"/g)].map(m=>m[1]));
       articles.push(...[...archive.matchAll(/<article><h2><a href="([^"]+)"/g)].map(match => match[1]));
     }
     assert.deepEqual(articles.sort(), originals);
+    for (const slug of ['phased-subdivision-financing', 'construction-loan-after-bank-decline',
+      'refinance-construction-loan-before-completion', 'another-property-as-construction-loan-collateral']) {
+      const path = '/' + prefix + 'blog/' + slug;
+      assert.ok(building.has(path), 'Missing from construction guides: ' + path);
+    }
     assert.equal(new Set(articles).size, articles.length);
   }
 });

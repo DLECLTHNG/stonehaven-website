@@ -62,7 +62,10 @@ def transform(text, path, revisions):
     def hero(match):
         block = re.sub(r'<h1>.*?</h1>', '<h1>' + escape(content['title']) + '</h1>', match[0], count=1, flags=re.S)
         block = re.sub(r'(<h1>.*?</h1>)<p>.*?</p>', lambda m: m[1] + '<p>' + escape(content['desc']) + '</p>', block, count=1, flags=re.S)
-        byline = '<a href="/management">Stonehaven Lending</a> · ' + brief['date'] + ' · ' + label + ' <time datetime="' + updated + '">' + updated + '</time>'
+        byline = '<a href="/management">Stonehaven Lending</a> · '
+        if updated != brief['date']:
+            byline += brief['date'] + ' · ' + label + ' '
+        byline += '<time datetime="' + updated + '">' + updated + '</time>'
         return re.sub(r'(<p style="font-size:13px;[^>]*>).*?(</p>)', lambda m: m[1] + byline + m[2], block, count=1, flags=re.S)
     text = re.sub(r'<section class="funnel-hero">.*?</section>', hero, text, count=1, flags=re.S)
     text = set_meta(text, 'description', content['desc'], 'name')

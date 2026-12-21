@@ -32,6 +32,11 @@
       "<div class=\"construction-table\" role=\"region\" tabindex=\"0\" aria-label=\"Questions for comparing multi-project structures\"><table><caption>Questions for comparing multi-project structures</caption><thead><tr><th scope=\"col\">Structure</th><th scope=\"col\">What to clarify</th></tr></thead><tbody><tr><th scope=\"row\">Individual project loans</th><td>Each loan has its own collateral, budget, conditions and payoff.</td></tr><tr><th scope=\"row\">Builder exposure limit</th><td>An overall limit may cap commitments across several loans; each property can still need approval.</td></tr><tr><th scope=\"row\">Blanket loan</th><td>Several properties secure one facility; review release terms and cross-collateralization.</td></tr><tr><th scope=\"row\">Revolving construction line</th><td>Ask whether repaid funds can actually be borrowed again, for which projects and during what period.</td></tr></tbody></table></div>",
       "Do not assume that a conversation about an exposure limit makes it a binding facility. Ask whether the limit measures original commitments, drawn balances or another definition, and what could cause it to change.",
       {
+        "h": "How would you finance three spec homes at once?"
+      },
+      "Give every address a start date, a proposed loan limit and an expected peak balance. Suppose each home needs a $600,000 commitment. The three commitments total $1.8 million. If the first two homes each owe $400,000 and the third has yet to draw, today’s balance is only $800,000. Ask which total counts toward the proposed exposure limit, and when a sale frees capacity.",
+      "Then try a staggered start. Move only the third foundation date and check <a href=\"/blog/spec-home-construction-loans-without-presales\">what happens if the first home is still unsold</a>. If the limit is based on commitments, a later draw may free no capacity at all. The commitment date itself may need to move.",
+      {
         "h": "A simple three-project schedule"
       },
       "This hypothetical example separates current borrowing from future obligations. It does not describe an available Stonehaven facility.",
@@ -101,6 +106,11 @@
       "<div class=\"construction-table\" role=\"region\" tabindex=\"0\" aria-label=\"Preguntas para comparar estructuras\"><table><caption>Preguntas para comparar estructuras</caption><thead><tr><th scope=\"col\">Estructura</th><th scope=\"col\">Qué aclarar</th></tr></thead><tbody><tr><th scope=\"row\">Préstamos por proyecto</th><td>Cada préstamo tiene garantías, presupuesto, condiciones y liquidación propios.</td></tr><tr><th scope=\"row\">Límite total del constructor</th><td>Puede limitar compromisos de varios préstamos; cada inmueble aún puede necesitar aprobación.</td></tr><tr><th scope=\"row\">Préstamo con varias garantías</th><td>Varios inmuebles respaldan la facilidad; revise liberaciones y garantías cruzadas.</td></tr><tr><th scope=\"row\">Línea revolvente de construcción</th><td>Confirme si puede volver a usar fondos pagados, en qué proyectos y durante qué periodo.</td></tr></tbody></table></div>",
       "Una conversación sobre un límite no equivale a una facilidad vinculante. Pregunte si mide compromisos originales, saldos desembolsados u otra definición, y qué podría modificarlo.",
       {
+        "h": "¿Cómo financiar tres viviendas sin preventa a la vez?"
+      },
+      "Asigne a cada vivienda una fecha de inicio, un límite de préstamo y un saldo máximo previsto. Si cada una requiere $600,000, los compromisos suman $1.8 millones. Si las dos primeras deben $400,000 cada una y la tercera aún no ha recibido fondos, el saldo actual es de $800,000. Confirme qué cifra se compara con el límite y cuándo una venta libera capacidad.",
+      "Pruebe después un inicio escalonado. Mueva solo la fecha de la tercera cimentación y revise <a href=\"/es/blog/spec-home-construction-loans-without-presales\">qué ocurre si la primera casa sigue sin venderse</a>. Si el límite se basa en compromisos, aplazar el desembolso podría no liberar capacidad. Quizá tenga que cambiar la fecha del propio compromiso.",
+      {
         "h": "Ejemplo sencillo de tres obras"
       },
       "Este ejemplo hipotético separa deuda actual y obligaciones futuras. No representa una facilidad disponible de Stonehaven.",
@@ -142,7 +152,7 @@
     ]
   },
   "contentRevision": {
-    "updated": "2026-11-07",
+    "updated": "2026-12-21",
     "citations": [
       "https://www.occ.treas.gov/news-issuances/bulletins/2005/bulletin-2005-32.html"
     ]

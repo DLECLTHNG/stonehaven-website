@@ -36,6 +36,11 @@
       "<ul><li><strong>Interest reserve:</strong> a designated amount for interest payments. It may be loan-funded or borrower-funded, depending on the agreement.</li><li><strong>Construction contingency:</strong> an allowance for eligible, unexpected costs such as concealed conditions or changes required during the project.</li><li><strong>Working cash:</strong> accessible funds for deposits, work awaiting reimbursement and other payments that cannot wait for the next approved draw.</li></ul>",
       "The OCC describes interest reserves as part of construction and lease-up financing and emphasizes the timing of disbursements, completion and repayment. That banking guidance is useful background, but it does not establish a reserve requirement or program promise for every lender. See the <a href=\"https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf\">OCC Commercial Real Estate Lending handbook</a>.",
       {
+        "h": "How do you fund a construction cost overrun?"
+      },
+      "Start with the change order and remove anything already funded. If unexpected rock removal adds $95,000 and the remaining approved contingency can cover $60,000, the uncovered cost is $35,000. If the delay also adds $12,000 of interest beyond the remaining reserve, the two gaps total $47,000.",
+      "Get approval for any budget transfer before counting it. Ask when funds will be disbursed and whether the extra work changes the completion date. If the maturity date is close, <a href=\"/blog/refinance-construction-loan-before-completion\">compare an extension with completion financing</a> using the same revised invoices.",
+      {
         "h": "A hypothetical construction budget with distinct reserves"
       },
       "Consider a business-purpose project with the following illustrative cost plan. These are planning numbers selected to show the arithmetic, not Stonehaven loan terms. The contingency is a chosen assumption, not a statement that this percentage is sufficient for every build.",
@@ -112,6 +117,11 @@
       "<ul><li><strong>Reserva de intereses:</strong> monto destinado a pagar intereses. Según el contrato, puede financiarlo el préstamo o aportarlo el prestatario.</li><li><strong>Contingencia de construcción:</strong> provisión para gastos imprevistos elegibles, como condiciones ocultas o cambios exigidos durante la obra.</li><li><strong>Efectivo operativo:</strong> fondos disponibles para anticipos, trabajos pendientes de reembolso y pagos que no pueden esperar al siguiente desembolso aprobado.</li></ul>",
       "La OCC describe las reservas de intereses dentro del financiamiento de construcción y ocupación inicial, y destaca el calendario de desembolsos, terminación y pago. Esa guía bancaria aporta contexto, pero no establece un requisito ni una promesa aplicable a todos los prestamistas. Consulte el <a href=\"https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf\">manual de préstamos inmobiliarios comerciales de la OCC (en inglés)</a>.",
       {
+        "h": "¿Cómo cubrir un sobrecosto de construcción?"
+      },
+      "Empiece con la orden de cambio y reste lo que ya tiene cubierto. Si retirar roca añade $95,000 y la contingencia aprobada aún cubre $60,000, faltan $35,000. Si el retraso también genera $12,000 de intereses por encima de la reserva, el faltante conjunto es de $47,000.",
+      "Confirme cualquier traslado entre partidas antes de contar con él. Pregunte cuándo se desembolsarán los fondos y si el trabajo cambia la fecha de terminación. Si se acerca el vencimiento, <a href=\"/es/blog/refinance-construction-loan-before-completion\">compare una prórroga con el financiamiento para terminar</a> usando las mismas facturas revisadas.",
+      {
         "h": "Un presupuesto hipotético con reservas separadas"
       },
       "Considere el siguiente plan ilustrativo para un proyecto de inversión. Los importes muestran la aritmética y no representan términos de préstamo de Stonehaven. La contingencia es un supuesto elegido para el ejemplo, no una afirmación de que ese porcentaje sea suficiente para todas las obras.",
@@ -156,7 +166,7 @@
     ]
   },
   "contentRevision": {
-    "updated": "2026-11-26",
+    "updated": "2026-12-21",
     "citations": [
       "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
       "https://www.occ.treas.gov/news-issuances/bulletins/2024/bulletin-2024-29.html"

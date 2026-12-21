@@ -32,6 +32,11 @@
       "For example, three $450,000 allocations would use $1.35 million. A $1.2 million line with a two-home limit fails both tests. If the first home sells 60 days late, what happens to the third foundation? <a href=\"/commercial/spec-home-construction-loans#example\">Compare one, two and three starts</a>.",
       "<div class=\"construction-table\" role=\"region\" tabindex=\"0\" aria-label=\"Three build-to-sell situations\"><table><caption>Three build-to-sell situations</caption><thead><tr><th scope=\"col\">Project</th><th scope=\"col\">What to explain</th></tr></thead><tbody><tr><th scope=\"row\">Single spec home</th><td>Why this size, layout and price fit the nearby buyer market.</td></tr><tr><th scope=\"row\">Teardown and rebuild</th><td>How demolition, site conditions and permits affect the budget and schedule.</td></tr><tr><th scope=\"row\">Several spec homes</th><td>How starts, sales and cash requirements overlap across the projects.</td></tr></tbody></table></div>",
       {
+        "h": "Can you start the next spec home before the first one sells?"
+      },
+      "Try removing the pending sale entirely from the next 60 days. If you have $130,000 available today, two months of carrying costs at $9,000 per month leave $112,000. A $90,000 first payment on the next job leaves $22,000 for anything due before reimbursement. Do the same calculation with a third month of carry.",
+      "Separately ask whether the first loan has to be paid off before the next start is permitted. For a builder working across several lots, compare the <a href=\"/blog/phased-subdivision-financing\">cash left after releases and site work</a> with the cash needed to start the next foundation.",
+      {
         "h": "The first review: six facts that make the project understandable"
       },
       "<ul><li><strong>Site control:</strong> owned, under contract or still being negotiated. Show acquisition cost and any payoff separately.</li><li><strong>Readiness:</strong> zoning, utility access, plans and permit status. Identify unfinished site work rather than calling the lot ready.</li><li><strong>Full budget:</strong> land, demolition if needed, hard costs, soft costs, financing allowances and contingency.</li><li><strong>Sale case:</strong> proposed finished specification, comparable sales and expected marketing period.</li><li><strong>Execution:</strong> the sponsor’s relevant completions, contractor role and current project workload.</li><li><strong>Cash:</strong> contribution at closing plus the money available between construction draws.</li></ul>",
@@ -104,6 +109,11 @@
       "Por ejemplo, tres asignaciones de $450,000 sumarían $1.35 millones. Una línea de $1.2 millones para dos casas no cumple ninguna de las dos condiciones. Si la primera venta se demora 60 días, ¿cuándo podrá iniciar la tercera casa? <a href=\"/es/commercial/spec-home-construction-loans#example\">Compare una, dos y tres obras</a>.",
       "<div class=\"construction-table\" role=\"region\" tabindex=\"0\" aria-label=\"Tres situaciones de construcción para venta\"><table><caption>Tres situaciones de construcción para venta</caption><thead><tr><th scope=\"col\">Proyecto</th><th scope=\"col\">Qué explicar</th></tr></thead><tbody><tr><th scope=\"row\">Una vivienda para venta</th><td>Por qué el tamaño, diseño y precio responden a la demanda local.</td></tr><tr><th scope=\"row\">Demolición y reconstrucción</th><td>Cómo afectan demolición, condiciones del sitio y permisos al costo y plazo.</td></tr><tr><th scope=\"row\">Varias viviendas</th><td>Cómo se superponen inicios, ventas y necesidades de efectivo.</td></tr></tbody></table></div>",
       {
+        "h": "¿Puede comenzar otra vivienda antes de vender la primera?"
+      },
+      "Quite la venta pendiente del cálculo de los próximos 60 días. Con $130,000 disponibles, dos meses de gastos de $9,000 al mes dejan $112,000. Si paga $90,000 al inicio de la siguiente obra, le quedan $22,000 hasta el reembolso. Repita el cálculo con un tercer mes de gastos.",
+      "Pregunte por separado si debe liquidar el primer préstamo antes de poder iniciar otra obra. Si trabaja en varios lotes, compare el <a href=\"/es/blog/phased-subdivision-financing\">efectivo después de liberar lotes y pagar las obras del terreno</a> con el costo de iniciar la siguiente cimentación.",
+      {
         "h": "Seis datos para la revisión inicial"
       },
       "<ul><li><strong>Control del sitio:</strong> propiedad actual, contrato de compra o negociación. Separe costo y saldo pendiente.</li><li><strong>Preparación:</strong> zonificación, servicios, planos y permisos. Identifique las obras del terreno aún pendientes.</li><li><strong>Presupuesto completo:</strong> terreno, demolición, obra, gastos indirectos, financiamiento y contingencia.</li><li><strong>Venta:</strong> especificaciones terminadas, comparables y plazo previsto de comercialización.</li><li><strong>Ejecución:</strong> proyectos comparables del patrocinador, función del contratista y otras obras activas.</li><li><strong>Efectivo:</strong> aportación al cierre y fondos disponibles entre desembolsos.</li></ul>",
@@ -148,7 +158,7 @@
     ]
   },
   "contentRevision": {
-    "updated": "2026-12-20",
+    "updated": "2026-12-21",
     "citations": [
       "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf"
     ]

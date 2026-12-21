@@ -1,0 +1,100 @@
+{
+  "slug": "another-property-as-construction-loan-collateral",
+  "date": "2026-12-21",
+  "type": "guide",
+  "product": "Commercial",
+  "inquiry": "Construction",
+  "en": {
+    "title": "Can a builder use another property as collateral for a construction loan?",
+    "metaTitle": "Another Property as Construction Loan Collateral · Stonehaven",
+    "desc": "Compare pledging a separate property with borrowing against it. See what each option does to available cash, debt and the ability to sell.",
+    "eyebrow": "Builder equity · Additional collateral",
+    "terms": [
+      [
+        "Site need",
+        "$180,000 for the build before reimbursement"
+      ],
+      [
+        "Other property",
+        "$700,000 estimated value with $300,000 owed"
+      ],
+      [
+        "Key question",
+        "What cash is actually available, and when?"
+      ]
+    ],
+    "body": [
+      "<strong>A separate investment property may be considered as additional security, but pledging it does not by itself pay a contractor.</strong> Ask what the proposed structure changes in the advance schedule and what would release the other property. This example concerns business-purpose investment property.",
+      {
+        "h": "Is $400,000 in equity enough to pay a $180,000 invoice?"
+      },
+      "The arithmetic looks comfortable. A rental worth an estimated $700,000 with $300,000 outstanding has $400,000 of gross equity. That figure excludes costs, other claims and any valuation limits. It tells you nothing about the amount available on the invoice date.",
+      "If a written proposal accepts the rental as security but leaves the first advance unchanged, the $180,000 bill still needs a source. Compare this with <a href=\"/blog/construction-loan-property-already-owned-mortgage-payoff\">equity in the building lot itself</a>, where the payoff and recognized land contribution appear in the same project budget.",
+      {
+        "h": "What changes if you borrow against the rental separately?"
+      },
+      "Suppose a separate loan produces $140,000 after its costs. If those proceeds are permitted and arrive before the bill, the cash gap falls to $40,000. Include the new debt service in the rental budget and disclose the source of the funds. Ask whether borrowed funds qualify toward the required contribution before relying on them.",
+      {
+        "h": "Could you still sell or refinance the rental?",
+        "level": 3
+      },
+      "Request the release terms in writing. Ask whether a sale would require a paydown, a new valuation or replacement collateral. Have counsel explain which properties and guarantees could be affected by a default. A planned sale during construction belongs on the same calendar as the <a href=\"/blog/ground-up-construction-draw-schedule-cash-flow\">first construction draw</a>.",
+      "For a <a data-sh-inquiry-cta=\"construction-article\" href=\"/commercial/construction-loans#quick-inquiry\">construction cash review</a>, give Stonehaven the project location, the amount due before the first inspection and the date you expect to sell or refinance the other property. Discuss detailed financial records privately with the team.",
+      {
+        "h": "Sources and assumptions"
+      },
+      "The figures are hypothetical. These supervisory references explain the underlying risks. Actual terms depend on the project and the written proposal.",
+      "<ul><li><a href=\"https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf\">OCC handbook on commercial real estate lending</a></li><li><a href=\"https://publishedguides.ncua.gov/examiner/Content/ExaminersGuide/Commercial%26MBL/CandD_Loans.htm\">NCUA guidance on construction budgets and disbursements</a></li></ul>"
+    ]
+  },
+  "es": {
+    "title": "¿Puede un constructor dar otro inmueble en garantía para financiar una obra?",
+    "metaTitle": "Otro inmueble en garantía para una obra · Stonehaven",
+    "desc": "Compare dar otro inmueble en garantía con obtener un préstamo sobre él. Revise el efectivo disponible, la deuda y la posibilidad de venderlo.",
+    "eyebrow": "Capital del constructor · Garantía adicional",
+    "terms": [
+      [
+        "Necesidad de obra",
+        "$180,000 antes del reembolso"
+      ],
+      [
+        "Otro inmueble",
+        "$700,000 de valor estimado y $300,000 de deuda"
+      ],
+      [
+        "Pregunta clave",
+        "¿Cuánto efectivo estará disponible y cuándo?"
+      ]
+    ],
+    "body": [
+      "<strong>Puede estudiarse otro inmueble de inversión como garantía adicional, pero ofrecerlo por sí solo no paga al contratista.</strong> Pregunte qué cambia en los desembolsos y cómo se liberaría el otro inmueble. El ejemplo trata de una inversión con fines comerciales.",
+      {
+        "h": "¿Bastan $400,000 de patrimonio para pagar una factura de $180,000?"
+      },
+      "Una propiedad de alquiler con valor estimado de $700,000 y deuda de $300,000 tiene $400,000 de patrimonio bruto. La cifra excluye gastos, otras obligaciones y posibles límites de valoración. No indica el efectivo disponible el día de la factura.",
+      "Si una propuesta escrita acepta el inmueble como garantía pero mantiene el mismo desembolso inicial, los $180,000 aún requieren fondos. Compare esta situación con el <a href=\"/es/blog/construction-loan-property-already-owned-mortgage-payoff\">capital del propio terreno de la obra</a>, donde la liquidación y el aporte reconocido figuran en el mismo presupuesto.",
+      {
+        "h": "¿Qué cambia si obtiene un préstamo separado sobre el inmueble?"
+      },
+      "Imagine que un préstamo separado aporta $140,000 netos. Si se permite usarlos y llegan a tiempo, el faltante baja a $40,000. Incluya el nuevo pago de deuda en el presupuesto del alquiler y declare el origen de los fondos. Confirme si el dinero prestado puede formar parte del aporte requerido antes de contar con él.",
+      {
+        "h": "¿Podría vender o refinanciar el inmueble de alquiler?",
+        "level": 3
+      },
+      "Pida las condiciones de liberación por escrito. Averigüe si una venta exigiría amortizar deuda, obtener otra valoración o sustituir la garantía. Consulte con su abogado qué bienes y garantías podrían verse afectados por un incumplimiento. Incluya la venta prevista en el calendario del <a href=\"/es/blog/ground-up-construction-draw-schedule-cash-flow\">primer desembolso de obra</a>.",
+      "Para una <a data-sh-inquiry-cta=\"construction-article\" href=\"/es/commercial/construction-loans#quick-inquiry\">revisión del efectivo de la obra</a>, indique a Stonehaven la ubicación, el monto que vence antes de la primera inspección y la fecha en que espera vender o refinanciar el otro inmueble. Revise la documentación financiera en privado con el equipo.",
+      {
+        "h": "Fuentes y supuestos"
+      },
+      "Las cifras son hipotéticas. Estas referencias de supervisión explican los riesgos. Las condiciones dependen del proyecto y de la propuesta por escrito.",
+      "<ul><li><a href=\"https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf\">Manual de la OCC sobre crédito inmobiliario comercial</a></li><li><a href=\"https://publishedguides.ncua.gov/examiner/Content/ExaminersGuide/Commercial%26MBL/CandD_Loans.htm\">Guía de la NCUA sobre presupuestos y desembolsos de construcción</a></li></ul>"
+    ]
+  },
+  "contentRevision": {
+    "updated": "2026-12-21",
+    "citations": [
+      "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
+      "https://publishedguides.ncua.gov/examiner/Content/ExaminersGuide/Commercial%26MBL/CandD_Loans.htm"
+    ]
+  }
+}
